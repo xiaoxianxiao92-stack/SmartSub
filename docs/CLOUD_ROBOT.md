@@ -25,3 +25,14 @@ GitHub-hosted runners test from their own network locations. Results describe re
 
 ## Tests
 Run: python -m unittest discover -s tests -p "test_cloud_robot.py"
+
+## Real-world usability standard (v1)
+The provisional user-facing pool is now screened by `scripts/realworld_quality.py` before publication. A candidate must pass all of these through its own isolated Mihomo process:
+- ChatGPT, Gemini, Roblox, Claude.ai, and Anthropic.com HTTP access probes (status and timing recorded separately).
+- Google connectivity bootstrap to prove the local Mihomo proxy path actually carries traffic.
+- DNS-over-HTTPS lookup of claude.ai through the proxy, with a non-empty answer.
+- Exit-IP lookup plus IP/network intelligence (country, ASN/organization, hosting/proxy/Tor/reputation fields when supplied). These are recorded as context and ranking signals, not hard rejection by themselves: free nodes are expected to be hosting/VPN egress.
+
+The raw parsed candidate pool is kept separately as `test_nodes_raw_candidates.txt/.yaml`; `test_nodes_provisional.txt/.yaml` now means candidates that passed the real-world app + proxy-DNS gate. The run tests up to 40 candidates per scheduled execution. HTTP status, connect/TLS/total latency, and individual failures are included in `realworld_quality_report.json`.
+
+WebRTC UDP leakage is not certified by the headless curl runner. It must be tested in an actual browser/client; the report explicitly marks this as untested. DNS-over-HTTPS-through-proxy verifies the configured DNS path but is not a full browser DNS/WebRTC leak test.
