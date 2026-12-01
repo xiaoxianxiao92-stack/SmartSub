@@ -18,6 +18,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, quote_plus, unquote, urljoin, urlparse
 
 import requests
+from identity import current_run_id, source_id
 
 try:
     from scrapling.fetchers import Fetcher, StealthyFetcher
@@ -363,9 +364,15 @@ class SuperCollector:
         PAGE_OUT.write_text("\n".join(sorted(self.pages)) + ("\n" if self.pages else ""), encoding="utf-8")
         self.stats["sources_found"] = len(self.sources)
         self.stats["pages_found"] = len(self.pages)
-        report = {"version": 1, "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        report = {"schema_version": 1, "run_id": current_run_id(),
+                  "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                   "limits": {"max_repositories": self.max_repos, "max_pages": self.max_pages},
-                  "stats": self.stats, "outputs": {"sources": str(SOURCE_OUT.relative_to(ROOT)),
+                  "stats": self.stats,
+                  "sources": ([{"source_id": source_id("subscription", url), "kind": "subscription", "url": url}
+                               for url in sorted(self.sources)] +
+                              [{"source_id": source_id("page", url), "kind": "page", "url": url}
+                               for url in sorted(self.pages)]),
+                  "outputs": {"sources": str(SOURCE_OUT.relative_to(ROOT)),
                   "pages": str(PAGE_OUT.relative_to(ROOT))}}
         REPORT_OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return report
