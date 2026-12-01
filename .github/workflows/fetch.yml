@@ -102,7 +102,7 @@ jobs:
           rules:
             - MATCH,DIRECT
           YAML
-          python -c 'import json; from pathlib import Path; Path("cloud_robot_report.json").write_text(json.dumps({"summary":{"candidates_tested":0,"formal":0,"provisional":0,"rejected":0,"status":"admission_incomplete"}}, indent=2)+"\\n", encoding="utf-8")'
+          python -c 'import json; from pathlib import Path; Path("cloud_robot_report.json").write_text(json.dumps({"summary":{"candidates_tested":0,"formal":0,"provisional":0,"rejected":0,"status":"admission_incomplete"}}, indent=2)+"\n", encoding="utf-8")'
 
       - name: Write workflow summary
         if: always()
@@ -116,11 +116,11 @@ jobs:
           summary = report["summary"]
           policy = report.get("policy", {})
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-              f.write("# SmartSub Cloud Robot\\n\\n")
+              f.write("# SmartSub Cloud Robot\n\n")
               for key in ("candidates_tested", "formal", "provisional", "rejected"):
-                  f.write(f"- {key}: **{summary.get(key, 0)}**\\n")
-              f.write(f"- Required consecutive passing days: **{policy.get('required_consecutive_days', 'not completed')}**\\n")
-              f.write("- App probes: ChatGPT / Gemini / Roblox\\n")
+                  f.write(f"- {key}: **{summary.get(key, 0)}**\n")
+              f.write(f"- Required consecutive passing days: **{policy.get('required_consecutive_days', 'not completed')}**\n")
+              f.write("- App probes: ChatGPT / Gemini / Roblox\n")
           PY
           else
             echo "Cloud robot report was not generated." >> "$GITHUB_STEP_SUMMARY"
