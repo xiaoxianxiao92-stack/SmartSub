@@ -20,7 +20,8 @@ from typing import Any
 _ENDPOINT_FIELDS = (
     "type", "server", "port", "network", "tls", "servername", "sni",
     "alpn", "client-fingerprint", "skip-cert-verify", "reality-opts",
-    "ws-opts", "grpc-opts", "h2-opts", "http-opts", "obfs",
+    "ws-opts", "grpc-opts", "h2-opts", "http-opts", "obfs", "obfs-password",
+    "flow", "encryption", "packet-encoding", "cipher", "alterId",
 )
 
 
