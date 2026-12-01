@@ -9,6 +9,7 @@ sys.path.insert(0,str(SCRIPT_DIR))
 import requests, yaml
 from cloud_robot import read_candidates, region_rank
 from generate_mihomo_config import build_config
+from identity import endpoint_id as canonical_endpoint_id, evidence_binding
 
 APP_PROBES = (
     ("chatgpt", "https://chatgpt.com/backend-api/me", {200, 301, 302, 401}),
@@ -88,8 +89,10 @@ def test_candidate(candidate, mihomo, port, timeout):
     config["dns"]={"enable":True,"listen":"127.0.0.1:1053","enhanced-mode":"fake-ip",
         "nameserver":["https://1.1.1.1/dns-query","https://8.8.8.8/dns-query"],
         "proxy-server-nameserver":["https://1.1.1.1/dns-query"]}
-    result={"id":candidate["id"],"name":candidate["name"],"country_hint":candidate["country"],
-            "protocol":candidate["protocol"],"apps":{},"passed":False,"ip_intel":{},"dns":{}}
+    result={"id":candidate["id"],"node_id":candidate.get("node_id",candidate["id"]),
+            "endpoint_id":candidate.get("endpoint_id") or canonical_endpoint_id(candidate["proxy"]),
+            "name":candidate["name"],"country_hint":candidate["country"],
+            "protocol":candidate["protocol"],"apps":{},"evidence":[],"passed":False,"ip_intel":{},"dns":{}}
     with tempfile.TemporaryDirectory(prefix="smartsub-real-") as td:
         d=Path(td); cfg=d/"config.yaml"; cfg.write_text(yaml.safe_dump(config,allow_unicode=True,sort_keys=False),encoding="utf-8")
         log=d/"mihomo.log"
@@ -133,6 +136,22 @@ def test_candidate(candidate, mihomo, port, timeout):
                             result["ip_intel"]["reputation"]=summarize_ip(intel)
                         except Exception as exc: result["ip_intel"]["reputation_error"]=str(exc)[:180]
                 except Exception as exc: result["ip_intel"]["lookup_error"]=str(exc)[:180]
+                # Application observations are bound to the observed exit IP, never to a
+                # display name or an assumed node identity.
+                exit_ip=result["ip_intel"].get("exit_ip")
+                observer={"kind":"github_runner" if os.getenv("GITHUB_ACTIONS")=="true" else "other",
+                          "region":os.getenv("SMARTSUB_RUNNER_REGION"),
+                          "egress_ip":os.getenv("SMARTSUB_RUNNER_EGRESS_IP")}
+                observed_at=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())
+                if exit_ip:
+                    binding=evidence_binding("application",exit_ip=exit_ip)
+                    for app_name,app_result in result["apps"].items():
+                        result["evidence"].append({
+                            "evidence_id":f"{result['node_id']}:{app_name}:{observed_at}",
+                            "evidence_type":"application","observed_at":observed_at,
+                            "observer":observer,"binding":binding,
+                            "result":{"app":app_name,**app_result}
+                        })
                 result["passed"]=all(x.get("ok") for x in result["apps"].values()) and result["dns"]["doh_via_proxy"].get("ok") is True
                 if not result["passed"]:
                     result["failure"]="one_or_more_real_world_probes_failed"
