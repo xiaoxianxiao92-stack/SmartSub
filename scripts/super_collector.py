@@ -13,11 +13,13 @@ import json
 import os
 import re
 import socket
+import sys
 import time
 from pathlib import Path
 from urllib.parse import parse_qs, quote, quote_plus, unquote, urljoin, urlparse
 
 import requests
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from identity import current_run_id, source_id
 
 try:
