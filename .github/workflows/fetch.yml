@@ -56,14 +56,34 @@ jobs:
           ./mihomo -v
 
       - name: Publish provisional candidate pool
+        id: candidate_pool
         run: |
-          python scripts/publish_candidates.py \\
-            --input sub/high_quality_nodes.txt \\
-            --mihomo ./mihomo \\
-            --max-nodes 200 \\
-            --output-yaml test_nodes_provisional.yaml \\
+          python scripts/publish_candidates.py \
+            --input sub/high_quality_nodes.txt \
+            --mihomo ./mihomo \
+            --max-nodes 200 \
+            --output-yaml test_nodes_provisional.yaml \
             --output-uris test_nodes_provisional.txt
           ./mihomo -t -f test_nodes_provisional.yaml
+
+      - name: Clear stale candidate feed when candidate publishing fails
+        if: always() && steps.candidate_pool.outcome != 'success'
+        run: |
+          echo "::warning::Candidate pool generation failed; clearing stale provisional outputs."
+          : > test_nodes_provisional.txt
+          cat > test_nodes_provisional.yaml <<'YAML'
+          mixed-port: 7891
+          allow-lan: false
+          mode: rule
+          log-level: warning
+          proxies: []
+          proxy-groups:
+            - name: Proxy
+              type: select
+              proxies: [DIRECT]
+          rules:
+            - MATCH,DIRECT
+          YAML
 
       - name: Run cloud robot unit tests
         run: python -m unittest discover -s tests -p "test_cloud_robot.py" -v
@@ -72,14 +92,14 @@ jobs:
         id: admission
         timeout-minutes: 20
         run: |
-          python scripts/cloud_robot.py \\
-            --input sub/high_quality_nodes.txt \\
-            --state state/cloud_robot_state.json \\
-            --mihomo ./mihomo \\
-            --max-candidates 20 \\
-            --required-days 3 \\
-            --provisional-yaml test_nodes_app_provisional.yaml \\
-            --provisional-uris test_nodes_app_provisional.txt \\
+          python scripts/cloud_robot.py \
+            --input sub/high_quality_nodes.txt \
+            --state state/cloud_robot_state.json \
+            --mihomo ./mihomo \
+            --max-candidates 20 \
+            --required-days 3 \
+            --provisional-yaml test_nodes_app_provisional.yaml \
+            --provisional-uris test_nodes_app_provisional.txt \
             --timeout 10
           ./mihomo -t -f test_nodes.yaml
           ./mihomo -t -f test_nodes_app_provisional.yaml
