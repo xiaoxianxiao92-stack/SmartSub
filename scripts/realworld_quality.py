@@ -2,8 +2,10 @@
 # -*- coding: utf-8 -*-
 """Real-world candidate screening: app access, exit-IP intelligence and DNS path."""
 from __future__ import annotations
-import argparse, json, os, subprocess, tempfile, time, urllib.parse
+import argparse, json, os, subprocess, tempfile, time, urllib.parse, sys
 from pathlib import Path
+SCRIPT_DIR=Path(__file__).resolve().parent
+sys.path.insert(0,str(SCRIPT_DIR))
 import requests, yaml
 from cloud_robot import read_candidates
 from generate_mihomo_config import build_config
