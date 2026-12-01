@@ -9,6 +9,8 @@ on:
       - "scripts/cloud_robot.py"
       - "scripts/realworld_quality.py"
       - "scripts/super_collector.py"
+      - "scripts/identity.py"
+      - "schemas/data-contract.v1.json"
       - "main.py"
       - "requirements.txt"
       - "tests/test_realworld_quality.py"
