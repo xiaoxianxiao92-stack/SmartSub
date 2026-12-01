@@ -32,6 +32,25 @@ def stable_node_id(proxy):
  identity={k:v for k,v in proxy.items() if k!="name"}
  raw=json.dumps(identity,sort_keys=True,ensure_ascii=False,separators=(",",":"))
  return hashlib.sha256(raw.encode()).hexdigest()
+def candidate_score(name):
+ match=re.search(r"⚡\\s*(-?\\d+(?:\\.\\d+)?)",str(name))
+ return float(match.group(1)) if match else -1.0
+def select_diverse_candidates(candidates,limit):
+ buckets={}
+ for candidate in candidates:
+  key=(region_rank(candidate["country"]),candidate["country"],candidate["protocol"])
+  buckets.setdefault(key,[]).append(candidate)
+ for items in buckets.values():
+  items.sort(key=lambda n:(-candidate_score(n["name"]),n["name"]))
+ keys=sorted(buckets)
+ selected=[]
+ while len(selected)<limit:
+  added=False
+  for key in keys:
+   if buckets[key] and len(selected)<limit:
+    selected.append(buckets[key].pop(0));added=True
+  if not added:break
+ return selected
 def read_candidates(path,limit):
  candidates,errors=[],[]
  seen=set()
@@ -44,8 +63,7 @@ def read_candidates(path,limit):
    seen.add(node_id)
    candidates.append({"id":node_id,"uri":uri,"proxy":proxy,"country":country,"protocol":proxy.get("type","unknown"),"name":urllib.parse.unquote(urllib.parse.urlsplit(uri).fragment) or f"{country} {proxy.get('type', 'node').upper()} {line_no}"})
   except Exception as exc:errors.append({"line":line_no,"error":str(exc)})
- candidates.sort(key=lambda n:(region_rank(n["country"]),n["country"],n["protocol"],n["name"]))
- return candidates[:limit],errors
+ return select_diverse_candidates(candidates,limit),errors
 def curl_probe(proxy_url,url,accepted,timeout):
  cmd=["curl","-sS","-L","--connect-timeout","5","--max-time",str(timeout),"-o",os.devnull,"-w","%{http_code}|%{time_connect}|%{time_appconnect}|%{time_total}","-x",proxy_url,url]
  try:
@@ -61,25 +79,34 @@ def curl_probe(proxy_url,url,accepted,timeout):
   return {"ok":ok,"status":status,"reason":reason,"proxy_connect_ms":milliseconds(1),"tls_handshake_ms":milliseconds(2),"total_ms":milliseconds(3)}
  except subprocess.TimeoutExpired:return {"ok":False,"status":0,"reason":"timeout"}
  except Exception as exc:return {"ok":False,"status":0,"reason":str(exc)[:240]}
+def _log_tail(path):
+ try:return path.read_text(encoding="utf-8",errors="replace")[-1600:]
+ except Exception:return ""
 def probe_one(candidate,mihomo,work_dir,port,timeout):
  config_path=work_dir/"probe.yaml"; log_path=work_dir/"mihomo.log"
  proxy=dict(candidate["proxy"]); proxy["name"]="candidate"
- config_path.write_text(yaml.safe_dump(build_config(proxy,port,"error"),allow_unicode=True,sort_keys=False),encoding="utf-8")
+ controller_port=port+10000
+ config=build_config(proxy,port,"info")
+ config["external-controller"]=f"127.0.0.1:{controller_port}"
+ config_path.write_text(yaml.safe_dump(config,allow_unicode=True,sort_keys=False),encoding="utf-8")
  with log_path.open("wb") as log:
   process=subprocess.Popen([str(mihomo),"-d",str(work_dir),"-f",str(config_path)],stdout=log,stderr=subprocess.STDOUT)
   try:
    proxy_url=f"http://127.0.0.1:{port}"; ready=False; deadline=time.monotonic()+8
    while time.monotonic()<deadline:
     if process.poll() is not None:break
-    check=subprocess.run(["curl","-sS","--max-time","2","-x",proxy_url,"-o",os.devnull,"-w","%{http_code}","https://www.google.com/generate_204"],capture_output=True,text=True)
-    if check.returncode==0 and check.stdout.strip() in ("204","200","301","302"):
+    check=subprocess.run(["curl","-fsS","--noproxy","*","--max-time","1",f"http://127.0.0.1:{controller_port}/version"],capture_output=True,text=True)
+    if check.returncode==0:
      ready=True;break
-    time.sleep(.5)
+    time.sleep(.25)
    if not ready:
-    try:tail=log_path.read_text(encoding="utf-8",errors="replace")[-500:]
-    except Exception:tail=""
-    return {name:{"ok":False,"status":0,"reason":"mihomo_start_failed"} for name,_,_ in APP_PROBES}
-   return {name:curl_probe(proxy_url,url,accepted,timeout) for name,url,accepted in APP_PROBES}
+    reason="mihomo_exited" if process.poll() is not None else "mihomo_controller_not_ready"
+    return {
+     **{name:{"ok":False,"status":0,"reason":reason} for name,_,_ in APP_PROBES},
+     "_diagnostics":{"reason":reason,"process_exit_code":process.poll(),"mihomo_log_tail":_log_tail(log_path)}
+    }
+   results={name:curl_probe(proxy_url,url,accepted,timeout) for name,url,accepted in APP_PROBES}
+   return {**results,"_diagnostics":{"reason":"mihomo_ready","mihomo_log_tail":_log_tail(log_path)}}
   finally:
    if process.poll() is None:
     process.terminate()
@@ -87,7 +114,7 @@ def probe_one(candidate,mihomo,work_dir,port,timeout):
     except subprocess.TimeoutExpired:process.kill();process.wait(timeout=3)
 def update_state(state,candidate,results,today):
  nodes=state.setdefault("nodes",{}); old=nodes.get(candidate["id"],{})
- passed=bool(results) and all(item.get("ok") is True for item in results.values())
+ passed=all(results.get(name,{}).get("ok") is True for name,_,_ in APP_PROBES)
  previous_date=old.get("last_test_date"); previous_streak=int(old.get("pass_streak",0) or 0)
  if passed:
   if previous_date==today.isoformat():streak=max(1,previous_streak)
@@ -130,13 +157,15 @@ def main():
   base=Path(temp)
   for index,candidate in enumerate(candidates):
    work=base/f"node-{index}";work.mkdir()
-   results=probe_one(candidate,mihomo,work,args.port+index,args.timeout)
+   probe_result=probe_one(candidate,mihomo,work,args.port+index,args.timeout)
+   results={name:probe_result.get(name,{"ok":False,"status":0,"reason":"missing_probe_result"}) for name,_,_ in APP_PROBES}
+   diagnostics=probe_result.get("_diagnostics",{})
    status,streak=update_state(state,candidate,results,today)
    if status in ("formal","provisional"):
     proxy=dict(candidate["proxy"]);proxy["name"]=candidate["name"]
     (formal if status=="formal" else provisional).append((candidate,proxy))
    else:rejected.append(candidate)
-   detail.append({"id":candidate["id"],"country":candidate["country"],"protocol":candidate["protocol"],"status":status,"pass_streak":streak,"app_results":results})
+   detail.append({"id":candidate["id"],"country":candidate["country"],"protocol":candidate["protocol"],"status":status,"pass_streak":streak,"app_results":results,"diagnostics":diagnostics})
    print(f"[{index+1}/{len(candidates)}] {candidate['country']} {candidate['protocol']} -> {status} (streak={streak})")
  cutoff=today-dt.timedelta(days=30)
  for node_id,record in list(state["nodes"].items()):
