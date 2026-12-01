@@ -287,7 +287,7 @@ class SuperCollector:
                             body = page.get_all_text()
                         except Exception:
                             body = ""
-                    for found in re.findall(r"https://[^\\s\\"'<>\\\\]+", body or ""):
+                    for found in re.findall(r'''https://[^\\s"'<>\\\\]+''', body or ""):
                         self.add_candidate(found.rstrip(").,;]"))
 
                 tree_url = f"https://gitlab.com/api/v4/projects/{project_id}/repository/tree"
