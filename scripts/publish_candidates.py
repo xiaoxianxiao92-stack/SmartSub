@@ -15,7 +15,7 @@ from pathlib import Path
 
 import yaml
 
-from scripts.cloud_robot import make_profile, read_candidates
+from cloud_robot import make_profile, read_candidates
 
 
 def main() -> int:
