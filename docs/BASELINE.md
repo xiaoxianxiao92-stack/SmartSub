@@ -134,7 +134,7 @@
 - DoH 连通性不能解释为 DNS 无泄漏；WebRTC 未检测。
 - 节点身份没有全链路统一 node_id/endpoint_id/exit_ip 绑定规则。
 - 正式准入缺少同日重复运行去重、TTL、漏测暂停策略、出口变化失效规则。
-- 正式准入仍为三项 App，与五项候选实测口径不一致。
+- 正式准入实际仍只探测 ChatGPT、Gemini、Roblox 三项 App；但 workflow summary 的 `App probes` 文案列出 ChatGPT / Gemini / Roblox / Claude.ai / Anthropic.com 五项，导致报告把候选阶段的五站点探测口径写成了正式准入口径，属于报告夸大。summary 必须区分“real-world 候选五站点探测”和“strict admission 三项 App 探测”。
 - 候选截断没有完整的地区/来源配额配置与报告。
 
 ## 8. S0 交付边界
