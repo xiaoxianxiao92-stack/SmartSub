@@ -11,6 +11,10 @@ from __future__ import annotations
 import hashlib
 import ipaddress
 import json
+import os
+import time
+import uuid
+import urllib.parse
 from typing import Any
 
 _ENDPOINT_FIELDS = (
@@ -82,3 +86,20 @@ def evidence_binding(
             raise ValueError("application evidence exit_ip must be a valid IP") from exc
         return {"exit_ip": normalized_ip}
     raise ValueError(f"unsupported evidence_type: {evidence_type}")
+
+
+def source_id(kind: str, url: str) -> str:
+    """Stable, non-reversible identifier for a discovered source URL."""
+    parsed = urllib.parse.urlsplit(url.strip())
+    normalized = urllib.parse.urlunsplit((
+        parsed.scheme.lower(), parsed.netloc.lower(), parsed.path or "/",
+        parsed.query, ""
+    ))
+    return _digest({"kind": kind, "url": normalized})
+
+
+def current_run_id() -> str:
+    """Use the GitHub workflow identity when available; otherwise create a local ID."""
+    workflow_id = os.getenv("GITHUB_RUN_ID")
+    attempt = os.getenv("GITHUB_RUN_ATTEMPT", "1")
+    return f"gha-{workflow_id}-{attempt}" if workflow_id else f"local-{int(time.time())}-{uuid.uuid4().hex[:12]}"
