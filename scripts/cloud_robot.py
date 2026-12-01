@@ -8,7 +8,7 @@ import yaml
 SCRIPT_DIR=Path(__file__).resolve().parent
 sys.path.insert(0,str(SCRIPT_DIR))
 from generate_mihomo_config import build_proxy, build_config
-from identity import node_id as canonical_node_id, endpoint_id as canonical_endpoint_id
+from identity import current_run_id, node_id as canonical_node_id, endpoint_id as canonical_endpoint_id
 APP_PROBES=(
  ("chatgpt","https://chatgpt.com/backend-api/me",{200,301,302,401}),
  ("gemini","https://gemini.google.com/",{200,301,302}),
@@ -157,7 +157,7 @@ def main():
  Path(args.formal_uris).write_text("".join(c["uri"]+"\n" for c,_ in formal),encoding="utf-8")
  Path(args.provisional_uris).write_text("".join(c["uri"]+"\n" for c,_ in provisional),encoding="utf-8")
  state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
- report={"generated_at":utc_now().isoformat(),"policy":{"required_consecutive_days":args.required_days,"apps":[name for name,_,_ in APP_PROBES],"max_candidates_per_run":args.max_candidates},"summary":{"candidates_tested":len(candidates),"formal":len(formal),"provisional":len(provisional),"rejected":len(rejected),"parse_errors":len(parse_errors)},"results":detail,"parse_errors":parse_errors[:100]}
+ report={"schema_version":1,"run_id":current_run_id(),"generated_at":utc_now().isoformat(),"policy":{"required_consecutive_days":args.required_days,"apps":[name for name,_,_ in APP_PROBES],"max_candidates_per_run":args.max_candidates},"summary":{"candidates_tested":len(candidates),"formal":len(formal),"provisional":len(provisional),"rejected":len(rejected),"parse_errors":len(parse_errors)},"results":detail,"parse_errors":parse_errors[:100]}
  Path(args.report).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(json.dumps(report["summary"],ensure_ascii=False));return 0
 if __name__=="__main__":raise SystemExit(main())
