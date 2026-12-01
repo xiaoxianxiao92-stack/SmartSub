@@ -153,7 +153,8 @@ def main():
     ap.add_argument("--output-uris",default="test_nodes_provisional.txt")
     ap.add_argument("--report",default="realworld_quality_report.json")
     args=ap.parse_args()
-    candidates,parse_errors=read_candidates(Path(args.input),args.max_candidates)
+    all_candidates,parse_errors=read_candidates(Path(args.input),100000)
+    candidates=select_diverse(all_candidates,args.max_candidates)
     if not candidates: raise SystemExit(f"No candidates parsed: {len(parse_errors)}")
     mihomo=Path(args.mihomo).resolve()
     if not mihomo.is_file(): raise SystemExit(f"Mihomo not found: {mihomo}")
@@ -171,7 +172,7 @@ def main():
     report={"standard":"real-world usability v1","generated_at":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
         "policy":{"targets":[n for n,_,_ in APP_PROBES],"required_all_apps":True,"dns_over_https_through_proxy":True,
                   "ip_intel":"iplogs.com keyless lookup; informational signals, not an automatic reject"},
-        "summary":{"candidates_tested":len(candidates),"passed":len(passed),"rejected":len(candidates)-len(passed),
+        "summary":{"candidates_available":len(all_candidates),"candidates_tested":len(candidates),"passed":len(passed),"rejected":len(candidates)-len(passed),
                    "parse_errors":len(parse_errors),"webrtc":"not measurable in headless curl; client-side browser check required"},
         "results":details,"parse_errors":parse_errors[:100]}
     Path(args.report).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
