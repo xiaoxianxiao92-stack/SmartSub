@@ -73,12 +73,12 @@ def main() -> int:
             timeout=30,
         )
         if check.returncode != 0:
-            detail = (check.stdout + "\\n" + check.stderr).strip()[-3000:]
-            raise SystemExit(f"Mihomo rejected provisional profile:\\n{detail}")
+            detail = (check.stdout + "\n" + check.stderr).strip()[-3000:]
+            raise SystemExit(f"Mihomo rejected provisional profile:\n{detail}")
 
         temp_uris = Path(temp_dir) / "provisional.txt"
         temp_uris.write_text(
-            "".join(candidate["uri"] + "\\n" for candidate in candidates),
+            "".join(candidate["uri"] + "\n" for candidate in candidates),
             encoding="utf-8",
         )
         os.replace(temp_yaml, output_yaml)
@@ -91,10 +91,10 @@ def main() -> int:
     summary_path = os.getenv("GITHUB_STEP_SUMMARY")
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as summary:
-            summary.write("### Provisional candidate pool\\n")
-            summary.write(f"- Published nodes: **{len(candidates)}**\\n")
-            summary.write(f"- Parse errors: **{len(errors)}**\\n")
-            summary.write("- Validation: Mihomo config test passed\\n")
+            summary.write("### Provisional candidate pool\n")
+            summary.write(f"- Published nodes: **{len(candidates)}**\n")
+            summary.write(f"- Parse errors: **{len(errors)}**\n")
+            summary.write("- Validation: Mihomo config test passed\n")
     return 0
 
 
