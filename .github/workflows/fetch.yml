@@ -21,7 +21,7 @@ concurrency:
 jobs:
   cloud-robot:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -68,8 +68,22 @@ jobs:
             --input sub/high_quality_nodes.txt \
             --mihomo ./mihomo \
             --max-nodes 200 \
+            --output-yaml test_nodes_raw_candidates.yaml \
+            --output-uris test_nodes_raw_candidates.txt
+          ./mihomo -t -f test_nodes_raw_candidates.yaml
+
+      - name: Real-world app, exit-IP and DNS screening
+        id: realworld
+        timeout-minutes: 35
+        run: |
+          python scripts/realworld_quality.py \
+            --input sub/high_quality_nodes.txt \
+            --mihomo ./mihomo \
+            --max-candidates 40 \
+            --timeout 6 \
             --output-yaml test_nodes_provisional.yaml \
-            --output-uris test_nodes_provisional.txt
+            --output-uris test_nodes_provisional.txt \
+            --report realworld_quality_report.json
           ./mihomo -t -f test_nodes_provisional.yaml
 
       - name: Clear stale candidate feed when candidate publishing fails
@@ -91,8 +105,29 @@ jobs:
             - MATCH,DIRECT
           YAML
 
+      - name: Clear stale usable feed when real-world screening fails
+        if: always() && steps.realworld.outcome != 'success'
+        run: |
+          echo "::warning::Real-world screening failed; clearing stale usable provisional outputs."
+          : > test_nodes_provisional.txt
+          cat > test_nodes_provisional.yaml <<'YAML'
+          mixed-port: 7891
+          allow-lan: false
+          mode: rule
+          log-level: warning
+          proxies: []
+          proxy-groups:
+            - name: Proxy
+              type: select
+              proxies: [DIRECT]
+          rules:
+            - MATCH,DIRECT
+          YAML
+
       - name: Run cloud robot unit tests
-        run: python -m unittest discover -s tests -p "test_cloud_robot.py" -v
+        run: |
+          python -m unittest discover -s tests -p "test_cloud_robot.py" -v
+          python -m unittest discover -s tests -p "test_realworld_quality.py" -v
 
       - name: Strict app-level admission
         id: admission
@@ -157,7 +192,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/cloud_robot_state.json cloud_robot_report.json test_nodes.txt test_nodes.yaml test_nodes_provisional.txt test_nodes_provisional.yaml
+          git add state/cloud_robot_state.json cloud_robot_report.json realworld_quality_report.json test_nodes.txt test_nodes.yaml test_nodes_raw_candidates.txt test_nodes_raw_candidates.yaml test_nodes_provisional.txt test_nodes_provisional.yaml
           if ! git diff --cached --quiet; then
             git commit -m "🤖 Cloud Robot: refresh validated node pools"
             git push origin HEAD:main
