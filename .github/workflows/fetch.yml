@@ -12,6 +12,7 @@ on:
       - "main.py"
       - "requirements.txt"
       - "tests/test_realworld_quality.py"
+      - "tests/test_identity.py"
       - "tests/test_super_collector.py"
   workflow_dispatch:
   schedule:
@@ -145,6 +146,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p "test_cloud_robot.py" -v
           python -m unittest discover -s tests -p "test_realworld_quality.py" -v
+          python -m unittest discover -s tests -p "test_identity.py" -v
 
       - name: Strict app-level admission
         id: admission
