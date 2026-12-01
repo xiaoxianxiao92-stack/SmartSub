@@ -2,8 +2,9 @@
 # -*- coding: utf-8 -*-
 """Cloud-side strict admission gate for SmartSub."""
 from __future__ import annotations
-import argparse, datetime as dt, hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.parse
+import argparse, datetime as dt, hashlib, ipaddress, json, os, re, subprocess, sys, tempfile, time, urllib.parse
 from pathlib import Path
+import requests
 import yaml
 SCRIPT_DIR=Path(__file__).resolve().parent
 sys.path.insert(0,str(SCRIPT_DIR))
@@ -46,6 +47,34 @@ def read_candidates(path,limit):
   except Exception as exc:errors.append({"line":line_no,"error":str(exc)})
  candidates.sort(key=lambda n:(region_rank(n["country"]),n["country"],n["protocol"],n["name"]))
  return candidates[:limit],errors
+def lookup_exit_ip(proxy_url,timeout):
+ try:
+  response=requests.get("https://iplogs.com/v1/summary",
+   proxies={"http":proxy_url,"https":proxy_url},timeout=timeout,
+   headers={"User-Agent":"SmartSub-CloudRobot/1.0"})
+  response.raise_for_status()
+  data=response.json()
+  def walk(value):
+   if isinstance(value,str):
+    try:return ipaddress.ip_address(value).compressed
+    except ValueError:return None
+   if isinstance(value,dict):
+    for key in ("ip","query","address","ipv4"):
+     if key in value:
+      found=walk(value[key])
+      if found:return found
+    for item in value.values():
+     found=walk(item)
+     if found:return found
+   if isinstance(value,list):
+    for item in value:
+     found=walk(item)
+     if found:return found
+   return None
+  return walk(data)
+ except Exception:
+  return None
+
 def curl_probe(proxy_url,url,accepted,timeout):
  cmd=["curl","-sS","-L","--connect-timeout","5","--max-time",str(timeout),"-o",os.devnull,"-w","%{http_code}|%{time_connect}|%{time_appconnect}|%{time_total}","-x",proxy_url,url]
  try:
@@ -79,7 +108,15 @@ def probe_one(candidate,mihomo,work_dir,port,timeout):
     try:tail=log_path.read_text(encoding="utf-8",errors="replace")[-500:]
     except Exception:tail=""
     return {name:{"ok":False,"status":0,"reason":"mihomo_start_failed"} for name,_,_ in APP_PROBES}
-   return {name:curl_probe(proxy_url,url,accepted,timeout) for name,url,accepted in APP_PROBES}
+   exit_ip=lookup_exit_ip(proxy_url,timeout)
+   results={name:curl_probe(proxy_url,url,accepted,timeout) for name,url,accepted in APP_PROBES}
+   for item in results.values():
+    if exit_ip:
+     item["evidence_binding"]={"exit_ip":exit_ip}
+     item["evidence_binding_status"]="bound"
+    else:
+     item["evidence_binding_status"]="unbound_exit_ip_unavailable"
+   return results
   finally:
    if process.poll() is None:
     process.terminate()
