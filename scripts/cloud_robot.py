@@ -8,6 +8,7 @@ import yaml
 SCRIPT_DIR=Path(__file__).resolve().parent
 sys.path.insert(0,str(SCRIPT_DIR))
 from generate_mihomo_config import build_proxy, build_config
+from identity import node_id as canonical_node_id, endpoint_id as canonical_endpoint_id
 APP_PROBES=(
  ("chatgpt","https://chatgpt.com/backend-api/me",{200,301,302,401}),
  ("gemini","https://gemini.google.com/",{200,301,302}),
@@ -29,9 +30,8 @@ def region_rank(country):
  if country in ASIA:return 2
  return 3
 def stable_node_id(proxy):
- identity={k:v for k,v in proxy.items() if k!="name"}
- raw=json.dumps(identity,sort_keys=True,ensure_ascii=False,separators=(",",":"))
- return hashlib.sha256(raw.encode()).hexdigest()
+ # Compatibility wrapper: preserve the historical node_id algorithm.
+ return canonical_node_id(proxy)
 def read_candidates(path,limit):
  candidates,errors=[],[]
  seen=set()
@@ -42,7 +42,7 @@ def read_candidates(path,limit):
    proxy=build_proxy(uri); country=extract_country(uri,proxy); node_id=stable_node_id(proxy)
    if node_id in seen:continue
    seen.add(node_id)
-   candidates.append({"id":node_id,"uri":uri,"proxy":proxy,"country":country,"protocol":proxy.get("type","unknown"),"name":urllib.parse.unquote(urllib.parse.urlsplit(uri).fragment) or f"{country} {proxy.get('type', 'node').upper()} {line_no}"})
+   candidates.append({"id":node_id,"node_id":node_id,"endpoint_id":canonical_endpoint_id(proxy),"uri":uri,"proxy":proxy,"country":country,"protocol":proxy.get("type","unknown"),"name":urllib.parse.unquote(urllib.parse.urlsplit(uri).fragment) or f"{country} {proxy.get('type', 'node').upper()} {line_no}"})
   except Exception as exc:errors.append({"line":line_no,"error":str(exc)})
  candidates.sort(key=lambda n:(region_rank(n["country"]),n["country"],n["protocol"],n["name"]))
  return candidates[:limit],errors
