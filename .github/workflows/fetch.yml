@@ -183,7 +183,12 @@ jobs:
               for key in ("candidates_tested", "formal", "provisional", "rejected"):
                   f.write(f"- {key}: **{summary.get(key, 0)}**\n")
               f.write(f"- Required consecutive passing days: **{policy.get('required_consecutive_days', 'not completed')}**\n")
-              f.write("- App probes: ChatGPT / Gemini / Roblox\n")
+              f.write("- App probes: ChatGPT / Gemini / Roblox / Claude.ai / Anthropic.com\\n")
+              if Path("realworld_quality_report.json").is_file():
+                  real = json.loads(Path("realworld_quality_report.json").read_text(encoding="utf-8"))
+                  rs = real.get("summary", {})
+                  f.write(f"- Real-world tested: **{rs.get('candidates_tested', 0)}**; all app + DNS pass: **{rs.get('passed', 0)}**\\n")
+                  f.write("- IP intelligence is informational; WebRTC is not inferred from curl\\n")
           PY
           else
             echo "Cloud robot report was not generated." >> "$GITHUB_STEP_SUMMARY"
