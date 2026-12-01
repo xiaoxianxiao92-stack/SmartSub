@@ -55,6 +55,16 @@ jobs:
           chmod +x ./mihomo
           ./mihomo -v
 
+      - name: Publish provisional candidate pool
+        run: |
+          python scripts/publish_candidates.py \\
+            --input sub/high_quality_nodes.txt \\
+            --mihomo ./mihomo \\
+            --max-nodes 200 \\
+            --output-yaml test_nodes_provisional.yaml \\
+            --output-uris test_nodes_provisional.txt
+          ./mihomo -t -f test_nodes_provisional.yaml
+
       - name: Run cloud robot unit tests
         run: python -m unittest discover -s tests -p "test_cloud_robot.py" -v
 
@@ -62,20 +72,22 @@ jobs:
         id: admission
         timeout-minutes: 20
         run: |
-          python scripts/cloud_robot.py \
-            --input sub/high_quality_nodes.txt \
-            --state state/cloud_robot_state.json \
-            --mihomo ./mihomo \
-            --max-candidates 20 \
-            --required-days 3 \
+          python scripts/cloud_robot.py \\
+            --input sub/high_quality_nodes.txt \\
+            --state state/cloud_robot_state.json \\
+            --mihomo ./mihomo \\
+            --max-candidates 20 \\
+            --required-days 3 \\
+            --provisional-yaml test_nodes_app_provisional.yaml \\
+            --provisional-uris test_nodes_app_provisional.txt \\
             --timeout 10
           ./mihomo -t -f test_nodes.yaml
-          ./mihomo -t -f test_nodes_provisional.yaml
+          ./mihomo -t -f test_nodes_app_provisional.yaml
 
-      - name: Fail closed when admission did not complete
+      - name: Fail closed for formal feed only
         if: always() && steps.admission.outcome != 'success'
         run: |
-          echo "::warning::Admission did not complete; clearing the formal subscription to prevent stale nodes from remaining published."
+          echo "::warning::Admission did not complete; clearing only the formal feed. The independently validated provisional pool is retained."
           : > test_nodes.txt
           cat > test_nodes.yaml <<'YAML'
           mixed-port: 7890
@@ -90,21 +102,7 @@ jobs:
           rules:
             - MATCH,DIRECT
           YAML
-          : > test_nodes_provisional.txt
-          cat > test_nodes_provisional.yaml <<'YAML'
-          mixed-port: 7891
-          allow-lan: false
-          mode: rule
-          log-level: warning
-          proxies: []
-          proxy-groups:
-            - name: Proxy
-              type: select
-              proxies: [DIRECT]
-          rules:
-            - MATCH,DIRECT
-          YAML
-          python -c 'import json; from pathlib import Path; Path("cloud_robot_report.json").write_text(json.dumps({"summary":{"candidates_tested":0,"formal":0,"provisional":0,"rejected":0,"status":"admission_incomplete"}}, indent=2)+"\n", encoding="utf-8")'
+          python -c 'import json; from pathlib import Path; Path("cloud_robot_report.json").write_text(json.dumps({"summary":{"candidates_tested":0,"formal":0,"provisional":0,"rejected":0,"status":"admission_incomplete"}}, indent=2)+"\\n", encoding="utf-8")'
 
       - name: Write workflow summary
         if: always()
@@ -118,11 +116,11 @@ jobs:
           summary = report["summary"]
           policy = report.get("policy", {})
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-              f.write("# SmartSub Cloud Robot\n\n")
+              f.write("# SmartSub Cloud Robot\\n\\n")
               for key in ("candidates_tested", "formal", "provisional", "rejected"):
-                  f.write(f"- {key}: **{summary.get(key, 0)}**\n")
-              f.write(f"- Required consecutive passing days: **{policy.get('required_consecutive_days', 'not completed')}**\n")
-              f.write("- App probes: ChatGPT / Gemini / Roblox\n")
+                  f.write(f"- {key}: **{summary.get(key, 0)}**\\n")
+              f.write(f"- Required consecutive passing days: **{policy.get('required_consecutive_days', 'not completed')}**\\n")
+              f.write("- App probes: ChatGPT / Gemini / Roblox\\n")
           PY
           else
             echo "Cloud robot report was not generated." >> "$GITHUB_STEP_SUMMARY"
@@ -133,9 +131,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/cloud_robot_state.json cloud_robot_report.json test_nodes.txt test_nodes.yaml
+          git add state/cloud_robot_state.json cloud_robot_report.json test_nodes.txt test_nodes.yaml test_nodes_provisional.txt test_nodes_provisional.yaml
           if ! git diff --cached --quiet; then
-            git commit -m "🤖 Cloud Robot: refresh validated node pool"
+            git commit -m "🤖 Cloud Robot: refresh validated node pools"
             git push origin HEAD:main
           else
             echo "No changes to publish."
