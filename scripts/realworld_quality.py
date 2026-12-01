@@ -7,7 +7,7 @@ from pathlib import Path
 SCRIPT_DIR=Path(__file__).resolve().parent
 sys.path.insert(0,str(SCRIPT_DIR))
 import requests, yaml
-from cloud_robot import read_candidates
+from cloud_robot import read_candidates, region_rank
 from generate_mihomo_config import build_config
 
 APP_PROBES = (
@@ -67,6 +67,21 @@ def summarize_ip(data):
     for key in ("location","network","flags","privacy","health","type","categories"):
         if key in data and isinstance(data[key],(dict,str,int,float,bool)): out[key]=data[key]
     return out
+def select_diverse(candidates, limit):
+    """Round-robin countries within the preferred region order."""
+    buckets={}
+    for item in sorted(candidates,key=lambda n:(region_rank(n["country"]),n["country"],n["protocol"],n["name"])):
+        buckets.setdefault(item["country"],[]).append(item)
+    countries=sorted(buckets,key=lambda country:(region_rank(country),country))
+    selected=[]
+    while len(selected)<limit:
+        advanced=False
+        for country in countries:
+            if buckets[country]:
+                selected.append(buckets[country].pop(0)); advanced=True
+                if len(selected)>=limit: break
+        if not advanced: break
+    return selected
 def test_candidate(candidate, mihomo, port, timeout):
     proxy=dict(candidate["proxy"]); proxy["name"]="candidate"
     config=build_config(proxy,port,"warning")
