@@ -9,7 +9,7 @@ sys.path.insert(0,str(SCRIPT_DIR))
 import requests, yaml
 from cloud_robot import read_candidates, region_rank
 from generate_mihomo_config import build_config
-from identity import endpoint_id as canonical_endpoint_id, evidence_binding
+from identity import current_run_id, endpoint_id as canonical_endpoint_id, evidence_binding
 
 APP_PROBES = (
     ("chatgpt", "https://chatgpt.com/backend-api/me", {200, 301, 302, 401}),
@@ -188,7 +188,7 @@ def main():
     profile=make_profile([p for _,p in passed])
     Path(args.output_yaml).write_text(yaml.safe_dump(profile,allow_unicode=True,sort_keys=False),encoding="utf-8")
     Path(args.output_uris).write_text("".join(c["uri"]+"\n" for c,_ in passed),encoding="utf-8")
-    report={"standard":"real-world usability v1","generated_at":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
+    report={"schema_version":1,"run_id":current_run_id(),"standard":"real-world usability v1","generated_at":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
         "policy":{"targets":[n for n,_,_ in APP_PROBES],"required_all_apps":True,"dns_over_https_through_proxy":True,
                   "ip_intel":"iplogs.com keyless lookup; informational signals, not an automatic reject"},
         "summary":{"candidates_available":len(all_candidates),"candidates_tested":len(candidates),"passed":len(passed),"rejected":len(candidates)-len(passed),
