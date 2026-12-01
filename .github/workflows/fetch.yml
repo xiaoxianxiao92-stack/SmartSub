@@ -199,7 +199,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/cloud_robot_state.json cloud_robot_report.json realworld_quality_report.json test_nodes.txt test_nodes.yaml test_nodes_raw_candidates.txt test_nodes_raw_candidates.yaml test_nodes_provisional.txt test_nodes_provisional.yaml test_nodes_app_provisional.txt test_nodes_app_provisional.yaml
+          for file in state/cloud_robot_state.json cloud_robot_report.json realworld_quality_report.json test_nodes.txt test_nodes.yaml test_nodes_raw_candidates.txt test_nodes_raw_candidates.yaml test_nodes_provisional.txt test_nodes_provisional.yaml test_nodes_app_provisional.txt test_nodes_app_provisional.yaml; do
+            if [ -f "$file" ]; then git add "$file"; fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "🤖 Cloud Robot: refresh validated node pools"
             git push origin HEAD:main
