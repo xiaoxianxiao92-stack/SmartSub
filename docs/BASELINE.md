@@ -104,7 +104,7 @@
 4. 单测失败后仍可能执行 always commit。
 5. 当前只有一个 job，没有 job-level needs 形成显式关卡边界。
 6. 多个脚本分别写入候选/临时/正式文件，尚无统一 run_id、manifest 和原子发布指针。
-7. admission 未成功时的 always 清理步骤会清空正式池，与失败保留上一有效正式版本的目标冲突。
+7. admission 未成功时，workflow 明确通过 `if: always() && steps.admission.outcome != 'success'` 执行 fail-closed 清理，主动清空 `test_nodes.txt/.yaml`。这是当前 workflow 的既定失败策略，不是偶发副作用；它与“失败时保留上一有效正式版本”的目标直接冲突。进入 S3 修改发布逻辑前，必须先明确改变这一设计决定，不能只把清理步骤机械改成保留文件。
 8. git add 提交当前工作树产物，缺少本轮批次清单和逐项验收记录。
 
 ## 6. 与新版五项测试标准的差异
