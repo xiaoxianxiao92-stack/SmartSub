@@ -98,7 +98,8 @@ def update_state(state,candidate,results,today):
   else:streak=1
   status="formal" if streak>=int(state.get("required_consecutive_days",3)) else "provisional"
  else:streak=0;status="rejected"
- nodes[candidate["node_id"]]={"node_id":candidate["node_id"],"endpoint_id":candidate["endpoint_id"],"country":candidate["country"],"protocol":candidate["protocol"],"name":candidate["name"],"status":status,"pass_streak":streak,"last_test_date":today.isoformat(),"last_test_at":utc_now().isoformat(),"app_results":results}
+ node_key=candidate.get("node_id",candidate["id"])
+ nodes[node_key]={"node_id":node_key,"endpoint_id":candidate.get("endpoint_id"),"country":candidate["country"],"protocol":candidate["protocol"],"name":candidate["name"],"status":status,"pass_streak":streak,"last_test_date":today.isoformat(),"last_test_at":utc_now().isoformat(),"app_results":results}
  return status,streak
 def make_profile(proxies):
  names=[p["name"] for p in proxies]
@@ -145,7 +146,7 @@ def main():
     proxy=dict(candidate["proxy"]);proxy["name"]=candidate["name"]
     (formal if status=="formal" else provisional).append((candidate,proxy))
    else:rejected.append(candidate)
-   detail.append({"id":candidate["node_id"],"node_id":candidate["node_id"],"endpoint_id":candidate["endpoint_id"],"country":candidate["country"],"protocol":candidate["protocol"],"status":status,"pass_streak":streak,"app_results":results})
+   detail.append({"id":candidate.get("node_id",candidate["id"]),"node_id":candidate.get("node_id",candidate["id"]),"endpoint_id":candidate.get("endpoint_id"),"country":candidate["country"],"protocol":candidate["protocol"],"status":status,"pass_streak":streak,"app_results":results})
    print(f"[{index+1}/{len(candidates)}] {candidate['country']} {candidate['protocol']} -> {status} (streak={streak})")
  cutoff=today-dt.timedelta(days=30)
  for node_id,record in list(state["nodes"].items()):
