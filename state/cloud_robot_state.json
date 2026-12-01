@@ -521,6 +521,535 @@
           "reason": "mihomo_start_failed"
         }
       }
+    },
+    "d5a7dff48f6b9981c5e5494f9548e8fcc82ae4148210b53bbc87ebdfdc0b6c76": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 1",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:49:46.945969+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": true,
+          "status": 401,
+          "reason": "pass",
+          "proxy_connect_ms": 0.13,
+          "tls_handshake_ms": 82.25,
+          "total_ms": 168.37
+        },
+        "gemini": {
+          "ok": false,
+          "status": 403,
+          "reason": "http_403",
+          "proxy_connect_ms": 0.14,
+          "tls_handshake_ms": 122.33,
+          "total_ms": 249.71
+        },
+        "roblox": {
+          "ok": true,
+          "status": 200,
+          "reason": "pass",
+          "proxy_connect_ms": 0.12,
+          "tls_handshake_ms": 208.38,
+          "total_ms": 303.29
+        }
+      }
+    },
+    "10fe835a104fdafe5a1a02eb0056c3dbaad08928c8357200ae296f38f3295a75": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 10",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:49:55.475211+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "54029f9e9b2ed0cf86af866f4343f79742da194ac0b23810716a850a0efe3e62": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 112",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:50:03.523646+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "bb7b5873cda40aa084d94abe02c3afd12a64fff88c4329e1d1bcbe10d3f7e8a8": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 127",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:50:11.571990+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "fabeb4a7e1449ac9c944d21e31ed018914338bc9910537493103db764e74c99c": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 139",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:50:19.619959+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "cbe701a840bc71977323561d36adb41cfeef6eb0656989ed43ab8e134f66bed9": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 14",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:50:27.668043+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "23e290838435ba1bd929fda2b3566e9197312ac7833a644537cb531cfe541946": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 146",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:50:35.716619+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "9b9c57e9a0454aea418e58e6eeea14349167b520d2aebfbb4473368546b57c17": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 2",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:50:43.791907+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "db0f5a80c269f3932863026dc9e313ff49b03622997fd9b2073e9d72916c4c40": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 22",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:50:51.840973+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "496855b19e683f3e4ff8bef5358b5ed2c7736b402dd189ca2ec4c0804a99477d": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 23",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:50:59.888153+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "5abb559ffff872031e850e24e917727208e14320524acac306b0f145449ee059": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 24",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:51:07.936178+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "45dfc81ed2759425751f1de0b1befad798febd9610d00903eb0a5a9adf2cd055": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 27",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:51:17.991690+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "5980bfc046d0b73f99bb901018f13790fb07e7af2ef712abfb588a79db41c20e": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 28",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:51:26.038675+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "960f100a0a81a74abb33f78d35007288be445710ece098ae33c48f53e4088f2d": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 3",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:51:34.086834+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "31c09faab2745c85d1c31dadd71cfb92230b7b6478ad8568a0d70100d2170254": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 30",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:51:42.134757+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "f765cffd144cd380423fad86255d71ef88e0122c93a61016ad8027a4ccee44f9": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 31",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:51:50.183058+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "7add0669a879205bb9b4968fbc731793e1ee8dade452f3d19fda2832c7fa41c4": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 33",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:51:58.230826+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "a68a2b7cc7530d75a9565c3412b2bbf281ece7ef6a8e3eb018d920d31c8641d7": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 37",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:52:06.278177+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "25e51c9d92609b032a03f7e93651ccab03c71e71aa06450e9cb8226d74fd4638": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 38",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:52:14.326322+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
+    },
+    "d3c1a84b5164c2f5715f520e4082e92eee94fc26522d0cb0a853d6216336d19b": {
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 41",
+      "status": "rejected",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-01",
+      "last_test_at": "2026-12-01T05:52:22.374520+00:00",
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_start_failed"
+        }
+      }
     }
   }
 }
