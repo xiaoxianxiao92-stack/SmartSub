@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.identity import endpoint_id, evidence_binding, node_id
+from scripts.identity import current_run_id, endpoint_id, evidence_binding, node_id, source_id
 
 
 class IdentityContractTests(unittest.TestCase):
@@ -21,6 +21,15 @@ class IdentityContractTests(unittest.TestCase):
         a = {"type": "vless", "server": "EXAMPLE.com", "port": 443, "uuid": "x"}
         b = {"type": "vless", "server": "example.COM", "port": 443, "uuid": "y"}
         self.assertEqual(endpoint_id(a), endpoint_id(b))
+
+    def test_source_id_is_stable_and_kind_scoped(self):
+        self.assertEqual(source_id("page", "https://EXAMPLE.com/path#frag"),
+                         source_id("page", "https://example.com/path"))
+        self.assertNotEqual(source_id("page", "https://example.com/path"),
+                            source_id("subscription", "https://example.com/path"))
+
+    def test_run_id_is_present(self):
+        self.assertTrue(current_run_id())
 
     def test_evidence_binding_uses_the_correct_identity_scope(self):
         node = "a" * 64
