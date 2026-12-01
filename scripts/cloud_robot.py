@@ -98,7 +98,7 @@ def update_state(state,candidate,results,today):
   else:streak=1
   status="formal" if streak>=int(state.get("required_consecutive_days",3)) else "provisional"
  else:streak=0;status="rejected"
- nodes[candidate["id"]]={"country":candidate["country"],"protocol":candidate["protocol"],"name":candidate["name"],"status":status,"pass_streak":streak,"last_test_date":today.isoformat(),"last_test_at":utc_now().isoformat(),"app_results":results}
+ nodes[candidate["node_id"]]={"node_id":candidate["node_id"],"endpoint_id":candidate["endpoint_id"],"country":candidate["country"],"protocol":candidate["protocol"],"name":candidate["name"],"status":status,"pass_streak":streak,"last_test_date":today.isoformat(),"last_test_at":utc_now().isoformat(),"app_results":results}
  return status,streak
 def make_profile(proxies):
  names=[p["name"] for p in proxies]
@@ -122,9 +122,18 @@ def main():
  candidates,parse_errors=read_candidates(input_path,args.max_candidates)
  if not candidates:raise SystemExit("No supported candidates parsed; refusing to publish.")
  state_path=Path(args.state);state_path.parent.mkdir(parents=True,exist_ok=True)
- state=json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"schema_version":1,"nodes":{}}
+ state=json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"schema_version":2,"nodes":{}}
  if not isinstance(state,dict) or not isinstance(state.get("nodes",{}),dict):raise SystemExit("State file schema invalid; refusing to overwrite it.")
- state["schema_version"]=1;state["required_consecutive_days"]=args.required_days
+ # v1 keys already use the canonical historical node_id. Preserve their streaks;
+ # endpoint_id cannot be reconstructed without the original proxy config, so mark
+ # those records pending until that node is observed again.
+ for legacy_id,record in state["nodes"].items():
+  if isinstance(record,dict):
+   record.setdefault("node_id",legacy_id)
+   record.setdefault("endpoint_id",None)
+   if not record.get("endpoint_id"):
+    record.setdefault("identity_migration_status","legacy_endpoint_unknown")
+ state["schema_version"]=2;state["required_consecutive_days"]=args.required_days
  today=utc_date();formal=[];provisional=[];rejected=[];detail=[]
  with tempfile.TemporaryDirectory(prefix="smartsub-robot-") as temp:
   base=Path(temp)
@@ -136,7 +145,7 @@ def main():
     proxy=dict(candidate["proxy"]);proxy["name"]=candidate["name"]
     (formal if status=="formal" else provisional).append((candidate,proxy))
    else:rejected.append(candidate)
-   detail.append({"id":candidate["id"],"country":candidate["country"],"protocol":candidate["protocol"],"status":status,"pass_streak":streak,"app_results":results})
+   detail.append({"id":candidate["node_id"],"node_id":candidate["node_id"],"endpoint_id":candidate["endpoint_id"],"country":candidate["country"],"protocol":candidate["protocol"],"status":status,"pass_streak":streak,"app_results":results})
    print(f"[{index+1}/{len(candidates)}] {candidate['country']} {candidate['protocol']} -> {status} (streak={streak})")
  cutoff=today-dt.timedelta(days=30)
  for node_id,record in list(state["nodes"].items()):
