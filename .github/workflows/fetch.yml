@@ -1,6 +1,12 @@
 name: SmartSub Cloud Robot
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/fetch.yml"
+      - "scripts/publish_candidates.py"
+      - "scripts/cloud_robot.py"
   workflow_dispatch:
   schedule:
     - cron: "0 20 * * *"
