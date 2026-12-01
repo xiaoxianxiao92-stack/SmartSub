@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartsub.invalid/schemas/data-contract.v1.json",
+  "title": "SmartSub data contract v1",
+  "type": "object",
+  "required": ["schema_version", "run_id", "sources", "nodes", "evidence"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["source_id", "kind", "url"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["subscription", "page", "repository", "manual"]},
+        "url": {"type": "string", "format": "uri"}
+      },
+      "additionalProperties": true
+    },
+    "node": {
+      "type": "object",
+      "required": ["node_id", "endpoint_id", "proxy"],
+      "properties": {
+        "node_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "endpoint_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "proxy": {"type": "object"},
+        "source_ids": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["evidence_id", "evidence_type", "observed_at", "observer", "binding", "result"],
+      "properties": {
+        "evidence_id": {"type": "string", "minLength": 1},
+        "evidence_type": {"enum": ["configuration", "connectivity", "application", "dns", "ip_intelligence", "webrtc"]},
+        "observed_at": {"type": "string", "format": "date-time"},
+        "observer": {
+          "type": "object",
+          "required": ["kind"],
+          "properties": {
+            "kind": {"enum": ["github_runner", "user_client", "other"]},
+            "region": {"type": ["string", "null"]},
+            "egress_ip": {"type": ["string", "null"]}
+          },
+          "additionalProperties": true
+        },
+        "binding": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "node_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "endpoint_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "exit_ip": {"type": "string"}
+          }
+        },
+        "result": {"type": "object"}
+      },
+      "allOf": [
+        {"if": {"properties": {"evidence_type": {"const": "configuration"}}}, "then": {"properties": {"binding": {"required": ["node_id"]}}}},
+        {"if": {"properties": {"evidence_type": {"const": "connectivity"}}}, "then": {"properties": {"binding": {"required": ["endpoint_id"]}}}},
+        {"if": {"properties": {"evidence_type": {"const": "application"}}}, "then": {"properties": {"binding": {"required": ["exit_ip"]}}}}
+      ],
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
