@@ -60,3 +60,10 @@ Every strict-admission candidate is observed through its own Mihomo proxy twice:
 If no confirmed region list exists and there is no previous formal pool with measured egress identities, the workflow enters report-only bootstrap mode. It skips the real-world app/DNS screening stage, performs the two egress observations, records measured region/country counts, and keeps formal/provisional app pools empty. The report marks `awaiting_region_confirmation`.
 
 After reviewing the report, set the repository Actions variable `SMARTSUB_ALLOWED_REGIONS` to a comma-separated list using `US`, `Europe`, `Asia`, and/or `Other`. The next run uses only those measured egress regions. If the variable is unset but a previous formal pool with measured egress exists, the fallback is the region(s) with the highest share in that previous formal pool.
+
+
+## Fast acceptance lane
+
+Push-triggered validation runs and manual runs default to the fast lane. They reuse the latest successful discovery + collection snapshot when it is no older than 24 hours; otherwise they collect fresh data. The fast lane checks the first 40 parsed candidates and writes the measured-egress region/stability report, including tested candidate count and total elapsed time. Manual dispatch can select `full` to bypass the cache and run the full candidate scan.
+
+The daily scheduled workflow always performs fresh discovery and collection and uses the full candidate limit. Bootstrap is report-only and is capped at 40 candidates even on a scheduled run. New validation commits replace older validation runs; scheduled runs use a separate concurrency group and are never cancelled by validation pushes or by another scheduled run.
