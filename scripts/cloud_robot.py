@@ -70,25 +70,24 @@ def _find_ip(value):
    if found:return found
  return None
 
-def lookup_exit_identity(proxy_url,timeout):
- """Return observed public IP, ISO country code/name and ASN from IPLogs."""
- response=requests.get("https://iplogs.com/v1/summary",
-  proxies={"http":proxy_url,"https":proxy_url},timeout=timeout,
-  headers={"User-Agent":"SmartSub-CloudRobot/1.0"})
- response.raise_for_status()
- data=response.json()
+def parse_exit_identity(data):
+ """Normalize both flat /v1/summary and nested ip_info response shapes."""
  if not isinstance(data,dict): raise ValueError("invalid_ip_intel_response")
  info=data.get("ip_info") if isinstance(data.get("ip_info"),dict) else data
  ip=_find_ip(info) or _find_ip(data)
  country_code=info.get("country_code") or data.get("country_code")
  country_name=info.get("country") or data.get("country")
  asn=info.get("asn") or data.get("asn")
- return {
-  "exit_ip":ip,
-  "exit_country":str(country_code).upper() if country_code else None,
-  "exit_country_name":country_name,
-  "exit_asn":str(asn) if asn else None,
- }
+ return {"exit_ip":ip,"exit_country":str(country_code).upper() if country_code else None,
+  "exit_country_name":country_name,"exit_asn":str(asn) if asn else None}
+
+def lookup_exit_identity(proxy_url,timeout):
+ """Return observed public IP, ISO country code/name and ASN from IPLogs."""
+ response=requests.get("https://iplogs.com/v1/summary",
+  proxies={"http":proxy_url,"https":proxy_url},timeout=timeout,
+  headers={"User-Agent":"SmartSub-CloudRobot/1.0"})
+ response.raise_for_status()
+ return parse_exit_identity(response.json())
 
 def compare_exit_observations(first,second):
  keys=("exit_ip","exit_country","exit_asn")
@@ -267,6 +266,7 @@ def main():
     else:
      if status in ("formal","provisional") and stability.get("stable") and region_name(stability.get("exit_country")) not in allowed:
       status="region_excluded"
+      state["nodes"][candidate["id"]]["status"]="region_excluded"
      rejected.append(candidate)
    detail.append({"id":candidate["id"],"node_id":candidate["id"],"endpoint_id":candidate.get("endpoint_id"),"candidate_country_hint":candidate["country"],"protocol":candidate["protocol"],"status":status,"pass_streak":streak,"exit_stability":stability,"exit_ip":stability.get("exit_ip"),"exit_country":stability.get("exit_country"),"exit_country_name":stability.get("exit_country_name"),"exit_asn":stability.get("exit_asn"),"app_results":results.get("apps",{})})
    print(f"[{index+1}/{len(candidates)}] {candidate['protocol']} egress={stability.get('exit_country') or '?'} stability={stability.get('status')} -> {status} (streak={streak})")
