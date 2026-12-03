@@ -157,6 +157,8 @@ def probe_one(candidate,mihomo,work_dir,port,timeout,bootstrap=False,diagnostics
     process_started=True
    except Exception as exc:
     diagnostic.update(classify_mihomo_failure(False,None,False),error_type=type(exc).__name__)
+    failed={name:{"ok":False,"status":0,"reason":diagnostic["category"]} for name,_,_ in APP_PROBES}
+    return {"apps":failed,"exit_stability":{"status":"unknown","stable":False,"reason":diagnostic["category"]},"mihomo_diagnostic":diagnostic}
    if process_started:
     proxy_url=f"http://127.0.0.1:{port}"; deadline=time.monotonic()+8
     while time.monotonic()<deadline:
