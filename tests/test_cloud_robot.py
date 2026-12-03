@@ -113,4 +113,12 @@ class ExitIdentityTests(unittest.TestCase):
   self.assertTrue(explicit)
   self.assertFalse(bootstrap)
 
+
+ def test_asn_only_change_between_runs_does_not_reset_streak(self):
+  from scripts.cloud_robot import update_state
+  state={"required_consecutive_days":3,"nodes":{"abc":{"last_test_date":"2026-01-01","pass_streak":2,"exit_ip":"203.0.113.10","exit_country":"US","exit_asn":"AS64500"}}}
+  candidate={"id":"abc","country":"US","protocol":"vless","name":"US Vless"}
+  stability={"status":"stable","stable":True,"exit_ip":"203.0.113.10","exit_country":"US","exit_country_name":"United States","exit_asn":"AS64501"}
+  self.assertEqual(update_state(state,candidate,{"exit_stability":stability,"apps":{"chatgpt":{"ok":True}}},dt.date(2026,1,2)),("formal",3))
+
 if __name__=="__main__":unittest.main()
