@@ -396,7 +396,7 @@ class SuperCollector:
             if page is None:
                 continue
             for link in self.page_links(page, url):
-                self.add_candidate(link)
+                self.add_candidate_safely(link, url)
                 host = (urlparse(link).hostname or "").lower()
                 if len(queue) + len(visited) < self.max_pages and host == (urlparse(url).hostname or "").lower():
                     if link not in visited and link not in queue and not is_subscription_candidate(link):
