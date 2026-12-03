@@ -27,8 +27,16 @@ class WorkflowRetentionTests(unittest.TestCase):
 
     def test_fast_acceptance_uses_40_candidates_and_full_schedule_is_unbounded(self):
         self.assertIn("options: [fast, full]", self.text)
-        self.assertIn('out.write("max_candidates=" + ("40" if fast else "10000")', self.text)
+        self.assertIn('max_candidates = str(sample) if sample else ("40" if fast else "10000")', self.text)
+        self.assertIn("sample not in (0, 3, 4, 5)", self.text)
         self.assertIn('--max-candidates "${{ steps.region_policy.outputs.max_candidates }}"', self.text)
+
+    def test_mihomo_diagnostics_are_bounded_and_artifact_is_retained_briefly(self):
+        self.assertIn("diagnostic_sample_size", self.text)
+        self.assertIn("diagnostics_enabled=", self.text)
+        self.assertIn("Upload redacted Mihomo diagnostics", self.text)
+        self.assertIn("retention-days: 3", self.text)
+        self.assertIn("--diagnostic-log-dir", self.text)
 
     def test_recent_collection_cache_is_reused_only_for_fresh_fast_runs(self):
         self.assertIn("actions/cache/restore@v4", self.text)
