@@ -204,7 +204,7 @@ jobs:
         id: region_policy
         env:
           REQUESTED_FAST: ${{ github.event_name != 'schedule' && (github.event_name != 'workflow_dispatch' || inputs.run_mode != 'full') }}
-          DIAGNOSTIC_SAMPLE_SIZE: ${{ inputs.diagnostic_sample_size || 0 }}
+          DIAGNOSTIC_SAMPLE_SIZE: ${{ inputs.diagnostic_sample_size || (github.event_name == 'push' && contains(github.event.head_commit.message, '[mihomo-diagnostic]') && 3) || 0 }}
         run: |
           python - <<'PY'
           import json, os
