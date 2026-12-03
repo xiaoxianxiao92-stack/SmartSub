@@ -174,12 +174,14 @@ def update_state(state,candidate,results,today):
  else:
   identity=stability or {}
   old_ip=old.get("exit_ip");old_country=old.get("exit_country")
+  legacy_identity=bool(old) and not old_ip
   changed=bool(old_ip and identity.get("exit_ip") and old_ip!=identity.get("exit_ip")) or bool(old_country and identity.get("exit_country") and old_country!=identity.get("exit_country"))
   if changed:
    status="identity_changed";streak=0;record_apps={}
   else:
    passed=bool(apps) and all(item.get("ok") is True for item in apps.values())
-   previous_date=old.get("last_test_date");previous_streak=int(old.get("pass_streak",0) or 0)
+   previous_date=None if legacy_identity else old.get("last_test_date")
+   previous_streak=0 if legacy_identity else int(old.get("pass_streak",0) or 0)
    if passed:
     if previous_date==today.isoformat():streak=max(1,previous_streak)
     elif previous_date:
@@ -205,6 +207,15 @@ def region_distribution(rows):
  counts=Counter(region_name(row.get("exit_country") or "UNK") for row in rows if row.get("exit_country"))
  total=sum(counts.values())
  return {region:{"count":counts.get(region,0),"share":round(counts.get(region,0)/total,4) if total else 0.0} for region in ("US","Europe","Asia","Other")}
+
+def choose_region_policy(allowed_regions,formal_nodes):
+ allowed={x.strip() for x in allowed_regions.split(",") if x.strip()}
+ explicit=bool(allowed)
+ counts=Counter(region_name(r["exit_country"]) for r in formal_nodes if r.get("exit_country"))
+ if not allowed and counts:
+  highest=max(counts.values())
+  allowed={region for region,count in counts.items() if count==highest}
+ return allowed,explicit,not bool(allowed)
 
 def main():
  parser=argparse.ArgumentParser()
@@ -233,13 +244,7 @@ def main():
    record["identity_migration_status"]="awaiting_measured_exit"
  state["schema_version"]=3;state["required_consecutive_days"]=args.required_days
  formal_baseline=[r for r in state["nodes"].values() if isinstance(r,dict) and r.get("status")=="formal" and r.get("exit_ip") and r.get("exit_country")]
- baseline_counts=Counter(region_name(r["exit_country"]) for r in formal_baseline)
- allowed={x.strip() for x in args.allowed_regions.split(",") if x.strip()}
- explicit_regions=bool(allowed)
- if not explicit_regions and baseline_counts:
-  top=max(baseline_counts.values())
-  allowed={region for region,count in baseline_counts.items() if count==top}
- bootstrap=not allowed
+ allowed,explicit_regions,bootstrap=choose_region_policy(args.allowed_regions,formal_baseline)
  today=utc_date();formal=[];provisional=[];rejected=[];detail=[];stable_rows=[]
  rotating_count=0;unknown_count=0;exit_change_reset_count=0
  with tempfile.TemporaryDirectory(prefix="smartsub-robot-") as temp:
@@ -283,7 +288,7 @@ def main():
  state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  region_rows=[{"exit_country":r["exit_country"]} for r in stable_rows]
  countries=Counter(r["exit_country"] for r in stable_rows if r.get("exit_country"))
- report={"schema_version":2,"run_id":current_run_id(),"generated_at":utc_now().isoformat(),"policy":{"required_consecutive_days":args.required_days,"apps":[name for name,_,_ in APP_PROBES],"max_candidates_per_run":args.max_candidates,"exit_observations_per_node":2,"region_source":"measured_exit_country","allowed_regions":sorted(allowed),"region_policy":"awaiting_confirmation" if bootstrap else ("explicit" if explicit_regions else "previous_formal_majority"),"bootstrap_report_only":bootstrap},"summary":{"candidates_tested":len(candidates),"formal":len(formal),"provisional":len(provisional),"rejected":len(rejected),"parse_errors":len(parse_errors),"stable_nodes":len(stable_rows),"rotating_rejected":rotating_count,"exit_identity_unknown":unknown_count,"exit_change_reset_count":exit_change_reset_count,"region_distribution":region_distribution(region_rows),"country_distribution":dict(sorted(countries.items())),"status":"awaiting_region_confirmation" if bootstrap else "completed"},"results":detail,"parse_errors":parse_errors[:100]}
+ report={"schema_version":2,"run_id":current_run_id(),"generated_at":utc_now().isoformat(),"policy":{"required_consecutive_days":args.required_days,"apps":[name for name,_,_ in APP_PROBES],"max_candidates_per_run":args.max_candidates,"exit_observations_per_node":2,"region_source":"measured_exit_country","allowed_regions":sorted(allowed),"region_policy":"awaiting_confirmation" if bootstrap else ("explicit" if explicit_regions else "previous_formal_majority"),"bootstrap_report_only":bootstrap},"summary":{"candidates_tested":len(candidates),"formal":len(formal),"provisional":len(provisional),"rejected":len(rejected),"parse_errors":len(parse_errors),"stable_nodes":len(stable_rows),"rotating_rejected":rotating_count,"exit_identity_unknown":unknown_count,"exit_change_reset_count":exit_change_reset_count,"region_distribution":region_distribution(region_rows),"country_distribution":dict(sorted(countries.items())),"status":"awaiting_region_confirmation" if bootstrap else "completed"},"formal_nodes":[{"name":c["name"],"exit_ip":state["nodes"].get(c["id"],{}).get("exit_ip"),"exit_country":state["nodes"].get(c["id"],{}).get("exit_country"),"exit_country_name":state["nodes"].get(c["id"],{}).get("exit_country_name"),"exit_asn":state["nodes"].get(c["id"],{}).get("exit_asn"),"exit_stability":state["nodes"].get(c["id"],{}).get("exit_stability")} for c,_ in formal],"results":detail,"parse_errors":parse_errors[:100]}
  Path(args.report).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(json.dumps(report["summary"],ensure_ascii=False));return 0
 if __name__=="__main__":raise SystemExit(main())
