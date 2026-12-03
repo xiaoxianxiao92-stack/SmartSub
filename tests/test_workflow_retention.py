@@ -1,0 +1,45 @@
+import unittest
+from pathlib import Path
+
+WORKFLOW = Path(__file__).resolve().parents[1] / ".github/workflows/fetch.yml"
+
+
+class WorkflowRetentionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.text = WORKFLOW.read_text(encoding="utf-8")
+
+    def test_primary_and_backup_schedules_are_off_the_hour(self):
+        self.assertIn('cron: "17 20 * * *"', self.text)
+        self.assertIn('cron: "47 20 * * *"', self.text)
+
+    def test_backup_runs_only_when_no_schedule_succeeded_today(self):
+        self.assertIn("context.payload.schedule !== backupCron", self.text)
+        self.assertIn("run.conclusion === 'success'", self.text)
+        self.assertIn("run.created_at.slice(0, 10) === today", self.text)
+        self.assertIn("needs.schedule-gate.outputs.run == 'true'", self.text)
+
+    def test_destructive_failure_cleanup_steps_are_removed(self):
+        self.assertNotIn("Clear stale candidate feed", self.text)
+        self.assertNotIn("Clear stale usable feed", self.text)
+        self.assertNotIn("Fail closed for formal feed only", self.text)
+
+    def test_candidate_and_realworld_pools_publish_only_after_validation(self):
+        self.assertIn('--output-yaml "$STAGING_DIR/raw_candidates.yaml"', self.text)
+        self.assertIn('./mihomo -t -f "$STAGING_DIR/raw_candidates.yaml"', self.text)
+        self.assertIn('install -m 600 "$STAGING_DIR/raw_candidates.yaml" test_nodes_raw_candidates.yaml', self.text)
+        self.assertIn('--output-yaml "$STAGING_DIR/realworld.yaml"', self.text)
+        self.assertIn('./mihomo -t -f "$STAGING_DIR/realworld.yaml"', self.text)
+        self.assertIn('install -m 600 "$STAGING_DIR/realworld.yaml" test_nodes_provisional.yaml', self.text)
+
+    def test_formal_state_and_feeds_are_staged_as_one_admission_result(self):
+        self.assertIn('--state "$STAGING_DIR/cloud_robot_state.json"', self.text)
+        self.assertIn('--report "$STAGING_DIR/cloud_robot_report.json"', self.text)
+        self.assertIn('--formal-yaml "$STAGING_DIR/formal.yaml"', self.text)
+        self.assertIn('./mihomo -t -f "$STAGING_DIR/formal.yaml"', self.text)
+        self.assertIn('install -m 600 "$STAGING_DIR/formal.yaml" test_nodes.yaml', self.text)
+        self.assertIn('install -m 600 "$STAGING_DIR/cloud_robot_state.json" state/cloud_robot_state.json', self.text)
+
+
+if __name__ == "__main__":
+    unittest.main()
