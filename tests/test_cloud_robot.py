@@ -139,6 +139,13 @@ class MihomoDiagnosticTests(unittest.TestCase):
   from scripts.cloud_robot import classify_mihomo_failure
   result=classify_mihomo_failure(True,None,True,7,0,False,"Failed to connect")
   self.assertEqual(result["subreason"],"node_connection_failed")
+ def test_classify_mihomo_log_extracts_upstream_handshake_errors(self):
+  from scripts.cloud_robot import classify_mihomo_log
+  self.assertEqual(classify_mihomo_log("failed to dial WebSocket: unexpected status: 409")["upstream_error"],"websocket_handshake_http_409")
+  self.assertEqual(classify_mihomo_log("connect error: unexpected status: 403 Forbidden")["upstream_error"],"upstream_connect_http_403")
+  self.assertEqual(classify_mihomo_log("remote error: tls: handshake failure")["upstream_error"],"upstream_tls_handshake_failure")
+  self.assertEqual(classify_mihomo_log("no upstream warning"),{})
+
  def test_parse_curl_metrics_preserves_connection_phase_timings(self):
   from scripts.cloud_robot import parse_curl_metrics
   result=parse_curl_metrics("204|203.0.113.7|0.001|0.020|0.140|0.310|0.315")
