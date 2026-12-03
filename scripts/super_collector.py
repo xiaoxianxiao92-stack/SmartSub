@@ -381,7 +381,7 @@ class SuperCollector:
                 host = (urlparse(link).hostname or "").lower()
                 if host.endswith("duckduckgo.com"):
                     continue
-                self.add_candidate(link)
+                self.add_candidate_safely(link, url)
             time.sleep(0.5)
 
     def crawl_discovered_pages(self):
