@@ -139,6 +139,19 @@ class MihomoDiagnosticTests(unittest.TestCase):
   from scripts.cloud_robot import classify_mihomo_failure
   result=classify_mihomo_failure(True,None,True,7,0,False,"Failed to connect")
   self.assertEqual(result["subreason"],"node_connection_failed")
+ def test_parse_curl_metrics_preserves_connection_phase_timings(self):
+  from scripts.cloud_robot import parse_curl_metrics
+  result=parse_curl_metrics("204|203.0.113.7|0.001|0.020|0.140|0.310|0.315")
+  self.assertEqual(result["http_status"],204)
+  self.assertEqual(result["remote_ip"],"[IP_REDACTED]")
+  self.assertEqual(result["time_connect_s"],0.02)
+  self.assertEqual(result["time_appconnect_s"],0.14)
+  self.assertEqual(result["time_total_s"],0.315)
+ def test_parse_curl_metrics_handles_empty_or_malformed_output(self):
+  from scripts.cloud_robot import parse_curl_metrics
+  self.assertEqual(parse_curl_metrics(""),{})
+  self.assertEqual(parse_curl_metrics("not|enough|fields"),{})
+
  def test_log_redaction_removes_proxy_secrets_and_addresses(self):
   from scripts.cloud_robot import redact_mihomo_log
   raw="uuid: 123e4567-e89b-12d3-a456-426614174000 server=203.0.113.8 url=vless://secret@example.com:443"
