@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import ipaddress
 import json
+import logging
 import os
 import re
 import socket
@@ -45,6 +46,8 @@ SUBSCRIPTION_HINTS = re.compile(
     r"base64)", re.I
 )
 NODE_PATTERN = re.compile(r"(?:vmess|ss|trojan|vless|hysteria2|tuic)://", re.I)
+logger = logging.getLogger(__name__)
+
 STATIC_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".css", ".js", ".woff", ".zip", ".pdf")
 
 
@@ -91,8 +94,35 @@ def is_subscription_candidate(value: str) -> bool:
     return bool(SUBSCRIPTION_HINTS.search(value))
 
 
+def trim_url_punctuation(value: str) -> str:
+    """Remove Markdown punctuation without damaging balanced URL delimiters."""
+    value = value.strip()
+    while value:
+        tail = value[-1]
+        if tail in ".,;":
+            value = value[:-1]
+            continue
+        if tail == ")" and value.count(")") > value.count("("):
+            value = value[:-1]
+            continue
+        if tail == "]" and value.count("]") > value.count("["):
+            value = value[:-1]
+            continue
+        break
+    return value
+
+
+def redact_candidate_url(value: str) -> str:
+    """Hide URL credentials, query values, and long token-like path segments."""
+    value = re.sub(r"(?<=//)[^/@\\s]+@", "[REDACTED]@", value)
+    if "?" in value:
+        value = value.split("?", 1)[0] + "?[REDACTED]"
+    return re.sub(r"(?<=/)[A-Za-z0-9_-]{24,}(?=/|$)", "[REDACTED]", value)
+
+
 def normalize_url(value: str, base: str = "") -> str:
-    value = urljoin(base, value.strip()) if base else value.strip()
+    value = trim_url_punctuation(value)
+    value = urljoin(base, value) if base else value
     parsed = urlparse(value)
     if parsed.scheme != "https":
         return ""
@@ -110,7 +140,7 @@ class SuperCollector:
         self.sources: set[str] = set()
         self.pages: set[str] = set()
         self.stats = {"github_repositories": 0, "gitlab_repositories": 0, "pages_fetched": 0, "browser_fallbacks": 0,
-                      "sources_found": 0, "pages_found": 0, "errors": 0}
+                      "sources_found": 0, "pages_found": 0, "errors": 0, "candidate_rejections": 0}
 
     def fetch_page(self, url: str):
         if not public_https_url(url):
@@ -161,13 +191,19 @@ class SuperCollector:
                 raw = []
         links = []
         for item in raw:
-            candidate = normalize_url(str(item), base)
-            if candidate and (urlparse(candidate).hostname or "").lower().endswith("duckduckgo.com"):
-                target = parse_qs(urlparse(candidate).query).get("uddg", [])
-                if target:
-                    candidate = normalize_url(unquote(target[0]))
-            if candidate and public_https_url(candidate):
-                links.append(candidate)
+            try:
+                candidate = normalize_url(str(item), base)
+                if candidate and (urlparse(candidate).hostname or "").lower().endswith("duckduckgo.com"):
+                    target = parse_qs(urlparse(candidate).query).get("uddg", [])
+                    if target:
+                        candidate = normalize_url(unquote(target[0]))
+                if candidate and public_https_url(candidate):
+                    links.append(candidate)
+            except Exception as exc:
+                logger.warning(
+                    "Rejected discovery link source=%s url=%s exception=%s reason=%s",
+                    base, redact_candidate_url(str(item)), type(exc).__name__, str(exc),
+                )
         return list(dict.fromkeys(links))[:100]
 
     def add_candidate(self, url: str):
@@ -180,6 +216,17 @@ class SuperCollector:
             "api.github.com", "raw.githubusercontent.com"
         }:
             self.pages.add(url)
+
+    def add_candidate_safely(self, url: str, source: str) -> None:
+        """Reject one malformed candidate without aborting discovery."""
+        try:
+            self.add_candidate(url)
+        except Exception as exc:
+            self.stats["candidate_rejections"] += 1
+            logger.warning(
+                "Rejected discovery candidate source=%s url=%s exception=%s reason=%s",
+                source, redact_candidate_url(str(url)), type(exc).__name__, str(exc),
+            )
 
     def github_discovery(self):
         api = "https://api.github.com/search/repositories"
@@ -218,9 +265,9 @@ class SuperCollector:
                         except Exception:
                             text = ""
                     for found in re.findall(r"https://[^\s\"'<>\\]+", text or ""):
-                        self.add_candidate(found.rstrip(").,;]"))
+                        self.add_candidate_safely(found, readme)
                     for link in self.page_links(page, readme):
-                        self.add_candidate(link)
+                        self.add_candidate_safely(link, readme)
 
                 # Inspect a bounded Git tree for likely subscription/config artifacts.
                 tree_api = f"https://api.github.com/repos/{full_name}/git/trees/{encoded_branch}?recursive=1"
@@ -291,7 +338,7 @@ class SuperCollector:
                         except Exception:
                             body = ""
                     for found in re.findall(r'''https://[^\s"'<>\\]+''', body or ""):
-                        self.add_candidate(found.rstrip(").,;]"))
+                        self.add_candidate_safely(found, readme)
 
                 tree_url = f"https://gitlab.com/api/v4/projects/{project_id}/repository/tree"
                 try:
