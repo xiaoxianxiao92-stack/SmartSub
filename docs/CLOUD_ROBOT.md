@@ -45,3 +45,18 @@ The primary daily schedule runs at 20:17 UTC (04:17 Beijing). A backup schedule 
 GitHub Actions scheduling remains best-effort. These schedules reduce contention and provide a fallback attempt, but cannot guarantee exact start times or prevent GitHub from delaying or dropping a scheduled event.
 
 Workflow concurrency is separated by trigger class so push activity does not replace a queued scheduled run. Each publication stage writes into runner-local staging files, validates the staged profiles with Mihomo, and only then promotes the complete output set. If a stage fails or is skipped, its last successfully committed pool remains available. A successful run that validates an empty pool may still publish that empty result; retention applies to failed/incomplete publication, not to a completed quality decision.
+
+## Egress stability and region bootstrap (S4)
+
+Every strict-admission candidate is observed through its own Mihomo proxy twice: once before app probes and once after them. Each observation records the measured public exit IP, ISO country code/name, and ASN from IPLogs. Candidate labels and URI fragments are retained only as hints and are never used for egress-region decisions.
+
+- Both observations must contain IP, country code, and ASN, and all three fields must match. A mismatch in any field is `rotating` and cannot enter the formal or provisional app-admission pool. Missing identity data is `unknown` and is also blocked.
+- App evidence is bound to the measured exit IP and country. If the same node's exit IP or country changes between runs, the previous app evidence and consecutive-day streak are cleared. The change-detection run itself does not count toward the new streak; observation starts again on the next passing run.
+- An ASN-only change between separate runs is recorded as the new ASN but does not reset the streak; an ASN change between the two observations within one run is `rotating`.
+- Reports include `stable_nodes`, `rotating_rejected`, `exit_identity_unknown`, and `exit_change_reset_count`, plus measured region/country distributions and per-candidate IP/country/ASN/stability. `formal_nodes` repeats the egress identity for every published formal node.
+
+### First-run bootstrap
+
+If no confirmed region list exists and there is no previous formal pool with measured egress identities, the workflow enters report-only bootstrap mode. It skips the real-world app/DNS screening stage, performs the two egress observations, records measured region/country counts, and keeps formal/provisional app pools empty. The report marks `awaiting_region_confirmation`.
+
+After reviewing the report, set the repository Actions variable `SMARTSUB_ALLOWED_REGIONS` to a comma-separated list using `US`, `Europe`, `Asia`, and/or `Other`. The next run uses only those measured egress regions. If the variable is unset but a previous formal pool with measured egress exists, the fallback is the region(s) with the highest share in that previous formal pool.
