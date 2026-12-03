@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "run_id": "gha-47068461586-1",
-  "generated_at": "2026-12-03T08:59:55.438722+00:00",
+  "run_id": "gha-47085752478-1",
+  "generated_at": "2026-12-03T10:25:44.454069+00:00",
   "policy": {
     "required_consecutive_days": 3,
     "apps": [
@@ -9,7 +9,7 @@
       "gemini",
       "roblox"
     ],
-    "max_candidates_per_run": 40,
+    "max_candidates_per_run": 3,
     "exit_observations_per_node": 2,
     "region_source": "measured_exit_country",
     "allowed_regions": [],
@@ -17,19 +17,22 @@
     "bootstrap_report_only": true
   },
   "runtime": {
-    "elapsed_seconds": 324.96,
-    "elapsed_human": "0:05:24"
+    "elapsed_seconds": 28.01,
+    "elapsed_human": "0:00:28"
   },
   "summary": {
-    "candidates_tested": 40,
-    "candidates_selected": 40,
+    "mihomo_failure_reasons": {
+      "mihomo_probe_timeout": 3
+    },
+    "candidates_tested": 3,
+    "candidates_selected": 3,
     "formal": 0,
     "provisional": 0,
     "rejected": 0,
     "parse_errors": 0,
     "stable_nodes": 0,
     "rotating_rejected": 0,
-    "exit_identity_unknown": 40,
+    "exit_identity_unknown": 3,
     "exit_change_reset_count": 0,
     "region_distribution": {
       "US": {
@@ -55,9 +58,9 @@
   "formal_nodes": [],
   "results": [
     {
-      "id": "9392fa73148af6c18c4734c45a7cca21e93b20b2d8b2d86dc4be8d100e9f6013",
-      "node_id": "9392fa73148af6c18c4734c45a7cca21e93b20b2d8b2d86dc4be8d100e9f6013",
-      "endpoint_id": "a82f9049f287433b95395ad4ae4245c03989075dc062905f1b8539f36958284d",
+      "id": "f6b7e265a14cc79284e1a7ab5d67f447e10a6415bc6d7ff742e4617c65e12943",
+      "node_id": "f6b7e265a14cc79284e1a7ab5d67f447e10a6415bc6d7ff742e4617c65e12943",
+      "endpoint_id": "0296f749d99650569e139b0bca6791010ecfee175e984f5f809b72aae84b0f9a",
       "candidate_country_hint": "US",
       "protocol": "vless",
       "status": "unknown",
@@ -65,7 +68,7 @@
       "exit_stability": {
         "status": "unknown",
         "stable": false,
-        "reason": "mihomo_start_failed"
+        "reason": "mihomo_probe_timeout"
       },
       "exit_ip": null,
       "exit_country": null,
@@ -75,24 +78,33 @@
         "chatgpt": {
           "ok": false,
           "status": 0,
-          "reason": "mihomo_start_failed"
+          "reason": "mihomo_probe_timeout"
         },
         "gemini": {
           "ok": false,
           "status": 0,
-          "reason": "mihomo_start_failed"
+          "reason": "mihomo_probe_timeout"
         },
         "roblox": {
           "ok": false,
           "status": 0,
-          "reason": "mihomo_start_failed"
+          "reason": "mihomo_probe_timeout"
         }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9302
       }
     },
     {
-      "id": "3279cf8eea753344e8e39ad5be0a3d6d287d776e17271dbf9c7d65e29d6c639a",
-      "node_id": "3279cf8eea753344e8e39ad5be0a3d6d287d776e17271dbf9c7d65e29d6c639a",
-      "endpoint_id": "10aae2081ea32ba46c3d400a24fc6dc00775d9bac1a620ff66470bf6693e4a05",
+      "id": "ea2c4a01705becac14684ac1dad8791da0f7529064625e2064d1c3c82bbbba56",
+      "node_id": "ea2c4a01705becac14684ac1dad8791da0f7529064625e2064d1c3c82bbbba56",
+      "endpoint_id": "3b21389ba872983c94a940f09803914edd4f9a4201072ec7b63d8ec26bb32300",
       "candidate_country_hint": "US",
       "protocol": "vless",
       "status": "unknown",
@@ -100,7 +112,7 @@
       "exit_stability": {
         "status": "unknown",
         "stable": false,
-        "reason": "mihomo_start_failed"
+        "reason": "mihomo_probe_timeout"
       },
       "exit_ip": null,
       "exit_country": null,
@@ -110,24 +122,33 @@
         "chatgpt": {
           "ok": false,
           "status": 0,
-          "reason": "mihomo_start_failed"
+          "reason": "mihomo_probe_timeout"
         },
         "gemini": {
           "ok": false,
           "status": 0,
-          "reason": "mihomo_start_failed"
+          "reason": "mihomo_probe_timeout"
         },
         "roblox": {
           "ok": false,
           "status": 0,
-          "reason": "mihomo_start_failed"
+          "reason": "mihomo_probe_timeout"
         }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9299
       }
     },
     {
-      "id": "48bc885a464e614ac365ca26a51a9ad58f2ecf209fbd23aeba32709292f03434",
-      "node_id": "48bc885a464e614ac365ca26a51a9ad58f2ecf209fbd23aeba32709292f03434",
-      "endpoint_id": "f70800199a5a415cb699c91b085bebf341844e8fbf55cc8d88ca0e71595cb1fd",
+      "id": "f27f504ba809972e58d32c1d99ca0eae49c955621d4d71d4e3d3ac5a6f13b344",
+      "node_id": "f27f504ba809972e58d32c1d99ca0eae49c955621d4d71d4e3d3ac5a6f13b344",
+      "endpoint_id": "783785486a97704e599adb2c9a1f7bd8652c9a811b00921cf9056757c2dda9d2",
       "candidate_country_hint": "US",
       "protocol": "vless",
       "status": "unknown",
@@ -135,7 +156,7 @@
       "exit_stability": {
         "status": "unknown",
         "stable": false,
-        "reason": "mihomo_start_failed"
+        "reason": "mihomo_probe_timeout"
       },
       "exit_ip": null,
       "exit_country": null,
@@ -145,1313 +166,27 @@
         "chatgpt": {
           "ok": false,
           "status": 0,
-          "reason": "mihomo_start_failed"
+          "reason": "mihomo_probe_timeout"
         },
         "gemini": {
           "ok": false,
           "status": 0,
-          "reason": "mihomo_start_failed"
+          "reason": "mihomo_probe_timeout"
         },
         "roblox": {
           "ok": false,
           "status": 0,
-          "reason": "mihomo_start_failed"
+          "reason": "mihomo_probe_timeout"
         }
-      }
-    },
-    {
-      "id": "b28ed873ce59804d256f4e1afe2f56171614361e633a4463b3f622f5b6c58512",
-      "node_id": "b28ed873ce59804d256f4e1afe2f56171614361e633a4463b3f622f5b6c58512",
-      "endpoint_id": "980bec5ae26b6a65d2a486258f9948218c18325f092c71b1cc530998fb76e651",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
       },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "4abd8284e6b1b0401aa4c7f4835107314f743e7c080508071a561a04b6d4f3c7",
-      "node_id": "4abd8284e6b1b0401aa4c7f4835107314f743e7c080508071a561a04b6d4f3c7",
-      "endpoint_id": "8720cab3251fa1345b27a215f1faddcc34da9cdc920dab650a53a39cec579657",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "120928235fbffc1d64e5cc56299f5a26b563ada4ca4d4ef95d2c9e138e2e8c4b",
-      "node_id": "120928235fbffc1d64e5cc56299f5a26b563ada4ca4d4ef95d2c9e138e2e8c4b",
-      "endpoint_id": "06f7c9a12a3746e81c0f842e12675d0b745a098f6810ab663ffcaca81106d2e8",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "0bcebcf008819d8b9eb27c8c836fa1c19944e2274300b9b4efcdcf19f3197e1f",
-      "node_id": "0bcebcf008819d8b9eb27c8c836fa1c19944e2274300b9b4efcdcf19f3197e1f",
-      "endpoint_id": "61d7b9f7a91f69735ae0ccb7465cce86a0a7585826024e82bed27dc0a94f7d5b",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "dce2ad0141caff63e05ef0f24d7ff85cf0e44357a51d0ca4afd8bf7d367e0672",
-      "node_id": "dce2ad0141caff63e05ef0f24d7ff85cf0e44357a51d0ca4afd8bf7d367e0672",
-      "endpoint_id": "c155a83dfa135104247667f6155a7d71589eb4bb7d2ef3de209eebc12556aed3",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "cd394a38d38b4ed40f67148e6f5d132c49c42c8aef3ae12b35a36fa41d706c33",
-      "node_id": "cd394a38d38b4ed40f67148e6f5d132c49c42c8aef3ae12b35a36fa41d706c33",
-      "endpoint_id": "ffa0a6a857485c7e60035880c0cd0cd0837eec2d9372e005f61a9394f63b1652",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "5d5a41550f07222b2c610041f48ca541faba1f65ea25d9c9f67c4e394f801e4d",
-      "node_id": "5d5a41550f07222b2c610041f48ca541faba1f65ea25d9c9f67c4e394f801e4d",
-      "endpoint_id": "00f331eaedb2a20064b84eea32cde5a9b123190a4cacfd6562658064f84fd5d4",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "606f20005e86c53e862d6405d89701750da04874989b14c1a6118e48c5f29478",
-      "node_id": "606f20005e86c53e862d6405d89701750da04874989b14c1a6118e48c5f29478",
-      "endpoint_id": "5ca663ed472c40544a61bbf3eac4c46696faefb56013d250fc781bbca46c19d6",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "5e9e236659ca7b0ddb973a2ddf8fc0a34b87611539ee51bcfebff2fab77e4a04",
-      "node_id": "5e9e236659ca7b0ddb973a2ddf8fc0a34b87611539ee51bcfebff2fab77e4a04",
-      "endpoint_id": "df6df415e3a1817ba6e96137639e2c9c5e42cf9d1933fb8c21b71f01b0178529",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "e8b12ae6beae86daa8420144aa997e0dfa1c3f59b284ca4cb5e7d935f6f15a07",
-      "node_id": "e8b12ae6beae86daa8420144aa997e0dfa1c3f59b284ca4cb5e7d935f6f15a07",
-      "endpoint_id": "e9f16538e1ae500e54e5daae29faa0375feb46dfc12fd55bba474eaa6756d9ac",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "93bb2f26d57e3b9b0bd0443d921b65cdbd6e12631455643a16cd6e4f96fbdf25",
-      "node_id": "93bb2f26d57e3b9b0bd0443d921b65cdbd6e12631455643a16cd6e4f96fbdf25",
-      "endpoint_id": "ae8dd7399b61e23b6f1521279f16f083f7e59e41a57b440edd26df34a18da455",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "c7044afa4cebd381da5eb4e8cb64d38559cb40fdaf23bc2c0f679fbe656b752c",
-      "node_id": "c7044afa4cebd381da5eb4e8cb64d38559cb40fdaf23bc2c0f679fbe656b752c",
-      "endpoint_id": "023fe805dcdde7bbe1076f940c533c5bd759d0004eed94c5a8a2be02dea030ba",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "8ac2a3c68eb269283226aa3c81a3a41896f8129117fb66d13ed5e841326a6bc2",
-      "node_id": "8ac2a3c68eb269283226aa3c81a3a41896f8129117fb66d13ed5e841326a6bc2",
-      "endpoint_id": "26156a647f164bb8a89815cc78cecf3b5a4762b7ebcb7444c85f63d79bb520f3",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "ba34ba024d9b17e5b91978f533343f7a876f2be9eacef2546f60c607551e0626",
-      "node_id": "ba34ba024d9b17e5b91978f533343f7a876f2be9eacef2546f60c607551e0626",
-      "endpoint_id": "d1425aacc8d13ed44407e448a6efffa0b22fa60a5f45de6733986ad5470c1cbc",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "f96afd6034091a3acf091cce51c5bcdab5c36aec075c859d605cc869210caddb",
-      "node_id": "f96afd6034091a3acf091cce51c5bcdab5c36aec075c859d605cc869210caddb",
-      "endpoint_id": "0b58fd891e2fc88358038ba5bd58175c9742b64c6cf56f4b546b1a76b9635c8e",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "3c7a91bd3f05cd1b65f250477c676882c1816a8c0ea3eb285766a3ba1ce9ff9b",
-      "node_id": "3c7a91bd3f05cd1b65f250477c676882c1816a8c0ea3eb285766a3ba1ce9ff9b",
-      "endpoint_id": "4af66900dc37b24d3fc1eba34f361f3e00d1f51b254a5c512662732d74a06ddc",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "ef85663711e4590dd6705042de7e26fb13ed57b920161a1c09a170b62f840cb4",
-      "node_id": "ef85663711e4590dd6705042de7e26fb13ed57b920161a1c09a170b62f840cb4",
-      "endpoint_id": "f2c0826cb522149973d82eceffba5c77a698c26466b62a075ea8434146f3e2fc",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "a1d61b92c0e61c1a53fea7facb095013971ed6caa68b3caa7e6285a561dc42ac",
-      "node_id": "a1d61b92c0e61c1a53fea7facb095013971ed6caa68b3caa7e6285a561dc42ac",
-      "endpoint_id": "2024a7a6ee12047d253cd6c701ec464cda323387507cd0c6a8891dcf3ab44dbd",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "0465cf6a25f9b1bec64ee1c14c78fc4b972a35b4d7353947497b5ffcd964a3cd",
-      "node_id": "0465cf6a25f9b1bec64ee1c14c78fc4b972a35b4d7353947497b5ffcd964a3cd",
-      "endpoint_id": "971be20d8df58369717b0fbb3241f9b5a493b02d056db97c8d6adc86bc65d3f6",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "112109329bf670ec0281ce992adbfda0828fb7bdfc2ddbf7fd1d33243869d89d",
-      "node_id": "112109329bf670ec0281ce992adbfda0828fb7bdfc2ddbf7fd1d33243869d89d",
-      "endpoint_id": "dbcfac00ebe12e420a17d16561bf06d40061581b61bc8abcb66c58e27b3dc244",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "c1cfec87de9697a8ca7fad9e28b3b1dc0b0fc4f428c52f899cb5fd8eb125b02a",
-      "node_id": "c1cfec87de9697a8ca7fad9e28b3b1dc0b0fc4f428c52f899cb5fd8eb125b02a",
-      "endpoint_id": "957ea5d8724ce9885b659268a0ac8ac5b7bad50cc7ace91f63f148c1c847ab9e",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "4e0869bc0132c23314a3f0bbf9f83589dff737976628f40e09dfd4ba308a1ee5",
-      "node_id": "4e0869bc0132c23314a3f0bbf9f83589dff737976628f40e09dfd4ba308a1ee5",
-      "endpoint_id": "9deb618ee852d5b9a5cff3e8b31403754f634d0245e957d8d79053ae92b7b7d2",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "3297ce99fa660268de3bdfec4653084fcf51f6d569e98efe50de29ec50e2f25a",
-      "node_id": "3297ce99fa660268de3bdfec4653084fcf51f6d569e98efe50de29ec50e2f25a",
-      "endpoint_id": "99b2b1067eebb8e811722e351d8a4fdeb445c9d08602078b44262c7d98933c7f",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "c030e259df9af4260d4cb0da196e6c4298a21e60f42f49029eab28b7a4967ef8",
-      "node_id": "c030e259df9af4260d4cb0da196e6c4298a21e60f42f49029eab28b7a4967ef8",
-      "endpoint_id": "f55d9071017fa2f26885e629db9662d70ec38fa7f874da6d53a39e9e6e89fa18",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "4743e88f686b45ad3fb9d5d175d7f6c3043b62c949028033badc8bbab73e7e94",
-      "node_id": "4743e88f686b45ad3fb9d5d175d7f6c3043b62c949028033badc8bbab73e7e94",
-      "endpoint_id": "8a7fb467033a527403cb583f50d6a3475a3b0edf1414738d3ac1e42e09346846",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "7c58d25f5b8feccd4b18e7f132010c4201a31783a5a5275eba398c50f10c23dd",
-      "node_id": "7c58d25f5b8feccd4b18e7f132010c4201a31783a5a5275eba398c50f10c23dd",
-      "endpoint_id": "e9d0e9e548d698b0cffa3c3b809dde5bac46434fa5ebec55808240f7790aab26",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "eced6c697f1e39017ed88cd54ad568543e71312501e4be20b6289cd160e33133",
-      "node_id": "eced6c697f1e39017ed88cd54ad568543e71312501e4be20b6289cd160e33133",
-      "endpoint_id": "b5cd350ce1da6f70881d9f99ad3949bf13939f4ce0dcb1eac9afcc6926a3e1d4",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "04c57c5131951023d3dd45640319cfeca0c49b4929218feee680dd14f1c3cd6e",
-      "node_id": "04c57c5131951023d3dd45640319cfeca0c49b4929218feee680dd14f1c3cd6e",
-      "endpoint_id": "7a9be0650901a64056eb68b1ba0ad5f4f3084c1631c01e5831d16a80910c8e37",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "a50d06f9614abf16e578bfebea7fe63dbc50d6e38e39899b5519c64878ed2454",
-      "node_id": "a50d06f9614abf16e578bfebea7fe63dbc50d6e38e39899b5519c64878ed2454",
-      "endpoint_id": "52ca6ff11abadb59098e93c0bb128d09031e48b9ef04494d2e13e2bf6c04e6b3",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "07d1ea008974fcf29da65cc4dce01d8c7509fa26d6be4f7c2ff3b79b6e291aa8",
-      "node_id": "07d1ea008974fcf29da65cc4dce01d8c7509fa26d6be4f7c2ff3b79b6e291aa8",
-      "endpoint_id": "67298f78a1ae5ffa0ceb033064964fec7ba5fc32bb7028b1c1106bd6ee79217e",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "2dfab7d57a2ae917ad47de513b3fee11f423f5d1ae47e159b1a9a5bbadb73b83",
-      "node_id": "2dfab7d57a2ae917ad47de513b3fee11f423f5d1ae47e159b1a9a5bbadb73b83",
-      "endpoint_id": "dd42d1b7448c93007a327549cdb055ccb85e06e6a09bd84b004ef86225904986",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "de4217b5a587aae9f619ea9bc0acff4fbc4b8f8d1c8ea9edd0cad4efbf71372d",
-      "node_id": "de4217b5a587aae9f619ea9bc0acff4fbc4b8f8d1c8ea9edd0cad4efbf71372d",
-      "endpoint_id": "f1d6292c81cf0e5ad1543b3cc4233ea821f3ee29044aa40efc4d7db1d5548b62",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "fcae06d2974ee3e265f98593fa51cb25e3cbf532eef8aa21b066eeaf7c69b215",
-      "node_id": "fcae06d2974ee3e265f98593fa51cb25e3cbf532eef8aa21b066eeaf7c69b215",
-      "endpoint_id": "30a9b3efed4ec3917efcb1255558f29f70a729a9c9a8266033bd6b87a89fc46a",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "64ca64cabfed1b73af708551369b84710fe33671de0473aac487cc79afe8e01a",
-      "node_id": "64ca64cabfed1b73af708551369b84710fe33671de0473aac487cc79afe8e01a",
-      "endpoint_id": "6e3dfbcca7f6b239c041c4d04aa08c57ca9690d812ab1e0132cb2613a1cb9672",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "05a4dde66841399f8db62eb5b3f36d43cd3bb27a14a8fb28670cc4bb3c031a5b",
-      "node_id": "05a4dde66841399f8db62eb5b3f36d43cd3bb27a14a8fb28670cc4bb3c031a5b",
-      "endpoint_id": "092b1bf6bf297fb300f04d2d5a1196303cc0cdca76f782ce2873846004f20bfc",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "8197b5d5fb544f28ddbb5e95037251b3b4909256ca06447902e9f700967e2a5c",
-      "node_id": "8197b5d5fb544f28ddbb5e95037251b3b4909256ca06447902e9f700967e2a5c",
-      "endpoint_id": "3a7eeba90dbc0eb55bbb17473532c03104d5d625e68c598d08527ecc37ef29a0",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
-      }
-    },
-    {
-      "id": "bcab6cf044125bd638b2acff26c6d96182673feb5209183557d662d38eee8b79",
-      "node_id": "bcab6cf044125bd638b2acff26c6d96182673feb5209183557d662d38eee8b79",
-      "endpoint_id": "d3af5cd6398e80d1ab6e38cfcf7123427f90dc7c7d6ade38b7e4ceac991c10f3",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_start_failed"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_start_failed"
-        }
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9277
       }
     }
   ],
