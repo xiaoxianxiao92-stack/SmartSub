@@ -311,7 +311,7 @@ jobs:
         with:
           name: mihomo-diagnostics-${{ github.run_id }}
           path: ${{ runner.temp }}/mihomo-diagnostics/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 3
 
       - name: Write workflow summary
@@ -333,6 +333,8 @@ jobs:
               for key in ("candidates_tested", "formal", "provisional", "rejected"):
                   f.write(f"- {key}: **{summary.get(key, 0)}**\n")
               f.write(f"- Total runtime: **{runtime.get('elapsed_human', 'unknown')}** ({runtime.get('elapsed_seconds', 'unknown')} s)\\n")
+              failures = summary.get("mihomo_failure_reasons", {})
+              f.write(f"- Mihomo startup failures: **{failures or 'none'}**\\n")
               f.write(f"- Required consecutive passing days: **{policy.get('required_consecutive_days', 'not completed')}**\n")
               f.write("- App probes: ChatGPT / Gemini / Roblox / Claude.ai / Anthropic.com\n")
               if os.getenv("REALWORLD_OUTCOME") == "success" and Path("realworld_quality_report.json").is_file():
