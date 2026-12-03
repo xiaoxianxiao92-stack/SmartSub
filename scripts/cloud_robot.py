@@ -137,10 +137,12 @@ def classify_mihomo_failure(process_started, return_code, port_ready, curl_retur
 
 def redact_mihomo_log(raw):
  text=raw.decode("utf-8","replace") if isinstance(raw,bytes) else str(raw)
- text=re.sub(r"(?i)\b(uuid|password|passwd|token|authorization|secret)(\s*[:=]\s*)\S+",r"\1\2[REDACTED]",text)
+ text=re.sub(r"(?i)\b(uuid|user|username|password|passwd|token|authorization|secret)(\s*[:=]\s*)\S+",r"\1\2[REDACTED]",text)
+ text=re.sub(r"(?i)\b(server|host|address)(\s*[:=]\s*)[^\s,]+",r"\1\2[ENDPOINT_REDACTED]",text)
  text=re.sub(r"(?i)(?:vless|vmess|trojan|ss|socks5?)://\S+","[PROXY_URI_REDACTED]",text)
  text=re.sub(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}\b","[UUID_REDACTED]",text)
  text=re.sub(r"\b(?:\d{1,3}\.){3}\d{1,3}\b","[IP_REDACTED]",text)
+ text=re.sub(r"\b(?:[0-9a-fA-F]{1,4}:){2,}[0-9a-fA-F:]+\b","[IPV6_REDACTED]",text)
  text=re.sub(r"\b(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}\b","[HOST_REDACTED]",text)
  return text[-50000:]
 
