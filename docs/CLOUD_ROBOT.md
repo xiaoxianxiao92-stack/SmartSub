@@ -11,7 +11,7 @@ SmartSub Actions acts as a cloud-side candidate collector and strict node-admiss
 6. test_nodes.yaml and test_nodes.txt contain formal nodes only. Provisional candidates are published separately for evaluation.
 
 ## Persistent state
-state/cloud_robot_state.json stores SHA-256 node fingerprints, country/protocol labels, streaks, dates, and per-app outcomes. It does not store raw proxy URIs, UUIDs, passwords, or other credentials. The state is committed with each successful workflow run.
+state/cloud_robot_state.json stores SHA-256 node fingerprints, country/protocol labels, streaks, dates, and per-app outcomes. It does not store raw proxy URIs, UUIDs, passwords, or other credentials. The state is committed only after the complete admission result and both generated Mihomo profiles validate successfully. Workflow outputs are staged first; a failed or interrupted stage leaves the previously committed pools and state untouched.
 
 ## Probe semantics
 - TCP reachability and initial latency are candidate prefilters, not admission evidence.
@@ -33,6 +33,15 @@ The provisional user-facing pool is now screened by `scripts/realworld_quality.p
 - DNS-over-HTTPS lookup of claude.ai through the proxy, with a non-empty answer.
 - Exit-IP lookup plus IP/network intelligence (country, ASN/organization, hosting/proxy/Tor/reputation fields when supplied). These are recorded as context and ranking signals, not hard rejection by themselves: free nodes are expected to be hosting/VPN egress.
 
-The raw parsed candidate pool is kept separately as `test_nodes_raw_candidates.txt/.yaml`; `test_nodes_provisional.txt/.yaml` now means candidates that passed the real-world app + proxy-DNS gate. The run tests up to 40 candidates per scheduled execution. HTTP status, connect/TLS/total latency, and individual failures are included in `realworld_quality_report.json`.
+The raw parsed candidate pool is kept separately as `test_nodes_raw_candidates.txt/.yaml`; `test_nodes_provisional.txt/.yaml` now means candidates that passed the real-world app + proxy-DNS gate. The run tests up to 40 candidates per scheduled execution. Candidate, real-world, and strict-admission outputs are staged and promoted only after their validation succeeds; failed or skipped stages retain the last successfully published version. HTTP status, connect/TLS/total latency, and individual failures are included in `realworld_quality_report.json`.
 
 WebRTC UDP leakage is not certified by the headless curl runner. It must be tested in an actual browser/client; the report explicitly marks this as untested. DNS-over-HTTPS-through-proxy verifies the configured DNS path but is not a full browser DNS/WebRTC leak test.
+
+
+## Scheduling and failure retention
+
+The primary daily schedule runs at 20:17 UTC (04:17 Beijing). A backup schedule runs at 20:47 UTC (04:47 Beijing) and checks the workflow's scheduled runs for a successful run created on the same UTC date; if one exists, the backup exits without running the collector. Both times are deliberately off the hour to reduce top-of-hour contention.
+
+GitHub Actions scheduling remains best-effort. These schedules reduce contention and provide a fallback attempt, but cannot guarantee exact start times or prevent GitHub from delaying or dropping a scheduled event.
+
+Workflow concurrency is separated by trigger class so push activity does not replace a queued scheduled run. Each publication stage writes into runner-local staging files, validates the staged profiles with Mihomo, and only then promotes the complete output set. If a stage fails or is skipped, its last successfully committed pool remains available. A successful run that validates an empty pool may still publish that empty result; retention applies to failed/incomplete publication, not to a completed quality decision.
