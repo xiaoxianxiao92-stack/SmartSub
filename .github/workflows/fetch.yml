@@ -306,6 +306,7 @@ jobs:
               f.write("# SmartSub Cloud Robot\n\n")
               for key in ("candidates_tested", "formal", "provisional", "rejected"):
                   f.write(f"- {key}: **{summary.get(key, 0)}**\n")
+              f.write(f"- Total runtime: **{runtime.get('elapsed_human', 'unknown')}** ({runtime.get('elapsed_seconds', 'unknown')} s)\\n")
               f.write(f"- Required consecutive passing days: **{policy.get('required_consecutive_days', 'not completed')}**\n")
               f.write("- App probes: ChatGPT / Gemini / Roblox / Claude.ai / Anthropic.com\n")
               if os.getenv("REALWORLD_OUTCOME") == "success" and Path("realworld_quality_report.json").is_file():
