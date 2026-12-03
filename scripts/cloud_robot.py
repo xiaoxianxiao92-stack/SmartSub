@@ -174,7 +174,7 @@ def update_state(state,candidate,results,today):
  else:
   identity=stability or {}
   old_ip=old.get("exit_ip");old_country=old.get("exit_country")
-  legacy_identity=bool(old) and not old_ip
+  legacy_identity=stability is not None and bool(old) and not old_ip
   changed=bool(old_ip and identity.get("exit_ip") and old_ip!=identity.get("exit_ip")) or bool(old_country and identity.get("exit_country") and old_country!=identity.get("exit_country"))
   if changed:
    status="identity_changed";streak=0;record_apps={}
