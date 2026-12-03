@@ -139,7 +139,7 @@ jobs:
                     and r.get("exit_ip") and r.get("exit_country")]
           bootstrap = not allowed and not formal
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write(f"bootstrap={'true' if bootstrap else 'false'}\\n")
+              out.write(f"bootstrap={'true' if bootstrap else 'false'}\n")
           print(f"bootstrap_report_only={bootstrap}; confirmed_regions={sorted(allowed)}; formal_baseline={len(formal)}")
           PY
 
@@ -232,12 +232,12 @@ jobs:
               for key in ("candidates_tested", "formal", "provisional", "rejected"):
                   f.write(f"- {key}: **{summary.get(key, 0)}**\n")
               f.write(f"- Required consecutive passing days: **{policy.get('required_consecutive_days', 'not completed')}**\n")
-              f.write("- App probes: ChatGPT / Gemini / Roblox / Claude.ai / Anthropic.com\\n")
+              f.write("- App probes: ChatGPT / Gemini / Roblox / Claude.ai / Anthropic.com\n")
               if os.getenv("REALWORLD_OUTCOME") == "success" and Path("realworld_quality_report.json").is_file():
                   real = json.loads(Path("realworld_quality_report.json").read_text(encoding="utf-8"))
                   rs = real.get("summary", {})
-                  f.write(f"- Real-world tested: **{rs.get('candidates_tested', 0)}**; all app + DNS pass: **{rs.get('passed', 0)}**\\n")
-                  f.write("- IP intelligence is informational; WebRTC is not inferred from curl\\n")
+                  f.write(f"- Real-world tested: **{rs.get('candidates_tested', 0)}**; all app + DNS pass: **{rs.get('passed', 0)}**\n")
+                  f.write("- IP intelligence is informational; WebRTC is not inferred from curl\n")
           PY
           else
             echo "Cloud robot report was not generated." >> "$GITHUB_STEP_SUMMARY"
