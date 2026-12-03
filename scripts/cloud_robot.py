@@ -164,9 +164,9 @@ def parse_curl_metrics(raw):
 
 def classify_mihomo_log(raw):
  text=raw.decode("utf-8","replace") if isinstance(raw,bytes) else str(raw)
- match=re.search(r"failed to dial WebSocket: unexpected status: (\\d{3})",text,re.I)
+ match=re.search(r"failed to dial WebSocket: unexpected status: (\d{3})",text,re.I)
  if match:return {"upstream_error":f"websocket_handshake_http_{match.group(1)}"}
- match=re.search(r"connect error: unexpected status: (\\d{3})",text,re.I)
+ match=re.search(r"connect error: unexpected status: (\d{3})",text,re.I)
  if match:return {"upstream_error":f"upstream_connect_http_{match.group(1)}"}
  if re.search(r"remote error: tls: handshake failure",text,re.I):
   return {"upstream_error":"upstream_tls_handshake_failure"}
