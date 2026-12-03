@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Cloud-side strict admission gate with measured egress identity."""
 from __future__ import annotations
-import argparse, datetime as dt, hashlib, ipaddress, json, os, re, subprocess, sys, tempfile, time, urllib.parse
+import argparse, datetime as dt, hashlib, ipaddress, json, os, re, socket, subprocess, sys, tempfile, time, urllib.parse
 from collections import Counter
 from pathlib import Path
 import requests
@@ -116,30 +116,93 @@ def curl_probe(proxy_url,url,accepted,timeout):
  except subprocess.TimeoutExpired:return {"ok":False,"status":0,"reason":"timeout"}
  except Exception as exc:return {"ok":False,"status":0,"reason":str(exc)[:240]}
 
-def probe_one(candidate,mihomo,work_dir,port,timeout,bootstrap=False):
+MIHOMO_FAILURE_CATEGORIES = {
+ "mihomo_process_start_error", "mihomo_process_exited",
+ "mihomo_proxy_port_not_ready", "mihomo_probe_timeout",
+ "mihomo_probe_http_error",
+}
+
+def classify_mihomo_failure(process_started, return_code, port_ready, curl_returncode=None, http_status=0, timed_out=False, stderr=""):
+ if not process_started:
+  return {"category":"mihomo_process_start_error","subreason":"popen_failed"}
+ if return_code is not None:
+  return {"category":"mihomo_process_exited","subreason":"process_exit"}
+ if not port_ready:
+  return {"category":"mihomo_proxy_port_not_ready","subreason":"listener_missing"}
+ if timed_out or curl_returncode == 28:
+  return {"category":"mihomo_probe_timeout","subreason":"probe_deadline"}
+ if curl_returncode not in (None,0):
+  return {"category":"mihomo_probe_http_error","subreason":"node_connection_failed" if re.search(r"connect|proxy|tunnel|reset|refused",stderr,re.I) else "curl_error"}
+ return {"category":"mihomo_probe_http_error","subreason":f"unexpected_http_status_{http_status}"}
+
+def redact_mihomo_log(raw):
+ text=raw.decode("utf-8","replace") if isinstance(raw,bytes) else str(raw)
+ text=re.sub(r"(?i)\b(uuid|user|username|password|passwd|token|authorization|secret)(\s*[:=]\s*)\S+",r"\1\2[REDACTED]",text)
+ text=re.sub(r"(?i)\b(server|host|address)(\s*[:=]\s*)[^\s,]+",r"\1\2[ENDPOINT_REDACTED]",text)
+ text=re.sub(r"(?i)(?:vless|vmess|trojan|ss|socks5?)://\S+","[PROXY_URI_REDACTED]",text)
+ text=re.sub(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}\b","[UUID_REDACTED]",text)
+ text=re.sub(r"\b(?:\d{1,3}\.){3}\d{1,3}\b","[IP_REDACTED]",text)
+ text=re.sub(r"\b(?:[0-9a-fA-F]{1,4}:){2,}[0-9a-fA-F:]+\b","[IPV6_REDACTED]",text)
+ text=re.sub(r"\b(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}\b","[HOST_REDACTED]",text)
+ return text[-50000:]
+
+def probe_one(candidate,mihomo,work_dir,port,timeout,bootstrap=False,diagnostics_dir=None):
  config_path=work_dir/"probe.yaml"; log_path=work_dir/"mihomo.log"
  proxy=dict(candidate["proxy"]); proxy["name"]="candidate"
  config_path.write_text(yaml.safe_dump(build_config(proxy,port,"error"),allow_unicode=True,sort_keys=False),encoding="utf-8")
- with log_path.open("wb") as log:
-  process=subprocess.Popen([str(mihomo),"-d",str(work_dir),"-f",str(config_path)],stdout=log,stderr=subprocess.STDOUT)
-  try:
-   proxy_url=f"http://127.0.0.1:{port}"; ready=False; deadline=time.monotonic()+8
-   while time.monotonic()<deadline:
-    if process.poll() is not None:break
-    check=subprocess.run(["curl","-sS","--max-time","2","-x",proxy_url,"-o",os.devnull,"-w","%{http_code}","https://www.google.com/generate_204"],capture_output=True,text=True)
-    if check.returncode==0 and check.stdout.strip() in ("204","200","301","302"):
-     ready=True;break
-    time.sleep(.5)
-   if not ready:
-    failed={name:{"ok":False,"status":0,"reason":"mihomo_start_failed"} for name,_,_ in APP_PROBES}
-    return {"apps":failed,"exit_stability":{"status":"unknown","stable":False,"reason":"mihomo_start_failed"}}
-   try:first=lookup_exit_identity(proxy_url,timeout)
+ process=None; diagnostic={"category":None,"subreason":None,"return_code":None,"port_ready":False,"curl_returncode":None,"http_status":0,"elapsed_ms":0}
+ started=time.monotonic(); process_started=False; last_check=None; timed_out=False; ready=False
+ try:
+  with log_path.open("wb") as log:
+   try:
+    process=subprocess.Popen([str(mihomo),"-d",str(work_dir),"-f",str(config_path)],stdout=log,stderr=subprocess.STDOUT)
+    process_started=True
    except Exception as exc:
-    first={"lookup_error":str(exc)[:180]}
+    diagnostic.update(classify_mihomo_failure(False,None,False),error_type=type(exc).__name__)
+    failed={name:{"ok":False,"status":0,"reason":diagnostic["category"]} for name,_,_ in APP_PROBES}
+    return {"apps":failed,"exit_stability":{"status":"unknown","stable":False,"reason":diagnostic["category"]},"mihomo_diagnostic":diagnostic}
+   if process_started:
+    proxy_url=f"http://127.0.0.1:{port}"; deadline=time.monotonic()+8
+    while time.monotonic()<deadline:
+     return_code=process.poll()
+     if return_code is not None:
+      diagnostic["return_code"]=return_code
+      break
+     try:
+      with socket.create_connection(("127.0.0.1",port),timeout=.2):
+       diagnostic["port_ready"]=True
+     except OSError:
+      pass
+     try:
+      last_check=subprocess.run(["curl","-sS","--max-time","2","-x",proxy_url,"-o",os.devnull,"-w","%{http_code}","https://www.google.com/generate_204"],capture_output=True,text=True,timeout=2.5)
+      try: status=int(last_check.stdout.strip())
+      except (ValueError,TypeError): status=0
+      diagnostic["curl_returncode"]=last_check.returncode
+      diagnostic["http_status"]=status
+      if last_check.returncode==0 and status in (204,200,301,302):
+       ready=True
+       break
+     except subprocess.TimeoutExpired:
+      timed_out=True
+     time.sleep(.25)
+    diagnostic["elapsed_ms"]=round((time.monotonic()-started)*1000)
+    if not ready:
+     stderr=last_check.stderr if last_check else ""
+     failure=classify_mihomo_failure(True,process.poll(),diagnostic["port_ready"],diagnostic["curl_returncode"],diagnostic["http_status"],timed_out,stderr)
+     diagnostic.update(failure,return_code=process.poll())
+    if ready:
+     diagnostic.update({"category":None,"subreason":"mihomo_ready","return_code":process.poll()})
+    if not ready:
+     failed={name:{"ok":False,"status":0,"reason":diagnostic["category"]} for name,_,_ in APP_PROBES}
+     return {"apps":failed,"exit_stability":{"status":"unknown","stable":False,"reason":diagnostic["category"]},"mihomo_diagnostic":diagnostic}
    if bootstrap:
+    try:first=lookup_exit_identity(proxy_url,timeout)
+    except Exception as exc:first={"lookup_error":str(exc)[:180]}
     try:second=lookup_exit_identity(proxy_url,timeout)
     except Exception as exc:second={"lookup_error":str(exc)[:180]}
-    return {"apps":{},"exit_stability":compare_exit_observations(first,second)}
+    return {"apps":{},"exit_stability":compare_exit_observations(first,second),"mihomo_diagnostic":diagnostic}
+   try:first=lookup_exit_identity(proxy_url,timeout)
+   except Exception as exc:first={"lookup_error":str(exc)[:180]}
    results={name:curl_probe(proxy_url,url,accepted,timeout) for name,url,accepted in APP_PROBES}
    try:second=lookup_exit_identity(proxy_url,timeout)
    except Exception as exc:second={"lookup_error":str(exc)[:180]}
@@ -147,19 +210,20 @@ def probe_one(candidate,mihomo,work_dir,port,timeout,bootstrap=False):
    if stability["stable"]:
     binding={"exit_ip":stability["exit_ip"],"exit_country":stability["exit_country"]}
     for item in results.values():
-     item["evidence_binding"]=binding
-     item["evidence_binding_status"]="bound"
+     item["evidence_binding"]=binding;item["evidence_binding_status"]="bound"
    else:
     for item in results.values():
-     item["evidence_binding_status"]="invalidated_exit_identity_unstable"
-     item["ok"]=False
-     item["reason"]="exit_identity_unstable"
-   return {"apps":results,"exit_stability":stability}
-  finally:
-   if process.poll() is None:
-    process.terminate()
-    try:process.wait(timeout=3)
-    except subprocess.TimeoutExpired:process.kill();process.wait(timeout=3)
+     item["evidence_binding_status"]="invalidated_exit_identity_unstable";item["ok"]=False;item["reason"]="exit_identity_unstable"
+   return {"apps":results,"exit_stability":stability,"mihomo_diagnostic":diagnostic}
+ finally:
+  if process is not None and process.poll() is None:
+   process.terminate()
+   try:process.wait(timeout=3)
+   except subprocess.TimeoutExpired:process.kill();process.wait(timeout=3)
+  if diagnostics_dir:
+   target=Path(diagnostics_dir);target.mkdir(parents=True,exist_ok=True)
+   safe_id=re.sub(r"[^a-zA-Z0-9_-]","",str(candidate.get("id","candidate")))[:16] or "candidate"
+   (target/f"{safe_id}.mihomo.log").write_text(redact_mihomo_log(log_path.read_bytes() if log_path.exists() else b""),encoding="utf-8")
 
 def update_state(state,candidate,results,today):
  """Update streaks only when this run's app evidence belongs to a stable exit."""
@@ -228,7 +292,7 @@ def main():
  parser.add_argument("--formal-uris",default="test_nodes.txt");parser.add_argument("--provisional-uris",default="test_nodes_provisional.txt")
  parser.add_argument("--report",default="cloud_robot_report.json");parser.add_argument("--mihomo",default="./mihomo")
  parser.add_argument("--max-candidates",type=int,default=20);parser.add_argument("--required-days",type=int,default=3)
- parser.add_argument("--timeout",type=int,default=10);parser.add_argument("--port",type=int,default=17890)
+ parser.add_argument("--timeout",type=int,default=10);parser.add_argument("--port",type=int,default=17890);parser.add_argument("--diagnostic-log-dir",default="")
  parser.add_argument("--allowed-regions",default=os.getenv("SMARTSUB_ALLOWED_REGIONS",""),help="comma-separated measured egress regions: US,Europe,Asia,Other")
  args=parser.parse_args()
  input_path=Path(args.input)
@@ -255,7 +319,7 @@ def main():
   base=Path(temp)
   for index,candidate in enumerate(candidates):
    work=base/f"node-{index}";work.mkdir()
-   results=probe_one(candidate,mihomo,work,args.port+index,args.timeout,bootstrap=bootstrap)
+   results=probe_one(candidate,mihomo,work,args.port+index,args.timeout,bootstrap=bootstrap,diagnostics_dir=args.diagnostic_log_dir or None)
    stability=results.get("exit_stability",{})
    if stability.get("stable"):
     stable_rows.append({"id":candidate["id"],"exit_ip":stability.get("exit_ip"),"exit_country":stability.get("exit_country"),"exit_country_name":stability.get("exit_country_name"),"exit_asn":stability.get("exit_asn")})
@@ -277,7 +341,7 @@ def main():
       status="region_excluded"
       state["nodes"][candidate["id"]]["status"]="region_excluded"
      rejected.append(candidate)
-   detail.append({"id":candidate["id"],"node_id":candidate["id"],"endpoint_id":candidate.get("endpoint_id"),"candidate_country_hint":candidate["country"],"protocol":candidate["protocol"],"status":status,"pass_streak":streak,"exit_stability":stability,"exit_ip":stability.get("exit_ip"),"exit_country":stability.get("exit_country"),"exit_country_name":stability.get("exit_country_name"),"exit_asn":stability.get("exit_asn"),"app_results":results.get("apps",{})})
+   detail.append({"id":candidate["id"],"node_id":candidate["id"],"endpoint_id":candidate.get("endpoint_id"),"candidate_country_hint":candidate["country"],"protocol":candidate["protocol"],"status":status,"pass_streak":streak,"exit_stability":stability,"exit_ip":stability.get("exit_ip"),"exit_country":stability.get("exit_country"),"exit_country_name":stability.get("exit_country_name"),"exit_asn":stability.get("exit_asn"),"app_results":results.get("apps",{}),"mihomo_diagnostic":results.get("mihomo_diagnostic",{})})
    print(f"[{index+1}/{len(candidates)}] {candidate['protocol']} egress={stability.get('exit_country') or '?'} stability={stability.get('status')} -> {status} (streak={streak})")
  current_ids={candidate["id"] for candidate in candidates}
  for node_id,record in state["nodes"].items():
@@ -296,7 +360,8 @@ def main():
  state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  region_rows=[{"exit_country":r["exit_country"]} for r in stable_rows]
  countries=Counter(r["exit_country"] for r in stable_rows if r.get("exit_country"))
- report={"schema_version":2,"run_id":current_run_id(),"generated_at":utc_now().isoformat(),"policy":{"required_consecutive_days":args.required_days,"apps":[name for name,_,_ in APP_PROBES],"max_candidates_per_run":args.max_candidates,"exit_observations_per_node":2,"region_source":"measured_exit_country","allowed_regions":sorted(allowed),"region_policy":"awaiting_confirmation" if bootstrap else ("explicit" if explicit_regions else "previous_formal_majority"),"bootstrap_report_only":bootstrap},"runtime":{"elapsed_seconds":round(time.monotonic()-started_monotonic,2),"elapsed_human":str(dt.timedelta(seconds=int(time.monotonic()-started_monotonic)))}, "summary":{"candidates_tested":len(candidates),"candidates_selected":len(candidates),"formal":len(formal),"provisional":len(provisional),"rejected":len(rejected),"parse_errors":len(parse_errors),"stable_nodes":len(stable_rows),"rotating_rejected":rotating_count,"exit_identity_unknown":unknown_count,"exit_change_reset_count":exit_change_reset_count,"region_distribution":region_distribution(region_rows),"country_distribution":dict(sorted(countries.items())),"status":"awaiting_region_confirmation" if bootstrap else "completed"},"formal_nodes":[{"name":c["name"],"exit_ip":state["nodes"].get(c["id"],{}).get("exit_ip"),"exit_country":state["nodes"].get(c["id"],{}).get("exit_country"),"exit_country_name":state["nodes"].get(c["id"],{}).get("exit_country_name"),"exit_asn":state["nodes"].get(c["id"],{}).get("exit_asn"),"exit_stability":state["nodes"].get(c["id"],{}).get("exit_stability")} for c,_ in formal],"results":detail,"parse_errors":parse_errors[:100]}
+ diagnostic_counts=Counter(row.get("mihomo_diagnostic",{}).get("category") for row in detail if row.get("mihomo_diagnostic",{}).get("category"))
+ report={"schema_version":2,"run_id":current_run_id(),"generated_at":utc_now().isoformat(),"policy":{"required_consecutive_days":args.required_days,"apps":[name for name,_,_ in APP_PROBES],"max_candidates_per_run":args.max_candidates,"exit_observations_per_node":2,"region_source":"measured_exit_country","allowed_regions":sorted(allowed),"region_policy":"awaiting_confirmation" if bootstrap else ("explicit" if explicit_regions else "previous_formal_majority"),"bootstrap_report_only":bootstrap},"runtime":{"elapsed_seconds":round(time.monotonic()-started_monotonic,2),"elapsed_human":str(dt.timedelta(seconds=int(time.monotonic()-started_monotonic)))}, "summary":{"mihomo_failure_reasons":dict(sorted(diagnostic_counts.items())),"candidates_tested":len(candidates),"candidates_selected":len(candidates),"formal":len(formal),"provisional":len(provisional),"rejected":len(rejected),"parse_errors":len(parse_errors),"stable_nodes":len(stable_rows),"rotating_rejected":rotating_count,"exit_identity_unknown":unknown_count,"exit_change_reset_count":exit_change_reset_count,"region_distribution":region_distribution(region_rows),"country_distribution":dict(sorted(countries.items())),"status":"awaiting_region_confirmation" if bootstrap else "completed"},"formal_nodes":[{"name":c["name"],"exit_ip":state["nodes"].get(c["id"],{}).get("exit_ip"),"exit_country":state["nodes"].get(c["id"],{}).get("exit_country"),"exit_country_name":state["nodes"].get(c["id"],{}).get("exit_country_name"),"exit_asn":state["nodes"].get(c["id"],{}).get("exit_asn"),"exit_stability":state["nodes"].get(c["id"],{}).get("exit_stability")} for c,_ in formal],"results":detail,"parse_errors":parse_errors[:100]}
  Path(args.report).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(json.dumps(report["summary"],ensure_ascii=False));return 0
 if __name__=="__main__":raise SystemExit(main())

@@ -26,6 +26,11 @@ on:
         type: choice
         options: [fast, full]
         default: fast
+      diagnostic_sample_size:
+        description: Run Mihomo startup diagnostics on exactly 3-5 candidates (0 disables)
+        required: false
+        type: number
+        default: 0
   schedule:
     - cron: "17 20 * * *"
     - cron: "47 20 * * *"
@@ -199,6 +204,7 @@ jobs:
         id: region_policy
         env:
           REQUESTED_FAST: ${{ github.event_name != 'schedule' && (github.event_name != 'workflow_dispatch' || inputs.run_mode != 'full') }}
+          DIAGNOSTIC_SAMPLE_SIZE: ${{ inputs.diagnostic_sample_size || (github.event_name == 'push' && contains(github.event.head_commit.message, '[mihomo-diagnostic]') && 3) || 0 }}
         run: |
           python - <<'PY'
           import json, os
@@ -210,11 +216,16 @@ jobs:
                     if isinstance(r, dict) and r.get("status") == "formal"
                     and r.get("exit_ip") and r.get("exit_country")]
           bootstrap = not allowed and not formal
+          sample = int(os.getenv("DIAGNOSTIC_SAMPLE_SIZE", "0"))
+          if sample not in (0, 3, 4, 5):
+              raise SystemExit("diagnostic_sample_size must be 0 (disabled) or 3, 4, 5")
           fast = bootstrap or os.getenv("REQUESTED_FAST", "false").lower() == "true"
+          max_candidates = str(sample) if sample else ("40" if fast else "10000")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write(f"bootstrap={'true' if bootstrap else 'false'}\n")
-              out.write("max_candidates=" + ("40" if fast else "10000") + "\n")
-          print(f"bootstrap_report_only={bootstrap}; confirmed_regions={sorted(allowed)}; formal_baseline={len(formal)}")
+              out.write("max_candidates=" + max_candidates + "\n")
+              out.write(f"diagnostics_enabled={'true' if sample else 'false'}\n")
+          print(f"bootstrap_report_only={bootstrap}; diagnostic_sample={sample}; confirmed_regions={sorted(allowed)}; formal_baseline={len(formal)}")
           PY
 
       - name: Publish provisional candidate pool
@@ -261,9 +272,15 @@ jobs:
       - name: Strict app-level admission
         id: admission
         timeout-minutes: 20
+        env:
+          DIAGNOSTIC_SAMPLE_SIZE: ${{ inputs.diagnostic_sample_size || 0 }}
         run: |
           STAGING_DIR="${RUNNER_TEMP}/smartsub-publish"
           mkdir -p "$STAGING_DIR"
+          DIAG_ARGS=()
+          if [ "${DIAGNOSTIC_SAMPLE_SIZE:-0}" -gt 0 ]; then
+            DIAG_ARGS+=(--diagnostic-log-dir "$RUNNER_TEMP/mihomo-diagnostics")
+          fi
           if [ -f state/cloud_robot_state.json ]; then
             cp state/cloud_robot_state.json "$STAGING_DIR/cloud_robot_state.json"
           fi
@@ -278,7 +295,7 @@ jobs:
             --formal-uris "$STAGING_DIR/formal.txt" \
             --provisional-yaml "$STAGING_DIR/app_provisional.yaml" \
             --provisional-uris "$STAGING_DIR/app_provisional.txt" \
-            --timeout 10
+            --timeout 10 "${DIAG_ARGS[@]}"
           ./mihomo -t -f "$STAGING_DIR/formal.yaml"
           ./mihomo -t -f "$STAGING_DIR/app_provisional.yaml"
           install -m 600 "$STAGING_DIR/formal.yaml" test_nodes.yaml
@@ -287,6 +304,15 @@ jobs:
           install -m 600 "$STAGING_DIR/app_provisional.txt" test_nodes_app_provisional.txt
           install -m 600 "$STAGING_DIR/cloud_robot_state.json" state/cloud_robot_state.json
           install -m 600 "$STAGING_DIR/cloud_robot_report.json" cloud_robot_report.json
+
+      - name: Upload redacted Mihomo diagnostics
+        if: always() && steps.region_policy.outputs.diagnostics_enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mihomo-diagnostics-${{ github.run_id }}
+          path: ${{ runner.temp }}/mihomo-diagnostics/
+          if-no-files-found: warn
+          retention-days: 3
 
       - name: Write workflow summary
         if: always()
@@ -307,6 +333,8 @@ jobs:
               for key in ("candidates_tested", "formal", "provisional", "rejected"):
                   f.write(f"- {key}: **{summary.get(key, 0)}**\n")
               f.write(f"- Total runtime: **{runtime.get('elapsed_human', 'unknown')}** ({runtime.get('elapsed_seconds', 'unknown')} s)\\n")
+              failures = summary.get("mihomo_failure_reasons", {})
+              f.write(f"- Mihomo startup failures: **{failures or 'none'}**\\n")
               f.write(f"- Required consecutive passing days: **{policy.get('required_consecutive_days', 'not completed')}**\n")
               f.write("- App probes: ChatGPT / Gemini / Roblox / Claude.ai / Anthropic.com\n")
               if os.getenv("REALWORLD_OUTCOME") == "success" and Path("realworld_quality_report.json").is_file():
