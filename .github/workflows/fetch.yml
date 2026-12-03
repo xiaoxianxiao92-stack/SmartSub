@@ -13,6 +13,7 @@ on:
       - "schemas/data-contract.v1.json"
       - "main.py"
       - "requirements.txt"
+      - "tests/test_cloud_robot.py"
       - "tests/test_realworld_quality.py"
       - "tests/test_identity.py"
       - "tests/test_super_collector.py"
@@ -215,6 +216,8 @@ jobs:
 
       - name: Write workflow summary
         if: always()
+        env:
+          REALWORLD_OUTCOME: ${{ steps.realworld.outcome }}
         run: |
           if [ -f cloud_robot_report.json ]; then
             python - <<'PY'
@@ -230,7 +233,7 @@ jobs:
                   f.write(f"- {key}: **{summary.get(key, 0)}**\n")
               f.write(f"- Required consecutive passing days: **{policy.get('required_consecutive_days', 'not completed')}**\n")
               f.write("- App probes: ChatGPT / Gemini / Roblox / Claude.ai / Anthropic.com\\n")
-              if Path("realworld_quality_report.json").is_file():
+              if os.getenv("REALWORLD_OUTCOME") == "success" and Path("realworld_quality_report.json").is_file():
                   real = json.loads(Path("realworld_quality_report.json").read_text(encoding="utf-8"))
                   rs = real.get("summary", {})
                   f.write(f"- Real-world tested: **{rs.get('candidates_tested', 0)}**; all app + DNS pass: **{rs.get('passed', 0)}**\\n")
