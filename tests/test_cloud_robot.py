@@ -82,3 +82,15 @@ class ExitIdentityTests(unittest.TestCase):
   self.assertEqual(result["Europe"]["count"],1)
   self.assertEqual(result["Asia"]["count"],1)
   self.assertEqual(result["Other"]["count"],0)
+
+ def test_parse_flat_iplogs_summary(self):
+  from scripts.cloud_robot import parse_exit_identity
+  result=parse_exit_identity({"ip":"203.0.113.10","country_code":"US","country":"United States","asn":"AS64500"})
+  self.assertEqual(result["exit_ip"],"203.0.113.10")
+  self.assertEqual(result["exit_country"],"US")
+  self.assertEqual(result["exit_asn"],"AS64500")
+ def test_parse_nested_ip_info(self):
+  from scripts.cloud_robot import parse_exit_identity
+  result=parse_exit_identity({"ip_info":{"ip":"203.0.113.10","country_code":"DE","country":"Germany","asn":"AS64501"}})
+  self.assertEqual(result["exit_country"],"DE")
+  self.assertEqual(result["exit_asn"],"AS64501")
