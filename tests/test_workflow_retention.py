@@ -19,9 +19,21 @@ class WorkflowRetentionTests(unittest.TestCase):
         self.assertIn("run.created_at.slice(0, 10) === today", self.text)
         self.assertIn("needs.schedule-gate.outputs.run == 'true'", self.text)
 
-    def test_publication_is_serialized_across_trigger_classes(self):
-        self.assertIn("group: smartsub-cloud-robot-publish", self.text)
-        self.assertIn("cancel-in-progress: false", self.text)
+    def test_scheduled_runs_are_isolated_and_validation_runs_replace_old_runs(self):
+        self.assertIn("smartsub-cloud-robot-publish-", self.text)
+        self.assertIn("cancel-in-progress: ${{ github.event_name != 'schedule' }}", self.text)
+        self.assertIn("smartsub-cloud-robot-${{ github.event_name == 'schedule' && 'scheduled' || 'validation' }}", self.text)
+
+    def test_fast_acceptance_uses_40_candidates_and_full_schedule_is_unbounded(self):
+        self.assertIn("options: [fast, full]", self.text)
+        self.assertIn('out.write("max_candidates=" + ("40" if fast else "10000")', self.text)
+        self.assertIn('--max-candidates "${{ steps.region_policy.outputs.max_candidates }}"', self.text)
+
+    def test_recent_collection_cache_is_reused_only_for_fresh_fast_runs(self):
+        self.assertIn("actions/cache/restore@v4", self.text)
+        self.assertIn("actions/cache/save@v4", self.text)
+        self.assertIn("total_seconds() <= 86400", self.text)
+        self.assertIn("steps.cache_decision.outputs.reuse != 'true'", self.text)
 
     def test_destructive_failure_cleanup_steps_are_removed(self):
         self.assertNotIn("Clear stale candidate feed", self.text)
