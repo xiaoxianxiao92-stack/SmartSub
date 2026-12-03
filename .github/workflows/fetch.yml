@@ -216,11 +216,16 @@ jobs:
                     if isinstance(r, dict) and r.get("status") == "formal"
                     and r.get("exit_ip") and r.get("exit_country")]
           bootstrap = not allowed and not formal
+          sample = int(os.getenv("DIAGNOSTIC_SAMPLE_SIZE", "0"))
+          if sample not in (0, 3, 4, 5):
+              raise SystemExit("diagnostic_sample_size must be 0 (disabled) or 3, 4, 5")
           fast = bootstrap or os.getenv("REQUESTED_FAST", "false").lower() == "true"
+          max_candidates = str(sample) if sample else ("40" if fast else "10000")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write(f"bootstrap={'true' if bootstrap else 'false'}\n")
-              out.write("max_candidates=" + ("40" if fast else "10000") + "\n")
-          print(f"bootstrap_report_only={bootstrap}; confirmed_regions={sorted(allowed)}; formal_baseline={len(formal)}")
+              out.write(f"bootstrap={'true' if bootstrap else 'false'}\\n")
+              out.write("max_candidates=" + max_candidates + "\\n")
+              out.write(f"diagnostics_enabled={'true' if sample else 'false'}\\n")
+          print(f"bootstrap_report_only={bootstrap}; diagnostic_sample={sample}; confirmed_regions={sorted(allowed)}; formal_baseline={len(formal)}")
           PY
 
       - name: Publish provisional candidate pool
@@ -267,9 +272,15 @@ jobs:
       - name: Strict app-level admission
         id: admission
         timeout-minutes: 20
+        env:
+          DIAGNOSTIC_SAMPLE_SIZE: ${{ inputs.diagnostic_sample_size || 0 }}
         run: |
           STAGING_DIR="${RUNNER_TEMP}/smartsub-publish"
           mkdir -p "$STAGING_DIR"
+          DIAG_ARGS=()
+          if [ "${DIAGNOSTIC_SAMPLE_SIZE:-0}" -gt 0 ]; then
+            DIAG_ARGS+=(--diagnostic-log-dir "$RUNNER_TEMP/mihomo-diagnostics")
+          fi
           if [ -f state/cloud_robot_state.json ]; then
             cp state/cloud_robot_state.json "$STAGING_DIR/cloud_robot_state.json"
           fi
@@ -284,8 +295,7 @@ jobs:
             --formal-uris "$STAGING_DIR/formal.txt" \
             --provisional-yaml "$STAGING_DIR/app_provisional.yaml" \
             --provisional-uris "$STAGING_DIR/app_provisional.txt" \
-            --timeout 10 \
-            ${{ steps.region_policy.outputs.diagnostics_enabled == 'true' && format('--diagnostic-log-dir "{0}/mihomo-diagnostics"', runner.temp) || '' }}
+            --timeout 10 "${DIAG_ARGS[@]}"
           ./mihomo -t -f "$STAGING_DIR/formal.yaml"
           ./mihomo -t -f "$STAGING_DIR/app_provisional.yaml"
           install -m 600 "$STAGING_DIR/formal.yaml" test_nodes.yaml
