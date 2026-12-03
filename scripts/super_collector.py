@@ -114,7 +114,7 @@ def trim_url_punctuation(value: str) -> str:
 
 def redact_candidate_url(value: str) -> str:
     """Hide URL credentials, query values, and long token-like path segments."""
-    value = re.sub(r"(?<=//)[^/@\\s]+@", "[REDACTED]@", value)
+    value = re.sub(r"(?<=//)[^/@\s]+@", "[REDACTED]@", value)
     if "?" in value:
         value = value.split("?", 1)[0] + "?[REDACTED]"
     return re.sub(r"(?<=/)[A-Za-z0-9_-]{24,}(?=/|$)", "[REDACTED]", value)
