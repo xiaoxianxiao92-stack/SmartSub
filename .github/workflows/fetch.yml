@@ -17,6 +17,7 @@ on:
       - "tests/test_realworld_quality.py"
       - "tests/test_identity.py"
       - "tests/test_super_collector.py"
+      - "tests/test_workflow_retention.py"
   workflow_dispatch:
     inputs:
       run_mode:
@@ -300,6 +301,7 @@ jobs:
           report = json.loads(Path("cloud_robot_report.json").read_text(encoding="utf-8"))
           summary = report["summary"]
           policy = report.get("policy", {})
+          runtime = report.get("runtime", {})
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
               f.write("# SmartSub Cloud Robot\n\n")
               for key in ("candidates_tested", "formal", "provisional", "rejected"):
