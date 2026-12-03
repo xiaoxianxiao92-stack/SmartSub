@@ -83,9 +83,9 @@ class SuperCollectorUrlTests(unittest.TestCase):
         tree_response = Mock(status_code=404)
         collector.session.get = Mock(side_effect=[search_response, tree_response])
         readme = "https://[2001:db8::1/subscribe https://example.com/subscribe"
-        with patch.object(collector, "fetch_page", return_value=readme), \\
-             patch("scripts.super_collector.public_https_url", return_value=True), \\
-             patch("scripts.super_collector.is_subscription_candidate", return_value=True), \\
+        with patch.object(collector, "fetch_page", return_value=readme), \
+             patch("scripts.super_collector.public_https_url", return_value=True), \
+             patch("scripts.super_collector.is_subscription_candidate", return_value=True), \
              patch("scripts.super_collector.time.sleep"):
             collector.github_discovery()
         self.assertIn("https://example.com/subscribe", collector.sources)
@@ -103,9 +103,9 @@ class SuperCollectorUrlTests(unittest.TestCase):
         tree_response = Mock(status_code=404)
         collector.session.get = Mock(side_effect=[search_response, tree_response])
         readme = "https://[2001:db8::1/subscribe https://example.com/subscribe"
-        with patch.object(collector, "fetch_page", return_value=readme), \\
-             patch("scripts.super_collector.public_https_url", return_value=True), \\
-             patch("scripts.super_collector.is_subscription_candidate", return_value=True), \\
+        with patch.object(collector, "fetch_page", return_value=readme), \
+             patch("scripts.super_collector.public_https_url", return_value=True), \
+             patch("scripts.super_collector.is_subscription_candidate", return_value=True), \
              patch("scripts.super_collector.time.sleep"):
             collector.gitlab_discovery()
         self.assertIn("https://example.com/subscribe", collector.sources)
