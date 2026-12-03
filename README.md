@@ -352,6 +352,13 @@ Actions 现在分成两道门：
 
 详细规则见 [Cloud Robot 说明](docs/CLOUD_ROBOT.md)。
 
+
+### 出口稳定性与首轮地区确认（S4）
+
+严格准入会在应用探测前后各测一次出口 IP、国家和 ASN；同轮任一字段变化即标记 rotating，身份字段缺失则标记 unknown，两者都不能进入正式池。跨轮出口 IP 或国家变化会清空旧应用证据和连续通过计数，本轮重新观察不计入 streak。
+
+当前没有正式池出口基线时，工作流只执行出口实测与地区统计，跳过应用/DNS 深测，正式池保持空并等待地区确认。查看 `cloud_robot_report.json` 后，可在仓库 Actions Variables 设置 `SMARTSUB_ALLOWED_REGIONS`，例如 `US,Europe`。统计和筛选均依据实测出口国家，不读取节点名称标签。
+
 ## 🤖 GitHub Actions 自动化
 
 本项目完全支持 GitHub Actions，实现自动化抓取：
