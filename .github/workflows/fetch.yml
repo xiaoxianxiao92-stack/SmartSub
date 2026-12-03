@@ -77,8 +77,8 @@ jobs:
     needs: schedule-gate
     if: needs.schedule-gate.outputs.run == 'true'
     concurrency:
-      group: smartsub-cloud-robot-publish${{ github.event_name == 'schedule' && '-scheduled' || '' }}
-      cancel-in-progress: ${{ github.event_name != 'schedule' }}
+      group: smartsub-cloud-robot-publish
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
