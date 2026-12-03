@@ -210,6 +210,9 @@ def region_distribution(rows):
 
 def choose_region_policy(allowed_regions,formal_nodes):
  allowed={x.strip() for x in allowed_regions.split(",") if x.strip()}
+ valid={"US","Europe","Asia","Other"}
+ invalid=allowed-valid
+ if invalid: raise ValueError("invalid allowed regions: "+", ".join(sorted(invalid)))
  explicit=bool(allowed)
  counts=Counter(region_name(r["exit_country"]) for r in formal_nodes if r.get("exit_country"))
  if not allowed and counts:
@@ -275,6 +278,10 @@ def main():
      rejected.append(candidate)
    detail.append({"id":candidate["id"],"node_id":candidate["id"],"endpoint_id":candidate.get("endpoint_id"),"candidate_country_hint":candidate["country"],"protocol":candidate["protocol"],"status":status,"pass_streak":streak,"exit_stability":stability,"exit_ip":stability.get("exit_ip"),"exit_country":stability.get("exit_country"),"exit_country_name":stability.get("exit_country_name"),"exit_asn":stability.get("exit_asn"),"app_results":results.get("apps",{})})
    print(f"[{index+1}/{len(candidates)}] {candidate['protocol']} egress={stability.get('exit_country') or '?'} stability={stability.get('status')} -> {status} (streak={streak})")
+ current_ids={candidate["id"] for candidate in candidates}
+ for node_id,record in state["nodes"].items():
+  if isinstance(record,dict) and record.get("status")=="formal" and node_id not in current_ids:
+   record["status"]="not_seen_this_run";record["pass_streak"]=0;record["app_results"]={}
  cutoff=today-dt.timedelta(days=30)
  for node_id,record in list(state["nodes"].items()):
   try:
