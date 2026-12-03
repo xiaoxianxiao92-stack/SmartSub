@@ -24,9 +24,6 @@ class CloudRobotTests(unittest.TestCase):
   candidate={"id":"abc","country":"US","protocol":"vless","name":"US Vless"}
   passed={"chatgpt":{"ok":True},"gemini":{"ok":True},"roblox":{"ok":True}}
   self.assertEqual(update_state(state,candidate,passed,dt.date(2026,1,3)),("provisional",1))
-if __name__=="__main__":unittest.main()
-
-
 class ExitIdentityTests(unittest.TestCase):
  def setUp(self):
   from scripts.cloud_robot import compare_exit_observations
@@ -94,3 +91,26 @@ class ExitIdentityTests(unittest.TestCase):
   result=parse_exit_identity({"ip_info":{"ip":"203.0.113.10","country_code":"DE","country":"Germany","asn":"AS64501"}})
   self.assertEqual(result["exit_country"],"DE")
   self.assertEqual(result["exit_asn"],"AS64501")
+
+ def test_region_policy_uses_formal_majority_when_available(self):
+  from scripts.cloud_robot import choose_region_policy
+  formal=[{"exit_country":"US"},{"exit_country":"US"},{"exit_country":"DE"}]
+  allowed,explicit,bootstrap=choose_region_policy("",formal)
+  self.assertEqual(allowed,{"US"})
+  self.assertFalse(explicit)
+  self.assertFalse(bootstrap)
+ def test_region_policy_waits_for_confirmation_without_baseline(self):
+  from scripts.cloud_robot import choose_region_policy
+  allowed,explicit,bootstrap=choose_region_policy("",[])
+  self.assertEqual(allowed,set())
+  self.assertFalse(explicit)
+  self.assertTrue(bootstrap)
+ def test_explicit_regions_override_majority(self):
+  from scripts.cloud_robot import choose_region_policy
+  formal=[{"exit_country":"US"},{"exit_country":"US"},{"exit_country":"DE"}]
+  allowed,explicit,bootstrap=choose_region_policy("Europe,Asia",formal)
+  self.assertEqual(allowed,{"Europe","Asia"})
+  self.assertTrue(explicit)
+  self.assertFalse(bootstrap)
+
+if __name__=="__main__":unittest.main()
