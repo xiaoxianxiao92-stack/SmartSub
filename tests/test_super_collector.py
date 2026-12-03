@@ -6,6 +6,7 @@ from scripts.super_collector import (
     is_subscription_candidate,
     normalize_url,
     public_https_url,
+    redact_candidate_url,
     SuperCollector,
 )
 
@@ -53,6 +54,12 @@ class SuperCollectorUrlTests(unittest.TestCase):
             "https://example.com/sub/all.txt",
         )
         self.assertEqual(normalize_url("http://example.com/sub"), "")
+
+    def test_candidate_log_redaction_hides_credentials_and_query(self):
+        self.assertEqual(
+            redact_candidate_url("https://user:pass@example.com/sub?token=secret"),
+            "https://[REDACTED]@example.com/sub?[REDACTED]",
+        )
 
     def test_balanced_ipv6_brackets_are_preserved(self):
         self.assertEqual(
