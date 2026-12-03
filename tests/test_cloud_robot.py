@@ -25,3 +25,60 @@ class CloudRobotTests(unittest.TestCase):
   passed={"chatgpt":{"ok":True},"gemini":{"ok":True},"roblox":{"ok":True}}
   self.assertEqual(update_state(state,candidate,passed,dt.date(2026,1,3)),("provisional",1))
 if __name__=="__main__":unittest.main()
+
+
+class ExitIdentityTests(unittest.TestCase):
+ def setUp(self):
+  from scripts.cloud_robot import compare_exit_observations
+  self.compare=compare_exit_observations
+  self.first={"exit_ip":"203.0.113.10","exit_country":"US","exit_country_name":"United States","exit_asn":"AS64500"}
+ def test_two_matching_observations_are_stable(self):
+  result=self.compare(self.first,dict(self.first))
+  self.assertEqual(result["status"],"stable")
+  self.assertTrue(result["stable"])
+ def test_ip_change_within_run_is_rotating(self):
+  second=dict(self.first,exit_ip="203.0.113.11")
+  self.assertEqual(self.compare(self.first,second)["status"],"rotating")
+ def test_country_change_within_run_is_rotating(self):
+  second=dict(self.first,exit_country="DE")
+  self.assertEqual(self.compare(self.first,second)["status"],"rotating")
+ def test_asn_change_within_run_is_rotating(self):
+  second=dict(self.first,exit_asn="AS64501")
+  self.assertEqual(self.compare(self.first,second)["status"],"rotating")
+ def test_missing_identity_is_unknown(self):
+  second=dict(self.first,exit_asn=None)
+  self.assertEqual(self.compare(self.first,second)["status"],"unknown")
+ def test_cross_round_ip_change_clears_streak_and_evidence(self):
+  from scripts.cloud_robot import update_state
+  state={"required_consecutive_days":3,"nodes":{"abc":{"last_test_date":"2026-01-01","pass_streak":2,"exit_ip":"203.0.113.10","exit_country":"US","app_results":{"chatgpt":{"ok":True}}}}}
+  candidate={"id":"abc","node_id":"abc","country":"US","protocol":"vless","name":"US Vless","endpoint_id":"ep"}
+  stability={"status":"stable","stable":True,"exit_ip":"203.0.113.11","exit_country":"US","exit_country_name":"United States","exit_asn":"AS64500"}
+  apps={"chatgpt":{"ok":True},"gemini":{"ok":True}}
+  self.assertEqual(update_state(state,candidate,{"exit_stability":stability,"apps":apps},dt.date(2026,1,2)),("identity_changed",0))
+  self.assertEqual(state["nodes"]["abc"]["app_results"],{})
+ def test_cross_round_country_change_clears_streak_and_evidence(self):
+  from scripts.cloud_robot import update_state
+  state={"required_consecutive_days":3,"nodes":{"abc":{"last_test_date":"2026-01-01","pass_streak":2,"exit_ip":"203.0.113.10","exit_country":"US","app_results":{"chatgpt":{"ok":True}}}}}
+  candidate={"id":"abc","node_id":"abc","country":"US","protocol":"vless","name":"US Vless"}
+  stability={"status":"stable","stable":True,"exit_ip":"203.0.113.10","exit_country":"DE","exit_country_name":"Germany","exit_asn":"AS64500"}
+  self.assertEqual(update_state(state,candidate,{"exit_stability":stability,"apps":{"chatgpt":{"ok":True}}},dt.date(2026,1,2)),("identity_changed",0))
+  self.assertEqual(state["nodes"]["abc"]["app_results"],{})
+ def test_rotating_node_never_accumulates_streak(self):
+  from scripts.cloud_robot import update_state
+  state={"required_consecutive_days":3,"nodes":{}}
+  candidate={"id":"abc","country":"US","protocol":"vless","name":"US Vless"}
+  stability={"status":"rotating","stable":False,"exit_ip":"203.0.113.11","exit_country":"US","exit_asn":"AS64500"}
+  self.assertEqual(update_state(state,candidate,{"exit_stability":stability,"apps":{"chatgpt":{"ok":True}}},dt.date(2026,1,2)),("rotating",0))
+ def test_legacy_state_does_not_reuse_old_app_evidence(self):
+  from scripts.cloud_robot import update_state
+  state={"required_consecutive_days":3,"nodes":{"abc":{"last_test_date":"2026-01-01","pass_streak":2,"app_results":{"chatgpt":{"ok":True}}}}}
+  candidate={"id":"abc","country":"US","protocol":"vless","name":"US Vless"}
+  stability={"status":"stable","stable":True,"exit_ip":"203.0.113.10","exit_country":"US","exit_country_name":"United States","exit_asn":"AS64500"}
+  self.assertEqual(update_state(state,candidate,{"exit_stability":stability,"apps":{"chatgpt":{"ok":True}}},dt.date(2026,1,2)),("provisional",1))
+ def test_region_distribution_uses_measured_country_only(self):
+  from scripts.cloud_robot import region_distribution
+  result=region_distribution([{"exit_country":"US"},{"exit_country":"DE"},{"exit_country":"JP"},{"exit_country":None}])
+  self.assertEqual(result["US"]["count"],1)
+  self.assertEqual(result["Europe"]["count"],1)
+  self.assertEqual(result["Asia"]["count"],1)
+  self.assertEqual(result["Other"]["count"],0)
