@@ -35,7 +35,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: smartsub-cloud-robot-${{ github.event_name == 'schedule' && 'scheduled' || 'validation' }}
+  group: smartsub-cloud-robot-${{ github.event_name == 'schedule' && 'scheduled' || 'push' }}
   cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
@@ -77,7 +77,7 @@ jobs:
     needs: schedule-gate
     if: needs.schedule-gate.outputs.run == 'true'
     concurrency:
-      group: smartsub-cloud-robot-publish-${{ github.event_name == 'schedule' && 'scheduled' || 'validation' }}
+      group: smartsub-cloud-robot-publish${{ github.event_name == 'schedule' && '-scheduled' || '' }}
       cancel-in-progress: ${{ github.event_name != 'schedule' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
