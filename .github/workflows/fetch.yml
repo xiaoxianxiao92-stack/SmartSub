@@ -18,17 +18,55 @@ on:
       - "tests/test_super_collector.py"
   workflow_dispatch:
   schedule:
-    - cron: "0 20 * * *"
+    - cron: "17 20 * * *"
+    - cron: "47 20 * * *"
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
-  group: smartsub-cloud-robot
+  group: smartsub-cloud-robot-${{ github.event_name == 'schedule' && 'scheduled' || github.event_name == 'workflow_dispatch' && 'manual' || 'push' }}
   cancel-in-progress: false
 
 jobs:
+  schedule-gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.guard.outputs.run }}
+    steps:
+      - name: Decide whether this is a backup run
+        id: guard
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const backupCron = '47 20 * * *';
+            if (context.eventName !== 'schedule' || context.payload.schedule !== backupCron) {
+              core.setOutput('run', 'true');
+              return;
+            }
+            const today = new Date().toISOString().slice(0, 10);
+            const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'fetch.yml',
+              branch: 'main',
+              event: 'schedule',
+              per_page: 100
+            });
+            const primarySucceeded = runs.some(run =>
+              run.id !== context.runId &&
+              run.conclusion === 'success' &&
+              run.created_at.slice(0, 10) === today
+            );
+            core.setOutput('run', primarySucceeded ? 'false' : 'true');
+            core.info(primarySucceeded
+              ? 'A scheduled run already succeeded today; skipping backup.'
+              : 'No successful scheduled run today; backup will proceed.');
+
   cloud-robot:
+    needs: schedule-gate
+    if: needs.schedule-gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -84,65 +122,36 @@ jobs:
       - name: Publish provisional candidate pool
         id: candidate_pool
         run: |
+          STAGING_DIR="${RUNNER_TEMP}/smartsub-publish"
+          mkdir -p "$STAGING_DIR"
           python scripts/publish_candidates.py \
             --input sub/high_quality_nodes.txt \
             --mihomo ./mihomo \
             --max-nodes 200 \
-            --output-yaml test_nodes_raw_candidates.yaml \
-            --output-uris test_nodes_raw_candidates.txt
-          ./mihomo -t -f test_nodes_raw_candidates.yaml
+            --output-yaml "$STAGING_DIR/raw_candidates.yaml" \
+            --output-uris "$STAGING_DIR/raw_candidates.txt"
+          ./mihomo -t -f "$STAGING_DIR/raw_candidates.yaml"
+          install -m 600 "$STAGING_DIR/raw_candidates.yaml" test_nodes_raw_candidates.yaml
+          install -m 600 "$STAGING_DIR/raw_candidates.txt" test_nodes_raw_candidates.txt
 
       - name: Real-world app, exit-IP and DNS screening
         id: realworld
         timeout-minutes: 35
         run: |
+          STAGING_DIR="${RUNNER_TEMP}/smartsub-publish"
+          mkdir -p "$STAGING_DIR"
           python scripts/realworld_quality.py \
             --input sub/high_quality_nodes.txt \
             --mihomo ./mihomo \
             --max-candidates 40 \
             --timeout 6 \
-            --output-yaml test_nodes_provisional.yaml \
-            --output-uris test_nodes_provisional.txt \
-            --report realworld_quality_report.json
-          ./mihomo -t -f test_nodes_provisional.yaml
-
-      - name: Clear stale candidate feed when candidate publishing fails
-        if: always() && steps.candidate_pool.outcome != 'success'
-        run: |
-          echo "::warning::Candidate pool generation failed; clearing stale provisional outputs."
-          : > test_nodes_provisional.txt
-          cat > test_nodes_provisional.yaml <<'YAML'
-          mixed-port: 7891
-          allow-lan: false
-          mode: rule
-          log-level: warning
-          proxies: []
-          proxy-groups:
-            - name: Proxy
-              type: select
-              proxies: [DIRECT]
-          rules:
-            - MATCH,DIRECT
-          YAML
-
-      - name: Clear stale usable feed when real-world screening fails
-        if: always() && steps.realworld.outcome != 'success'
-        run: |
-          echo "::warning::Real-world screening failed; clearing stale usable provisional outputs."
-          : > test_nodes_provisional.txt
-          cat > test_nodes_provisional.yaml <<'YAML'
-          mixed-port: 7891
-          allow-lan: false
-          mode: rule
-          log-level: warning
-          proxies: []
-          proxy-groups:
-            - name: Proxy
-              type: select
-              proxies: [DIRECT]
-          rules:
-            - MATCH,DIRECT
-          YAML
+            --output-yaml "$STAGING_DIR/realworld.yaml" \
+            --output-uris "$STAGING_DIR/realworld.txt" \
+            --report "$STAGING_DIR/realworld_report.json"
+          ./mihomo -t -f "$STAGING_DIR/realworld.yaml"
+          install -m 600 "$STAGING_DIR/realworld.yaml" test_nodes_provisional.yaml
+          install -m 600 "$STAGING_DIR/realworld.txt" test_nodes_provisional.txt
+          install -m 600 "$STAGING_DIR/realworld_report.json" realworld_quality_report.json
 
       - name: Run cloud robot unit tests
         run: |
@@ -154,37 +163,31 @@ jobs:
         id: admission
         timeout-minutes: 20
         run: |
+          STAGING_DIR="${RUNNER_TEMP}/smartsub-publish"
+          mkdir -p "$STAGING_DIR"
+          if [ -f state/cloud_robot_state.json ]; then
+            cp state/cloud_robot_state.json "$STAGING_DIR/cloud_robot_state.json"
+          fi
           python scripts/cloud_robot.py \
             --input sub/high_quality_nodes.txt \
-            --state state/cloud_robot_state.json \
+            --state "$STAGING_DIR/cloud_robot_state.json" \
+            --report "$STAGING_DIR/cloud_robot_report.json" \
             --mihomo ./mihomo \
             --max-candidates 20 \
             --required-days 3 \
-            --provisional-yaml test_nodes_app_provisional.yaml \
-            --provisional-uris test_nodes_app_provisional.txt \
+            --formal-yaml "$STAGING_DIR/formal.yaml" \
+            --formal-uris "$STAGING_DIR/formal.txt" \
+            --provisional-yaml "$STAGING_DIR/app_provisional.yaml" \
+            --provisional-uris "$STAGING_DIR/app_provisional.txt" \
             --timeout 10
-          ./mihomo -t -f test_nodes.yaml
-          ./mihomo -t -f test_nodes_app_provisional.yaml
-
-      - name: Fail closed for formal feed only
-        if: always() && steps.admission.outcome != 'success'
-        run: |
-          echo "::warning::Admission did not complete; clearing only the formal feed. The independently validated provisional pool is retained."
-          : > test_nodes.txt
-          cat > test_nodes.yaml <<'YAML'
-          mixed-port: 7890
-          allow-lan: false
-          mode: rule
-          log-level: warning
-          proxies: []
-          proxy-groups:
-            - name: Proxy
-              type: select
-              proxies: [DIRECT]
-          rules:
-            - MATCH,DIRECT
-          YAML
-          python -c 'import json; from pathlib import Path; Path("cloud_robot_report.json").write_text(json.dumps({"summary":{"candidates_tested":0,"formal":0,"provisional":0,"rejected":0,"status":"admission_incomplete"}}, indent=2)+"\n", encoding="utf-8")'
+          ./mihomo -t -f "$STAGING_DIR/formal.yaml"
+          ./mihomo -t -f "$STAGING_DIR/app_provisional.yaml"
+          install -m 600 "$STAGING_DIR/formal.yaml" test_nodes.yaml
+          install -m 600 "$STAGING_DIR/formal.txt" test_nodes.txt
+          install -m 600 "$STAGING_DIR/app_provisional.yaml" test_nodes_app_provisional.yaml
+          install -m 600 "$STAGING_DIR/app_provisional.txt" test_nodes_app_provisional.txt
+          install -m 600 "$STAGING_DIR/cloud_robot_state.json" state/cloud_robot_state.json
+          install -m 600 "$STAGING_DIR/cloud_robot_report.json" cloud_robot_report.json
 
       - name: Write workflow summary
         if: always()
