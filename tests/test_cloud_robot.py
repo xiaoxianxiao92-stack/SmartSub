@@ -121,4 +121,30 @@ class ExitIdentityTests(unittest.TestCase):
   stability={"status":"stable","stable":True,"exit_ip":"203.0.113.10","exit_country":"US","exit_country_name":"United States","exit_asn":"AS64501"}
   self.assertEqual(update_state(state,candidate,{"exit_stability":stability,"apps":{"chatgpt":{"ok":True}}},dt.date(2026,1,2)),("formal",3))
 
+
+class MihomoDiagnosticTests(unittest.TestCase):
+ def test_five_failure_categories(self):
+  from scripts.cloud_robot import classify_mihomo_failure
+  cases=[
+   ((False,None,False), "mihomo_process_start_error"),
+   ((True,1,False), "mihomo_process_exited"),
+   ((True,None,False), "mihomo_proxy_port_not_ready"),
+   ((True,None,True,None,0,True), "mihomo_probe_timeout"),
+   ((True,None,True,7,0,False,"Failed to connect"), "mihomo_probe_http_error"),
+  ]
+  for args,expected in cases:
+   with self.subTest(expected=expected):
+    self.assertEqual(classify_mihomo_failure(*args)["category"],expected)
+ def test_connection_failure_is_a_subreason(self):
+  from scripts.cloud_robot import classify_mihomo_failure
+  result=classify_mihomo_failure(True,None,True,7,0,False,"Failed to connect")
+  self.assertEqual(result["subreason"],"node_connection_failed")
+ def test_log_redaction_removes_proxy_secrets_and_addresses(self):
+  from scripts.cloud_robot import redact_mihomo_log
+  raw="uuid: 123e4567-e89b-12d3-a456-426614174000 server=203.0.113.8 url=vless://secret@example.com:443"
+  clean=redact_mihomo_log(raw)
+  self.assertNotIn("123e4567",clean)
+  self.assertNotIn("203.0.113.8",clean)
+  self.assertNotIn("vless://secret",clean)
+
 if __name__=="__main__":unittest.main()
