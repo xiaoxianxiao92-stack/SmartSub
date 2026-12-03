@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Cloud-side strict admission gate for SmartSub."""
+"""Cloud-side strict admission gate with measured egress identity."""
 from __future__ import annotations
 import argparse, datetime as dt, hashlib, ipaddress, json, os, re, subprocess, sys, tempfile, time, urllib.parse
+from collections import Counter
 from pathlib import Path
 import requests
 import yaml
@@ -10,6 +11,7 @@ SCRIPT_DIR=Path(__file__).resolve().parent
 sys.path.insert(0,str(SCRIPT_DIR))
 from generate_mihomo_config import build_proxy, build_config
 from identity import current_run_id, node_id as canonical_node_id, endpoint_id as canonical_endpoint_id
+
 APP_PROBES=(
  ("chatgpt","https://chatgpt.com/backend-api/me",{200,301,302,401}),
  ("gemini","https://gemini.google.com/",{200,301,302}),
@@ -17,6 +19,7 @@ APP_PROBES=(
 )
 EUROPE={"GB","DE","FR","NL","BE","CH","AT","SE","NO","DK","FI","IE","ES","IT","PT","PL","CZ","RO","BG","GR","HU","SK","SI","HR","LT","LV","EE","IS","LU","UA"}
 ASIA={"JP","KR","TW","SG","HK","MY","TH","IN","ID","PH","VN","KH","LA","BD","NP","LK","PK","MN"}
+
 def utc_now(): return dt.datetime.now(dt.timezone.utc)
 def utc_date(): return utc_now().date()
 def extract_country(uri,proxy):
@@ -25,14 +28,15 @@ def extract_country(uri,proxy):
  if m:return m.group(1)
  m=re.search(r"(?:^|[-_ ])([A-Z]{2})(?:[-_ ]|$)",str(proxy.get("name","")))
  return m.group(1) if m else "UNK"
+def region_name(country):
+ if country=="US": return "US"
+ if country in EUROPE:return "Europe"
+ if country in ASIA:return "Asia"
+ return "Other"
 def region_rank(country):
- if country=="US":return 0
- if country in EUROPE:return 1
- if country in ASIA:return 2
- return 3
-def stable_node_id(proxy):
- # Compatibility wrapper: preserve the historical node_id algorithm.
- return canonical_node_id(proxy)
+ return {"US":0,"Europe":1,"Asia":2,"Other":3}[region_name(country)]
+def stable_node_id(proxy): return canonical_node_id(proxy)
+
 def read_candidates(path,limit):
  candidates,errors=[],[]
  seen=set()
@@ -47,33 +51,55 @@ def read_candidates(path,limit):
   except Exception as exc:errors.append({"line":line_no,"error":str(exc)})
  candidates.sort(key=lambda n:(region_rank(n["country"]),n["country"],n["protocol"],n["name"]))
  return candidates[:limit],errors
-def lookup_exit_ip(proxy_url,timeout):
- try:
-  response=requests.get("https://iplogs.com/v1/summary",
-   proxies={"http":proxy_url,"https":proxy_url},timeout=timeout,
-   headers={"User-Agent":"SmartSub-CloudRobot/1.0"})
-  response.raise_for_status()
-  data=response.json()
-  def walk(value):
-   if isinstance(value,str):
-    try:return ipaddress.ip_address(value).compressed
-    except ValueError:return None
-   if isinstance(value,dict):
-    for key in ("ip","query","address","ipv4"):
-     if key in value:
-      found=walk(value[key])
-      if found:return found
-    for item in value.values():
-     found=walk(item)
-     if found:return found
-   if isinstance(value,list):
-    for item in value:
-     found=walk(item)
-     if found:return found
-   return None
-  return walk(data)
- except Exception:
-  return None
+
+def _find_ip(value):
+ if isinstance(value,str):
+  try:return ipaddress.ip_address(value).compressed
+  except ValueError:return None
+ if isinstance(value,dict):
+  for key in ("ip","query","address","ipv4"):
+   if key in value:
+    found=_find_ip(value[key])
+    if found:return found
+  for child in value.values():
+   found=_find_ip(child)
+   if found:return found
+ if isinstance(value,list):
+  for child in value:
+   found=_find_ip(child)
+   if found:return found
+ return None
+
+def lookup_exit_identity(proxy_url,timeout):
+ """Return observed public IP, ISO country code/name and ASN from IPLogs."""
+ response=requests.get("https://iplogs.com/v1/summary",
+  proxies={"http":proxy_url,"https":proxy_url},timeout=timeout,
+  headers={"User-Agent":"SmartSub-CloudRobot/1.0"})
+ response.raise_for_status()
+ data=response.json()
+ if not isinstance(data,dict): raise ValueError("invalid_ip_intel_response")
+ info=data.get("ip_info") if isinstance(data.get("ip_info"),dict) else data
+ ip=_find_ip(info) or _find_ip(data)
+ country_code=info.get("country_code") or data.get("country_code")
+ country_name=info.get("country") or data.get("country")
+ asn=info.get("asn") or data.get("asn")
+ return {
+  "exit_ip":ip,
+  "exit_country":str(country_code).upper() if country_code else None,
+  "exit_country_name":country_name,
+  "exit_asn":str(asn) if asn else None,
+ }
+
+def compare_exit_observations(first,second):
+ keys=("exit_ip","exit_country","exit_asn")
+ if any(not first.get(k) or not second.get(k) for k in keys):
+  return {"status":"unknown","stable":False,"reason":"exit_identity_incomplete","first":first,"second":second}
+ changed=[k for k in keys if first.get(k)!=second.get(k)]
+ if changed:
+  return {"status":"rotating","stable":False,"reason":"exit_identity_changed_within_run","changed_fields":changed,"first":first,"second":second}
+ result=dict(second)
+ result.update({"status":"stable","stable":True,"first":first,"second":second})
+ return result
 
 def curl_probe(proxy_url,url,accepted,timeout):
  cmd=["curl","-sS","-L","--connect-timeout","5","--max-time",str(timeout),"-o",os.devnull,"-w","%{http_code}|%{time_connect}|%{time_appconnect}|%{time_total}","-x",proxy_url,url]
@@ -83,14 +109,15 @@ def curl_probe(proxy_url,url,accepted,timeout):
   try: status=int(parts[0])
   except (ValueError,IndexError): status=0
   def milliseconds(index):
-   try: return round(float(parts[index])*1000,2)
-   except (ValueError,IndexError): return None
+   try:return round(float(parts[index])*1000,2)
+   except (ValueError,IndexError):return None
   ok=result.returncode==0 and status in accepted
   reason="pass" if ok else (f"http_{status}" if status else (result.stderr.strip()[-240:] or f"curl_exit_{result.returncode}"))
   return {"ok":ok,"status":status,"reason":reason,"proxy_connect_ms":milliseconds(1),"tls_handshake_ms":milliseconds(2),"total_ms":milliseconds(3)}
  except subprocess.TimeoutExpired:return {"ok":False,"status":0,"reason":"timeout"}
  except Exception as exc:return {"ok":False,"status":0,"reason":str(exc)[:240]}
-def probe_one(candidate,mihomo,work_dir,port,timeout):
+
+def probe_one(candidate,mihomo,work_dir,port,timeout,bootstrap=False):
  config_path=work_dir/"probe.yaml"; log_path=work_dir/"mihomo.log"
  proxy=dict(candidate["proxy"]); proxy["name"]="candidate"
  config_path.write_text(yaml.safe_dump(build_config(proxy,port,"error"),allow_unicode=True,sort_keys=False),encoding="utf-8")
@@ -105,45 +132,81 @@ def probe_one(candidate,mihomo,work_dir,port,timeout):
      ready=True;break
     time.sleep(.5)
    if not ready:
-    try:tail=log_path.read_text(encoding="utf-8",errors="replace")[-500:]
-    except Exception:tail=""
-    return {name:{"ok":False,"status":0,"reason":"mihomo_start_failed"} for name,_,_ in APP_PROBES}
-   exit_ip=lookup_exit_ip(proxy_url,timeout)
+    failed={name:{"ok":False,"status":0,"reason":"mihomo_start_failed"} for name,_,_ in APP_PROBES}
+    return {"apps":failed,"exit_stability":{"status":"unknown","stable":False,"reason":"mihomo_start_failed"}}
+   try:first=lookup_exit_identity(proxy_url,timeout)
+   except Exception as exc:
+    first={"lookup_error":str(exc)[:180]}
+   if bootstrap:
+    try:second=lookup_exit_identity(proxy_url,timeout)
+    except Exception as exc:second={"lookup_error":str(exc)[:180]}
+    return {"apps":{},"exit_stability":compare_exit_observations(first,second)}
    results={name:curl_probe(proxy_url,url,accepted,timeout) for name,url,accepted in APP_PROBES}
-   for item in results.values():
-    if exit_ip:
-     item["evidence_binding"]={"exit_ip":exit_ip}
+   try:second=lookup_exit_identity(proxy_url,timeout)
+   except Exception as exc:second={"lookup_error":str(exc)[:180]}
+   stability=compare_exit_observations(first,second)
+   if stability["stable"]:
+    binding={"exit_ip":stability["exit_ip"],"exit_country":stability["exit_country"]}
+    for item in results.values():
+     item["evidence_binding"]=binding
      item["evidence_binding_status"]="bound"
-    else:
-     item["evidence_binding_status"]="unbound_exit_ip_unavailable"
-   return results
+   else:
+    for item in results.values():
+     item["evidence_binding_status"]="invalidated_exit_identity_unstable"
+     item["ok"]=False
+     item["reason"]="exit_identity_unstable"
+   return {"apps":results,"exit_stability":stability}
   finally:
    if process.poll() is None:
     process.terminate()
     try:process.wait(timeout=3)
     except subprocess.TimeoutExpired:process.kill();process.wait(timeout=3)
+
 def update_state(state,candidate,results,today):
+ """Update streaks only when this run's app evidence belongs to a stable exit."""
  nodes=state.setdefault("nodes",{}); old=nodes.get(candidate["id"],{})
- passed=bool(results) and all(item.get("ok") is True for item in results.values())
- previous_date=old.get("last_test_date"); previous_streak=int(old.get("pass_streak",0) or 0)
- if passed:
-  if previous_date==today.isoformat():streak=max(1,previous_streak)
-  elif previous_date:
-   try:gap=(today-dt.date.fromisoformat(previous_date)).days
-   except ValueError:gap=99
-   streak=previous_streak+1 if gap==1 else 1
-  else:streak=1
-  status="formal" if streak>=int(state.get("required_consecutive_days",3)) else "provisional"
- else:streak=0;status="rejected"
+ stability=results.get("exit_stability") if isinstance(results,dict) and "exit_stability" in results else None
+ apps=results.get("apps",{}) if stability is not None else results
+ if stability is not None and not stability.get("stable"):
+  status="rotating" if stability.get("status")=="rotating" else "exit_identity_unknown"
+  streak=0
+  record_apps={}
+  identity=stability.get("second") or {}
+ else:
+  identity=stability or {}
+  old_ip=old.get("exit_ip");old_country=old.get("exit_country")
+  changed=bool(old_ip and identity.get("exit_ip") and old_ip!=identity.get("exit_ip")) or bool(old_country and identity.get("exit_country") and old_country!=identity.get("exit_country"))
+  if changed:
+   status="identity_changed";streak=0;record_apps={}
+  else:
+   passed=bool(apps) and all(item.get("ok") is True for item in apps.values())
+   previous_date=old.get("last_test_date");previous_streak=int(old.get("pass_streak",0) or 0)
+   if passed:
+    if previous_date==today.isoformat():streak=max(1,previous_streak)
+    elif previous_date:
+     try:gap=(today-dt.date.fromisoformat(previous_date)).days
+     except ValueError:gap=99
+     streak=previous_streak+1 if gap==1 else 1
+    else:streak=1
+    status="formal" if streak>=int(state.get("required_consecutive_days",3)) else "provisional"
+   else:streak=0;status="rejected"
+   record_apps=apps
  node_key=candidate.get("node_id",candidate["id"])
- nodes[node_key]={"node_id":node_key,"endpoint_id":candidate.get("endpoint_id"),"country":candidate["country"],"protocol":candidate["protocol"],"name":candidate["name"],"status":status,"pass_streak":streak,"last_test_date":today.isoformat(),"last_test_at":utc_now().isoformat(),"app_results":results}
+ nodes[node_key]={"node_id":node_key,"endpoint_id":candidate.get("endpoint_id"),"country":candidate["country"],"protocol":candidate["protocol"],"name":candidate["name"],"status":status,"pass_streak":streak,"last_test_date":today.isoformat(),"last_test_at":utc_now().isoformat(),"app_results":record_apps,
+  "exit_ip":identity.get("exit_ip"),"exit_country":identity.get("exit_country"),"exit_country_name":identity.get("exit_country_name"),"exit_asn":identity.get("exit_asn"),"exit_stability":stability.get("status") if stability else "legacy_unverified"}
  return status,streak
+
 def make_profile(proxies):
  names=[p["name"] for p in proxies]
  group={"name":"Proxy","type":"select","proxies":names+["DIRECT"]} if names else {"name":"Proxy","type":"select","proxies":["DIRECT"]}
  return {"mixed-port":7890,"allow-lan":False,"mode":"rule","log-level":"warning","ipv6":False,"proxies":proxies,"proxy-groups":[group],"rules":["MATCH,Proxy"] if names else ["MATCH,DIRECT"]}
-def write_profile(path,proxies):
- path.write_text(yaml.safe_dump(make_profile(proxies),allow_unicode=True,sort_keys=False),encoding="utf-8")
+def write_profile(path,proxies):path.write_text(yaml.safe_dump(make_profile(proxies),allow_unicode=True,sort_keys=False),encoding="utf-8")
+
+def region_distribution(rows):
+ counts=Counter(region_name(row.get("exit_country") or "UNK") for row in rows if row.get("exit_country"))
+ total=sum(counts.values())
+ return {region:{"count":counts.get(region,0),"share":round(counts.get(region,0)/total,4) if total else 0.0} for region in ("US","Europe","Asia","Other")}
+
 def main():
  parser=argparse.ArgumentParser()
  parser.add_argument("--input",default="sub/high_quality_nodes.txt");parser.add_argument("--state",default="state/cloud_robot_state.json")
@@ -152,6 +215,7 @@ def main():
  parser.add_argument("--report",default="cloud_robot_report.json");parser.add_argument("--mihomo",default="./mihomo")
  parser.add_argument("--max-candidates",type=int,default=20);parser.add_argument("--required-days",type=int,default=3)
  parser.add_argument("--timeout",type=int,default=10);parser.add_argument("--port",type=int,default=17890)
+ parser.add_argument("--allowed-regions",default=os.getenv("SMARTSUB_ALLOWED_REGIONS",""),help="comma-separated measured egress regions: US,Europe,Asia,Other")
  args=parser.parse_args()
  input_path=Path(args.input)
  if not input_path.is_file() or not input_path.stat().st_size:raise SystemExit("Candidate input missing or empty; refusing to publish.")
@@ -160,41 +224,66 @@ def main():
  candidates,parse_errors=read_candidates(input_path,args.max_candidates)
  if not candidates:raise SystemExit("No supported candidates parsed; refusing to publish.")
  state_path=Path(args.state);state_path.parent.mkdir(parents=True,exist_ok=True)
- state=json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"schema_version":2,"nodes":{}}
+ state=json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"schema_version":3,"nodes":{}}
  if not isinstance(state,dict) or not isinstance(state.get("nodes",{}),dict):raise SystemExit("State file schema invalid; refusing to overwrite it.")
- # v1 keys already use the canonical historical node_id. Preserve their streaks;
- # endpoint_id cannot be reconstructed without the original proxy config, so mark
- # those records pending until that node is observed again.
- for legacy_id,record in state["nodes"].items():
-  if isinstance(record,dict):
-   record.setdefault("node_id",legacy_id)
-   record.setdefault("endpoint_id",None)
-   if not record.get("endpoint_id"):
-    record.setdefault("identity_migration_status","legacy_endpoint_unknown")
- state["schema_version"]=2;state["required_consecutive_days"]=args.required_days
- today=utc_date();formal=[];provisional=[];rejected=[];detail=[]
+ state.setdefault("nodes",{})
+ # Never carry legacy application evidence or streaks into the new exit-identity model.
+ for key,record in state["nodes"].items():
+  if isinstance(record,dict) and not record.get("exit_ip"):
+   record["pass_streak"]=0;record["app_results"]={}
+   record["identity_migration_status"]="awaiting_measured_exit"
+ state["schema_version"]=3;state["required_consecutive_days"]=args.required_days
+ formal_baseline=[r for r in state["nodes"].values() if isinstance(r,dict) and r.get("status")=="formal" and r.get("exit_ip") and r.get("exit_country")]
+ baseline_counts=Counter(region_name(r["exit_country"]) for r in formal_baseline)
+ allowed={x.strip() for x in args.allowed_regions.split(",") if x.strip()}
+ explicit_regions=bool(allowed)
+ if not explicit_regions and baseline_counts:
+  top=max(baseline_counts.values())
+  allowed={region for region,count in baseline_counts.items() if count==top}
+ bootstrap=not allowed
+ today=utc_date();formal=[];provisional=[];rejected=[];detail=[];stable_rows=[]
+ rotating_count=0;unknown_count=0;exit_change_reset_count=0
  with tempfile.TemporaryDirectory(prefix="smartsub-robot-") as temp:
   base=Path(temp)
   for index,candidate in enumerate(candidates):
    work=base/f"node-{index}";work.mkdir()
-   results=probe_one(candidate,mihomo,work,args.port+index,args.timeout)
-   status,streak=update_state(state,candidate,results,today)
-   if status in ("formal","provisional"):
-    proxy=dict(candidate["proxy"]);proxy["name"]=candidate["name"]
-    (formal if status=="formal" else provisional).append((candidate,proxy))
-   else:rejected.append(candidate)
-   detail.append({"id":candidate.get("node_id",candidate["id"]),"node_id":candidate.get("node_id",candidate["id"]),"endpoint_id":candidate.get("endpoint_id"),"country":candidate["country"],"protocol":candidate["protocol"],"status":status,"pass_streak":streak,"app_results":results})
-   print(f"[{index+1}/{len(candidates)}] {candidate['country']} {candidate['protocol']} -> {status} (streak={streak})")
+   results=probe_one(candidate,mihomo,work,args.port+index,args.timeout,bootstrap=bootstrap)
+   stability=results.get("exit_stability",{})
+   if stability.get("stable"):
+    stable_rows.append({"id":candidate["id"],"exit_ip":stability.get("exit_ip"),"exit_country":stability.get("exit_country"),"exit_country_name":stability.get("exit_country_name"),"exit_asn":stability.get("exit_asn")})
+   elif stability.get("status")=="rotating":rotating_count+=1
+   else:unknown_count+=1
+   if bootstrap:
+    identity=stability.get("second") or {}
+    old=state["nodes"].get(candidate["id"],{})
+    state["nodes"][candidate["id"]]={"node_id":candidate["id"],"endpoint_id":candidate.get("endpoint_id"),"country":candidate["country"],"protocol":candidate["protocol"],"name":candidate["name"],"status":"bootstrap_observed" if stability.get("stable") else stability.get("status","unknown"),"pass_streak":0,"last_test_date":today.isoformat(),"last_test_at":utc_now().isoformat(),"app_results":{},"exit_ip":identity.get("exit_ip"),"exit_country":identity.get("exit_country"),"exit_country_name":identity.get("exit_country_name"),"exit_asn":identity.get("exit_asn"),"exit_stability":stability.get("status","unknown")}
+    status=state["nodes"][candidate["id"]]["status"];streak=0
+   else:
+    status,streak=update_state(state,candidate,results,today)
+    if status=="identity_changed":exit_change_reset_count+=1
+    if status in ("formal","provisional") and stability.get("stable") and region_name(stability.get("exit_country")) in allowed:
+     proxy=dict(candidate["proxy"]);proxy["name"]=candidate["name"]
+     (formal if status=="formal" else provisional).append((candidate,proxy))
+    else:
+     if status in ("formal","provisional") and stability.get("stable") and region_name(stability.get("exit_country")) not in allowed:
+      status="region_excluded"
+     rejected.append(candidate)
+   detail.append({"id":candidate["id"],"node_id":candidate["id"],"endpoint_id":candidate.get("endpoint_id"),"candidate_country_hint":candidate["country"],"protocol":candidate["protocol"],"status":status,"pass_streak":streak,"exit_stability":stability,"exit_ip":stability.get("exit_ip"),"exit_country":stability.get("exit_country"),"exit_country_name":stability.get("exit_country_name"),"exit_asn":stability.get("exit_asn"),"app_results":results.get("apps",{})})
+   print(f"[{index+1}/{len(candidates)}] {candidate['protocol']} egress={stability.get('exit_country') or '?'} stability={stability.get('status')} -> {status} (streak={streak})")
  cutoff=today-dt.timedelta(days=30)
  for node_id,record in list(state["nodes"].items()):
   try:
    if dt.date.fromisoformat(record.get("last_test_date","1970-01-01"))<cutoff:del state["nodes"][node_id]
   except Exception:del state["nodes"][node_id]
+ # Bootstrap is report-only: keep the formal pool empty until the owner confirms regions.
+ if bootstrap:formal=[];provisional=[]
  write_profile(Path(args.formal_yaml),[p for _,p in formal]);write_profile(Path(args.provisional_yaml),[p for _,p in provisional])
  Path(args.formal_uris).write_text("".join(c["uri"]+"\n" for c,_ in formal),encoding="utf-8")
  Path(args.provisional_uris).write_text("".join(c["uri"]+"\n" for c,_ in provisional),encoding="utf-8")
  state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
- report={"schema_version":1,"run_id":current_run_id(),"generated_at":utc_now().isoformat(),"policy":{"required_consecutive_days":args.required_days,"apps":[name for name,_,_ in APP_PROBES],"max_candidates_per_run":args.max_candidates},"summary":{"candidates_tested":len(candidates),"formal":len(formal),"provisional":len(provisional),"rejected":len(rejected),"parse_errors":len(parse_errors)},"results":detail,"parse_errors":parse_errors[:100]}
+ region_rows=[{"exit_country":r["exit_country"]} for r in stable_rows]
+ countries=Counter(r["exit_country"] for r in stable_rows if r.get("exit_country"))
+ report={"schema_version":2,"run_id":current_run_id(),"generated_at":utc_now().isoformat(),"policy":{"required_consecutive_days":args.required_days,"apps":[name for name,_,_ in APP_PROBES],"max_candidates_per_run":args.max_candidates,"exit_observations_per_node":2,"region_source":"measured_exit_country","allowed_regions":sorted(allowed),"region_policy":"awaiting_confirmation" if bootstrap else ("explicit" if explicit_regions else "previous_formal_majority"),"bootstrap_report_only":bootstrap},"summary":{"candidates_tested":len(candidates),"formal":len(formal),"provisional":len(provisional),"rejected":len(rejected),"parse_errors":len(parse_errors),"stable_nodes":len(stable_rows),"rotating_rejected":rotating_count,"exit_identity_unknown":unknown_count,"exit_change_reset_count":exit_change_reset_count,"region_distribution":region_distribution(region_rows),"country_distribution":dict(sorted(countries.items())),"status":"awaiting_region_confirmation" if bootstrap else "completed"},"results":detail,"parse_errors":parse_errors[:100]}
  Path(args.report).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(json.dumps(report["summary"],ensure_ascii=False));return 0
 if __name__=="__main__":raise SystemExit(main())
