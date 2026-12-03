@@ -222,9 +222,9 @@ jobs:
           fast = bootstrap or os.getenv("REQUESTED_FAST", "false").lower() == "true"
           max_candidates = str(sample) if sample else ("40" if fast else "10000")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write(f"bootstrap={'true' if bootstrap else 'false'}\\n")
-              out.write("max_candidates=" + max_candidates + "\\n")
-              out.write(f"diagnostics_enabled={'true' if sample else 'false'}\\n")
+              out.write(f"bootstrap={'true' if bootstrap else 'false'}\n")
+              out.write("max_candidates=" + max_candidates + "\n")
+              out.write(f"diagnostics_enabled={'true' if sample else 'false'}\n")
           print(f"bootstrap_report_only={bootstrap}; diagnostic_sample={sample}; confirmed_regions={sorted(allowed)}; formal_baseline={len(formal)}")
           PY
 
