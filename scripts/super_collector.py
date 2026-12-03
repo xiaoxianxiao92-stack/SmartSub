@@ -202,7 +202,7 @@ class SuperCollector:
             except Exception as exc:
                 logger.warning(
                     "Rejected discovery link source=%s url=%s exception=%s reason=%s",
-                    base, redact_candidate_url(str(item)), type(exc).__name__, str(exc),
+                    base, redact_candidate_url(str(item)), type(exc).__name__, redact_candidate_url(str(exc)),
                 )
         return list(dict.fromkeys(links))[:100]
 
@@ -225,7 +225,7 @@ class SuperCollector:
             self.stats["candidate_rejections"] += 1
             logger.warning(
                 "Rejected discovery candidate source=%s url=%s exception=%s reason=%s",
-                source, redact_candidate_url(str(url)), type(exc).__name__, str(exc),
+                source, redact_candidate_url(str(url)), type(exc).__name__, redact_candidate_url(str(exc)),
             )
 
     def github_discovery(self):
