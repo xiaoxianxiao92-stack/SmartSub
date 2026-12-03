@@ -146,11 +146,27 @@ def redact_mihomo_log(raw):
  text=re.sub(r"\b(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}\b","[HOST_REDACTED]",text)
  return text[-50000:]
 
+def parse_curl_metrics(raw):
+ parts=str(raw or "").strip().split("|")
+ if len(parts)!=7:return {}
+ keys=("http_status","remote_ip","time_namelookup_s","time_connect_s","time_appconnect_s","time_starttransfer_s","time_total_s")
+ out={}
+ for key,value in zip(keys,parts):
+  if key=="remote_ip":
+   out[key]=redact_mihomo_log(value)[:80] if value else ""
+  elif key=="http_status":
+   try:out[key]=int(value)
+   except (ValueError,TypeError):out[key]=0
+  else:
+   try:out[key]=round(float(value),3)
+   except (ValueError,TypeError):out[key]=None
+ return out
+
 def probe_one(candidate,mihomo,work_dir,port,timeout,bootstrap=False,diagnostics_dir=None):
  config_path=work_dir/"probe.yaml"; log_path=work_dir/"mihomo.log"
  proxy=dict(candidate["proxy"]); proxy["name"]="candidate"
- config_path.write_text(yaml.safe_dump(build_config(proxy,port,"error"),allow_unicode=True,sort_keys=False),encoding="utf-8")
- process=None; diagnostic={"category":None,"subreason":None,"return_code":None,"port_ready":False,"curl_returncode":None,"http_status":0,"elapsed_ms":0}
+ config_path.write_text(yaml.safe_dump(build_config(proxy,port,"info" if diagnostics_dir else "error"),allow_unicode=True,sort_keys=False),encoding="utf-8")
+ process=None; diagnostic={"category":None,"subreason":None,"return_code":None,"port_ready":False,"curl_returncode":None,"http_status":0,"elapsed_ms":0,"curl_attempts":[]}
  started=time.monotonic(); process_started=False; last_check=None; timed_out=False; ready=False
  try:
   with log_path.open("wb") as log:
@@ -174,16 +190,25 @@ def probe_one(candidate,mihomo,work_dir,port,timeout,bootstrap=False,diagnostics
      except OSError:
       pass
      try:
-      last_check=subprocess.run(["curl","-sS","--max-time","2","-x",proxy_url,"-o",os.devnull,"-w","%{http_code}","https://www.google.com/generate_204"],capture_output=True,text=True,timeout=2.5)
-      try: status=int(last_check.stdout.strip())
-      except (ValueError,TypeError): status=0
-      diagnostic["curl_returncode"]=last_check.returncode
-      diagnostic["http_status"]=status
+      writeout="%{http_code}|%{remote_ip}|%{time_namelookup}|%{time_connect}|%{time_appconnect}|%{time_starttransfer}|%{time_total}"
+      last_check=subprocess.run(["curl","-sS","--max-time","2","-x",proxy_url,"-o",os.devnull,"-w",writeout,"https://www.google.com/generate_204"],capture_output=True,text=True,timeout=2.5)
+      metrics=parse_curl_metrics(last_check.stdout)
+      status=metrics.get("http_status",0)
+      stderr=redact_mihomo_log(last_check.stderr or "")[:500]
+      attempt={"returncode":last_check.returncode,"stderr":stderr,**metrics}
+      diagnostic["curl_attempts"].append(attempt)
+      diagnostic.update({"curl_returncode":last_check.returncode,"http_status":status,"curl_stderr":stderr,"curl_metrics":metrics})
       if last_check.returncode==0 and status in (204,200,301,302):
        ready=True
        break
-     except subprocess.TimeoutExpired:
+     except subprocess.TimeoutExpired as exc:
       timed_out=True
+      stderr=redact_mihomo_log(exc.stderr or "")[:500]
+      attempt={"returncode":None,"subprocess_timeout":True,"stderr":stderr}
+      diagnostic["curl_attempts"].append(attempt)
+      diagnostic.update({"curl_subprocess_timeout":True,"curl_stderr":stderr})
+      if len(diagnostic["curl_attempts"])>=1:
+       diagnostic["curl_returncode"]=None
      time.sleep(.25)
     diagnostic["elapsed_ms"]=round((time.monotonic()-started)*1000)
     if not ready:
