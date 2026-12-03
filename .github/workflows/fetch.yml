@@ -26,6 +26,11 @@ on:
         type: choice
         options: [fast, full]
         default: fast
+      diagnostic_sample_size:
+        description: Run Mihomo startup diagnostics on exactly 3-5 candidates (0 disables)
+        required: false
+        type: number
+        default: 0
   schedule:
     - cron: "17 20 * * *"
     - cron: "47 20 * * *"
@@ -199,6 +204,7 @@ jobs:
         id: region_policy
         env:
           REQUESTED_FAST: ${{ github.event_name != 'schedule' && (github.event_name != 'workflow_dispatch' || inputs.run_mode != 'full') }}
+          DIAGNOSTIC_SAMPLE_SIZE: ${{ inputs.diagnostic_sample_size || 0 }}
         run: |
           python - <<'PY'
           import json, os
@@ -278,7 +284,8 @@ jobs:
             --formal-uris "$STAGING_DIR/formal.txt" \
             --provisional-yaml "$STAGING_DIR/app_provisional.yaml" \
             --provisional-uris "$STAGING_DIR/app_provisional.txt" \
-            --timeout 10
+            --timeout 10 \
+            ${{ steps.region_policy.outputs.diagnostics_enabled == 'true' && format('--diagnostic-log-dir "{0}/mihomo-diagnostics"', runner.temp) || '' }}
           ./mihomo -t -f "$STAGING_DIR/formal.yaml"
           ./mihomo -t -f "$STAGING_DIR/app_provisional.yaml"
           install -m 600 "$STAGING_DIR/formal.yaml" test_nodes.yaml
@@ -287,6 +294,15 @@ jobs:
           install -m 600 "$STAGING_DIR/app_provisional.txt" test_nodes_app_provisional.txt
           install -m 600 "$STAGING_DIR/cloud_robot_state.json" state/cloud_robot_state.json
           install -m 600 "$STAGING_DIR/cloud_robot_report.json" cloud_robot_report.json
+
+      - name: Upload redacted Mihomo diagnostics
+        if: always() && steps.region_policy.outputs.diagnostics_enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mihomo-diagnostics-${{ github.run_id }}
+          path: ${{ runner.temp }}/mihomo-diagnostics/
+          if-no-files-found: error
+          retention-days: 3
 
       - name: Write workflow summary
         if: always()
