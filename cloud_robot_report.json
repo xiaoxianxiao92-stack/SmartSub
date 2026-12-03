@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "run_id": "gha-47085752478-1",
-  "generated_at": "2026-12-03T10:25:44.454069+00:00",
+  "run_id": "gha-47087101464-1",
+  "generated_at": "2026-12-03T10:33:35.318719+00:00",
   "policy": {
     "required_consecutive_days": 3,
     "apps": [
@@ -17,8 +17,8 @@
     "bootstrap_report_only": true
   },
   "runtime": {
-    "elapsed_seconds": 28.01,
-    "elapsed_human": "0:00:28"
+    "elapsed_seconds": 27.93,
+    "elapsed_human": "0:00:27"
   },
   "summary": {
     "mihomo_failure_reasons": {
@@ -98,7 +98,74 @@
         "port_ready": true,
         "curl_returncode": 28,
         "http_status": 0,
-        "elapsed_ms": 9302
+        "elapsed_ms": 9303,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.001
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.002
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.002
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
       }
     },
     {
@@ -142,7 +209,74 @@
         "port_ready": true,
         "curl_returncode": 28,
         "http_status": 0,
-        "elapsed_ms": 9299
+        "elapsed_ms": 9297,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.002
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
       }
     },
     {
@@ -186,7 +320,74 @@
         "port_ready": true,
         "curl_returncode": 28,
         "http_status": 0,
-        "elapsed_ms": 9277
+        "elapsed_ms": 9298,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2003 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.002
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
       }
     }
   ],
