@@ -19,6 +19,10 @@ class WorkflowRetentionTests(unittest.TestCase):
         self.assertIn("run.created_at.slice(0, 10) === today", self.text)
         self.assertIn("needs.schedule-gate.outputs.run == 'true'", self.text)
 
+    def test_publication_is_serialized_across_trigger_classes(self):
+        self.assertIn("group: smartsub-cloud-robot-publish", self.text)
+        self.assertIn("cancel-in-progress: false", self.text)
+
     def test_destructive_failure_cleanup_steps_are_removed(self):
         self.assertNotIn("Clear stale candidate feed", self.text)
         self.assertNotIn("Clear stale usable feed", self.text)
