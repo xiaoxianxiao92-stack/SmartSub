@@ -1,11 +1,12 @@
 import socket
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from scripts.super_collector import (
     is_subscription_candidate,
     normalize_url,
     public_https_url,
+    SuperCollector,
 )
 
 
@@ -52,6 +53,63 @@ class SuperCollectorUrlTests(unittest.TestCase):
             "https://example.com/sub/all.txt",
         )
         self.assertEqual(normalize_url("http://example.com/sub"), "")
+
+    def test_balanced_ipv6_brackets_are_preserved(self):
+        self.assertEqual(
+            normalize_url("https://[2001:db8::1]:8443/subscribe"),
+            "https://[2001:db8::1]:8443/subscribe",
+        )
+
+    def test_markdown_trailing_parenthesis_and_period_are_removed(self):
+        self.assertEqual(
+            normalize_url("https://example.com/subscribe)."),
+            "https://example.com/subscribe",
+        )
+
+    def test_malformed_ipv6_bracket_is_rejected(self):
+        with self.assertRaises(ValueError):
+            normalize_url("https://[2001:db8::1/subscribe")
+
+    def test_github_discovery_continues_after_malformed_candidate(self):
+        collector = SuperCollector(max_repos=1, browser_fallback=False)
+        search_response = Mock(status_code=200)
+        search_response.json.return_value = {
+            "items": [{
+                "full_name": "owner/repo",
+                "default_branch": "main",
+                "html_url": "https://github.com/owner/repo",
+            }]
+        }
+        tree_response = Mock(status_code=404)
+        collector.session.get = Mock(side_effect=[search_response, tree_response])
+        readme = "https://[2001:db8::1/subscribe https://example.com/subscribe"
+        with patch.object(collector, "fetch_page", return_value=readme), \\
+             patch("scripts.super_collector.public_https_url", return_value=True), \\
+             patch("scripts.super_collector.is_subscription_candidate", return_value=True), \\
+             patch("scripts.super_collector.time.sleep"):
+            collector.github_discovery()
+        self.assertIn("https://example.com/subscribe", collector.sources)
+        self.assertEqual(collector.stats["candidate_rejections"], 1)
+
+    def test_gitlab_discovery_continues_after_malformed_candidate(self):
+        collector = SuperCollector(max_repos=1, browser_fallback=False)
+        search_response = Mock(status_code=200)
+        search_response.json.return_value = [{
+            "id": 123,
+            "path_with_namespace": "owner/project",
+            "default_branch": "main",
+            "web_url": "https://gitlab.com/owner/project",
+        }]
+        tree_response = Mock(status_code=404)
+        collector.session.get = Mock(side_effect=[search_response, tree_response])
+        readme = "https://[2001:db8::1/subscribe https://example.com/subscribe"
+        with patch.object(collector, "fetch_page", return_value=readme), \\
+             patch("scripts.super_collector.public_https_url", return_value=True), \\
+             patch("scripts.super_collector.is_subscription_candidate", return_value=True), \\
+             patch("scripts.super_collector.time.sleep"):
+            collector.gitlab_discovery()
+        self.assertIn("https://example.com/subscribe", collector.sources)
+        self.assertEqual(collector.stats["candidate_rejections"], 1)
 
 
 if __name__ == "__main__":
