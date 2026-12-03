@@ -273,7 +273,7 @@ jobs:
         id: admission
         timeout-minutes: 20
         env:
-          DIAGNOSTIC_SAMPLE_SIZE: ${{ inputs.diagnostic_sample_size || 0 }}
+          DIAGNOSTIC_SAMPLE_SIZE: ${{ inputs.diagnostic_sample_size || (github.event_name == 'push' && contains(github.event.head_commit.message, '[mihomo-diagnostic]') && 3) || 0 }}
         run: |
           STAGING_DIR="${RUNNER_TEMP}/smartsub-publish"
           mkdir -p "$STAGING_DIR"
