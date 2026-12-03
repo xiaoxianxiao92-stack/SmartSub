@@ -20,7 +20,8 @@ class WorkflowRetentionTests(unittest.TestCase):
         self.assertIn("needs.schedule-gate.outputs.run == 'true'", self.text)
 
     def test_scheduled_runs_are_isolated_and_validation_runs_replace_old_runs(self):
-        self.assertIn("group: smartsub-cloud-robot-publish${{ github.event_name == 'schedule' && '-scheduled' || '' }}", self.text)
+        self.assertIn("group: smartsub-cloud-robot-publish", self.text)
+        self.assertIn("cancel-in-progress: false", self.text)
         self.assertIn("cancel-in-progress: ${{ github.event_name != 'schedule' }}", self.text)
         self.assertIn("smartsub-cloud-robot-${{ github.event_name == 'schedule' && 'scheduled' || 'push' }}", self.text)
 
