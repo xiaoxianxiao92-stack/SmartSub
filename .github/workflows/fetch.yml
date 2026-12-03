@@ -122,7 +122,7 @@ jobs:
           requested_fast=os.environ["EVENT_NAME"] != "schedule" and os.environ["RUN_MODE"] != "full"
           reuse=requested_fast and fresh and all(p.is_file() and p.stat().st_size for p in required)
           with open(os.environ["GITHUB_OUTPUT"],"a") as out:
-              out.write("reuse="+str(reuse).lower()+"\\n")
+              out.write("reuse="+str(reuse).lower()+"\n")
           print(f"reuse_collection_cache={reuse}; cache_fresh_24h={fresh}")
           PY
 
@@ -162,7 +162,7 @@ jobs:
           python - <<'PY'
           import datetime as dt, json
           from pathlib import Path
-          Path("runtime/collection_cache_meta.json").write_text(json.dumps({"created_at":dt.datetime.now(dt.timezone.utc).isoformat(),"source":"super_collector+main.py"})+"\\n")
+          Path("runtime/collection_cache_meta.json").write_text(json.dumps({"created_at":dt.datetime.now(dt.timezone.utc).isoformat(),"source":"super_collector+main.py"})+"\n")
           PY
 
       - name: Cache discovery and collection outputs
@@ -209,8 +209,10 @@ jobs:
                     if isinstance(r, dict) and r.get("status") == "formal"
                     and r.get("exit_ip") and r.get("exit_country")]
           bootstrap = not allowed and not formal
+          fast = bootstrap or os.getenv("REQUESTED_FAST", "false").lower() == "true"
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write(f"bootstrap={'true' if bootstrap else 'false'}\n")
+              out.write("max_candidates=" + ("40" if fast else "10000") + "\n")
           print(f"bootstrap_report_only={bootstrap}; confirmed_regions={sorted(allowed)}; formal_baseline={len(formal)}")
           PY
 
