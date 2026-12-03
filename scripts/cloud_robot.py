@@ -162,6 +162,18 @@ def parse_curl_metrics(raw):
    except (ValueError,TypeError):out[key]=None
  return out
 
+def classify_mihomo_log(raw):
+ text=raw.decode("utf-8","replace") if isinstance(raw,bytes) else str(raw)
+ match=re.search(r"failed to dial WebSocket: unexpected status: (\\d{3})",text,re.I)
+ if match:return {"upstream_error":f"websocket_handshake_http_{match.group(1)}"}
+ match=re.search(r"connect error: unexpected status: (\\d{3})",text,re.I)
+ if match:return {"upstream_error":f"upstream_connect_http_{match.group(1)}"}
+ if re.search(r"remote error: tls: handshake failure",text,re.I):
+  return {"upstream_error":"upstream_tls_handshake_failure"}
+ if re.search(r"remote error: tls:",text,re.I):
+  return {"upstream_error":"upstream_tls_error"}
+ return {}
+
 def probe_one(candidate,mihomo,work_dir,port,timeout,bootstrap=False,diagnostics_dir=None):
  config_path=work_dir/"probe.yaml"; log_path=work_dir/"mihomo.log"
  proxy=dict(candidate["proxy"]); proxy["name"]="candidate"
@@ -245,10 +257,12 @@ def probe_one(candidate,mihomo,work_dir,port,timeout,bootstrap=False,diagnostics
    process.terminate()
    try:process.wait(timeout=3)
    except subprocess.TimeoutExpired:process.kill();process.wait(timeout=3)
+  raw_log=log_path.read_bytes() if log_path.exists() else b""
+  diagnostic.update(classify_mihomo_log(raw_log))
   if diagnostics_dir:
    target=Path(diagnostics_dir);target.mkdir(parents=True,exist_ok=True)
    safe_id=re.sub(r"[^a-zA-Z0-9_-]","",str(candidate.get("id","candidate")))[:16] or "candidate"
-   (target/f"{safe_id}.mihomo.log").write_text(redact_mihomo_log(log_path.read_bytes() if log_path.exists() else b""),encoding="utf-8")
+   (target/f"{safe_id}.mihomo.log").write_text(redact_mihomo_log(raw_log),encoding="utf-8")
 
 def update_state(state,candidate,results,today):
  """Update streaks only when this run's app evidence belongs to a stable exit."""
@@ -386,7 +400,8 @@ def main():
  region_rows=[{"exit_country":r["exit_country"]} for r in stable_rows]
  countries=Counter(r["exit_country"] for r in stable_rows if r.get("exit_country"))
  diagnostic_counts=Counter(row.get("mihomo_diagnostic",{}).get("category") for row in detail if row.get("mihomo_diagnostic",{}).get("category"))
- report={"schema_version":2,"run_id":current_run_id(),"generated_at":utc_now().isoformat(),"policy":{"required_consecutive_days":args.required_days,"apps":[name for name,_,_ in APP_PROBES],"max_candidates_per_run":args.max_candidates,"exit_observations_per_node":2,"region_source":"measured_exit_country","allowed_regions":sorted(allowed),"region_policy":"awaiting_confirmation" if bootstrap else ("explicit" if explicit_regions else "previous_formal_majority"),"bootstrap_report_only":bootstrap},"runtime":{"elapsed_seconds":round(time.monotonic()-started_monotonic,2),"elapsed_human":str(dt.timedelta(seconds=int(time.monotonic()-started_monotonic)))}, "summary":{"mihomo_failure_reasons":dict(sorted(diagnostic_counts.items())),"candidates_tested":len(candidates),"candidates_selected":len(candidates),"formal":len(formal),"provisional":len(provisional),"rejected":len(rejected),"parse_errors":len(parse_errors),"stable_nodes":len(stable_rows),"rotating_rejected":rotating_count,"exit_identity_unknown":unknown_count,"exit_change_reset_count":exit_change_reset_count,"region_distribution":region_distribution(region_rows),"country_distribution":dict(sorted(countries.items())),"status":"awaiting_region_confirmation" if bootstrap else "completed"},"formal_nodes":[{"name":c["name"],"exit_ip":state["nodes"].get(c["id"],{}).get("exit_ip"),"exit_country":state["nodes"].get(c["id"],{}).get("exit_country"),"exit_country_name":state["nodes"].get(c["id"],{}).get("exit_country_name"),"exit_asn":state["nodes"].get(c["id"],{}).get("exit_asn"),"exit_stability":state["nodes"].get(c["id"],{}).get("exit_stability")} for c,_ in formal],"results":detail,"parse_errors":parse_errors[:100]}
+ upstream_error_counts=Counter(row.get("mihomo_diagnostic",{}).get("upstream_error") for row in detail if row.get("mihomo_diagnostic",{}).get("upstream_error"))
+ report={"schema_version":2,"run_id":current_run_id(),"generated_at":utc_now().isoformat(),"policy":{"required_consecutive_days":args.required_days,"apps":[name for name,_,_ in APP_PROBES],"max_candidates_per_run":args.max_candidates,"exit_observations_per_node":2,"region_source":"measured_exit_country","allowed_regions":sorted(allowed),"region_policy":"awaiting_confirmation" if bootstrap else ("explicit" if explicit_regions else "previous_formal_majority"),"bootstrap_report_only":bootstrap},"runtime":{"elapsed_seconds":round(time.monotonic()-started_monotonic,2),"elapsed_human":str(dt.timedelta(seconds=int(time.monotonic()-started_monotonic)))}, "summary":{"mihomo_failure_reasons":dict(sorted(diagnostic_counts.items())),"mihomo_upstream_errors":dict(sorted(upstream_error_counts.items())),"candidates_tested":len(candidates),"candidates_selected":len(candidates),"formal":len(formal),"provisional":len(provisional),"rejected":len(rejected),"parse_errors":len(parse_errors),"stable_nodes":len(stable_rows),"rotating_rejected":rotating_count,"exit_identity_unknown":unknown_count,"exit_change_reset_count":exit_change_reset_count,"region_distribution":region_distribution(region_rows),"country_distribution":dict(sorted(countries.items())),"status":"awaiting_region_confirmation" if bootstrap else "completed"},"formal_nodes":[{"name":c["name"],"exit_ip":state["nodes"].get(c["id"],{}).get("exit_ip"),"exit_country":state["nodes"].get(c["id"],{}).get("exit_country"),"exit_country_name":state["nodes"].get(c["id"],{}).get("exit_country_name"),"exit_asn":state["nodes"].get(c["id"],{}).get("exit_asn"),"exit_stability":state["nodes"].get(c["id"],{}).get("exit_stability")} for c,_ in formal],"results":detail,"parse_errors":parse_errors[:100]}
  Path(args.report).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(json.dumps(report["summary"],ensure_ascii=False));return 0
 if __name__=="__main__":raise SystemExit(main())
