@@ -122,7 +122,7 @@ def trace(input_paths: list[Path], reports: list[tuple[str, dict]]) -> dict:
                 "endpoint_id_prefix": (target_endpoint or record["endpoint_id"])[:16],
                 "report": label,
                 "match_status": "exact_node_id" if exact else "endpoint_only_config_or_credential_drift",
-                "snapshot": str(input_path),
+                "snapshot": record["snapshot"],
                 "snapshot_line": record["line"],
                 "candidate_protocol": result.get("protocol") or proxy.get("type"),
                 "country_hint": result.get("candidate_country_hint"),
