@@ -117,6 +117,7 @@ jobs:
             collected_nodes.txt
             sub/sub_all_url_check.txt
             runtime/collection_cache_meta.json
+            runtime/node_source_map.jsonl
           key: smartsub-collection-v1-${{ github.run_id }}
           restore-keys: |
             smartsub-collection-v1-
@@ -206,6 +207,14 @@ jobs:
           Path("runtime/collection_cache_meta.json").write_text(json.dumps({"created_at":dt.datetime.now(dt.timezone.utc).isoformat(),"source":"super_collector+main.py"})+"\n")
           PY
 
+      - name: Upload node source provenance
+        if: always() && hashFiles('runtime/node_source_map.jsonl') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: node-source-map-${{ github.run_id }}
+          path: runtime/node_source_map.jsonl
+          retention-days: 7
+
       - name: Cache discovery and collection outputs
         if: success() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)) && steps.cache_decision.outputs.reuse != 'true'
         uses: actions/cache/save@v4
@@ -216,6 +225,7 @@ jobs:
             collected_nodes.txt
             sub/sub_all_url_check.txt
             runtime/collection_cache_meta.json
+            runtime/node_source_map.jsonl
           key: smartsub-collection-v1-${{ github.run_id }}
 
       - name: Initial candidate screening
