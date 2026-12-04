@@ -104,7 +104,7 @@ def run_probe(mihomo: Path, port: int, timeout: int, endpoint: str) -> dict:
                                 ):
                                     try: report[key] = round(float(value), 3)
                                     except (ValueError, TypeError): pass
-                            success = result.returncode == 0 and report["http_status"] in (200, 204, 301, 302)
+                            success = result.returncode == 0 and report["http_status"] == 204
                             if success:
                                 report["status"] = "passed"
                             else:
