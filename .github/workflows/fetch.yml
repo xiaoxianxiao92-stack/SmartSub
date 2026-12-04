@@ -281,8 +281,7 @@ jobs:
           install -m 600 "$STAGING_DIR/raw_candidates.txt" test_nodes_raw_candidates.txt
 
       - name: Real-world app, exit-IP and DNS screening
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
-        if: steps.region_policy.outputs.bootstrap != 'true'
+        if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)) && steps.region_policy.outputs.bootstrap != 'true'
         id: realworld
         timeout-minutes: 35
         run: |
@@ -412,8 +411,7 @@ jobs:
           fi
 
       - name: Commit validated outputs and evidence
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
-        if: always()
+        if: always() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true))
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
