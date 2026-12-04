@@ -31,6 +31,11 @@ on:
         required: false
         type: number
         default: 0
+      run_candidate_pipeline:
+        description: Continue into candidate screening and admission after the public-chain baseline
+        required: false
+        type: boolean
+        default: false
   schedule:
     - cron: "17 20 * * *"
     - cron: "47 20 * * *"
@@ -185,6 +190,7 @@ jobs:
           key: smartsub-collection-v1-${{ github.run_id }}
 
       - name: Initial candidate screening
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         timeout-minutes: 20
         env:
           DIAGNOSTIC_SAMPLE_SIZE: ${{ inputs.diagnostic_sample_size || (github.event_name == 'push' && contains(github.event.head_commit.message, '[mihomo-diagnostic]') && 3) || 0 }}
@@ -226,7 +232,11 @@ jobs:
           fi
           exit "$probe_status"
 
+      - name: Run public-chain unit tests
+        run: python -m unittest discover -s tests -p "test_cloud_robot.py" -v
+
       - name: Determine measured-egress region policy
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         id: region_policy
         env:
           REQUESTED_FAST: ${{ github.event_name != 'schedule' && (github.event_name != 'workflow_dispatch' || inputs.run_mode != 'full') }}
@@ -255,6 +265,7 @@ jobs:
           PY
 
       - name: Publish provisional candidate pool
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         id: candidate_pool
         run: |
           STAGING_DIR="${RUNNER_TEMP}/smartsub-publish"
@@ -270,6 +281,7 @@ jobs:
           install -m 600 "$STAGING_DIR/raw_candidates.txt" test_nodes_raw_candidates.txt
 
       - name: Real-world app, exit-IP and DNS screening
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         if: steps.region_policy.outputs.bootstrap != 'true'
         id: realworld
         timeout-minutes: 35
@@ -290,12 +302,14 @@ jobs:
           install -m 600 "$STAGING_DIR/realworld_report.json" realworld_quality_report.json
 
       - name: Run cloud robot unit tests
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         run: |
           python -m unittest discover -s tests -p "test_cloud_robot.py" -v
           python -m unittest discover -s tests -p "test_realworld_quality.py" -v
           python -m unittest discover -s tests -p "test_identity.py" -v
 
       - name: Strict app-level admission
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         id: admission
         timeout-minutes: 20
         env:
@@ -398,6 +412,7 @@ jobs:
           fi
 
       - name: Commit validated outputs and evidence
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         if: always()
         run: |
           git config user.name "github-actions[bot]"
