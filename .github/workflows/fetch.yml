@@ -213,13 +213,18 @@ jobs:
         id: public_chain
         timeout-minutes: 3
         run: |
+          set +e
           python scripts/public_chain_probe.py \
             --mihomo ./mihomo \
             --port 17888 \
             --timeout 12 \
             --endpoint https://www.google.com/generate_204 \
             --report "$RUNNER_TEMP/public_chain_report.json"
-          cp "$RUNNER_TEMP/public_chain_report.json" public_chain_report.json
+          probe_status=$?
+          if [ -f "$RUNNER_TEMP/public_chain_report.json" ]; then
+            cp "$RUNNER_TEMP/public_chain_report.json" public_chain_report.json
+          fi
+          exit "$probe_status"
 
       - name: Determine measured-egress region policy
         id: region_policy
