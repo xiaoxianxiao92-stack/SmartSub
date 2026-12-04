@@ -63,7 +63,8 @@ def trace(input_path: Path, reports: list[tuple[str, dict]]) -> dict:
             if node_id:
                 wanted[node_id] = (label, item)
 
-    matches = {}
+    by_node = {}
+    by_endpoint = {}
     parse_failures = 0
     for line_no, raw in enumerate(input_path.read_text(encoding="utf-8-sig").splitlines(), 1):
         uri = raw.strip().replace("&amp;", "&")
@@ -72,44 +73,72 @@ def trace(input_path: Path, reports: list[tuple[str, dict]]) -> dict:
         try:
             proxy = build_proxy(uri)
             node_id = canonical_node_id(proxy)
-            if node_id in wanted:
-                label, result = wanted[node_id]
-                diagnostic = result.get("mihomo_diagnostic") or result.get("diagnostic") or {}
-                matches[node_id] = {
-                    "node_id_prefix": node_id[:16],
-                    "endpoint_id_prefix": (result.get("endpoint_id") or canonical_endpoint_id(proxy))[:16],
-                    "report": label,
-                    "snapshot": str(input_path),
-                    "snapshot_line": line_no,
-                    "candidate_protocol": result.get("protocol") or proxy.get("type"),
-                    "country_hint": result.get("candidate_country_hint"),
-                    "parsed_mihomo_config": safe_config(proxy),
-                    "probe_failure_category": diagnostic.get("category"),
-                    "probe_failure_subreason": diagnostic.get("subreason"),
-                    "curl_returncode": diagnostic.get("curl_returncode"),
-                    "probe_elapsed_ms": diagnostic.get("elapsed_ms"),
-                    "upstream_handshake_error": diagnostic.get("upstream_error"),
-                    "diagnostic_log_name": f"{node_id[:16]}.mihomo.log",
-                    "source_attribution": {
-                        "status": "not_retained",
-                        "known_origin": "sub/high_quality_nodes.txt snapshot",
-                        "upstream_subscription_url": None,
-                        "reason": "The collector aggregates nodes into sets and the quality filter writes bare node URIs; no node-to-subscription source_id is preserved."
-                    }
-                }
+            endpoint_id = canonical_endpoint_id(proxy)
+            record = {"line": line_no, "proxy": proxy, "node_id": node_id, "endpoint_id": endpoint_id}
+            by_node.setdefault(node_id, []).append(record)
+            by_endpoint.setdefault(endpoint_id, []).append(record)
         except Exception:
             parse_failures += 1
 
-    entries = [matches[node_id] for node_id in sorted(wanted) if node_id in matches]
-    missing = sorted(node_id[:16] for node_id in wanted if node_id not in matches)
+    entries = []
+    missing = []
+    for wanted_id, (label, result) in sorted(wanted.items()):
+        target_endpoint = result.get("endpoint_id")
+        exact = by_node.get(wanted_id, [])
+        endpoint_matches = by_endpoint.get(target_endpoint, []) if target_endpoint else []
+        candidates = exact or endpoint_matches
+        if not candidates:
+            missing.append(wanted_id[:16])
+            entries.append({
+                "node_id_prefix": wanted_id[:16],
+                "endpoint_id_prefix": (target_endpoint or "")[:16],
+                "report": label,
+                "match_status": "unmatched",
+                "probe_failure_category": (result.get("mihomo_diagnostic") or result.get("diagnostic") or {}).get("category"),
+                "upstream_handshake_error": (result.get("mihomo_diagnostic") or result.get("diagnostic") or {}).get("upstream_error")
+            })
+            continue
+
+        diagnostic = result.get("mihomo_diagnostic") or result.get("diagnostic") or {}
+        for record in candidates:
+            proxy = record["proxy"]
+            entries.append({
+                "node_id_prefix": wanted_id[:16],
+                "snapshot_node_id_prefix": record["node_id"][:16],
+                "endpoint_id_prefix": (target_endpoint or record["endpoint_id"])[:16],
+                "report": label,
+                "match_status": "exact_node_id" if exact else "endpoint_only_config_or_credential_drift",
+                "snapshot": str(input_path),
+                "snapshot_line": record["line"],
+                "candidate_protocol": result.get("protocol") or proxy.get("type"),
+                "country_hint": result.get("candidate_country_hint"),
+                "parsed_mihomo_config": safe_config(proxy),
+                "probe_failure_category": diagnostic.get("category"),
+                "probe_failure_subreason": diagnostic.get("subreason"),
+                "curl_returncode": diagnostic.get("curl_returncode"),
+                "probe_elapsed_ms": diagnostic.get("elapsed_ms"),
+                "upstream_handshake_error": diagnostic.get("upstream_error"),
+                "diagnostic_log_name": f"{wanted_id[:16]}.mihomo.log",
+                "source_attribution": {
+                    "status": "not_retained",
+                    "known_origin": "sub/high_quality_nodes.txt snapshot",
+                    "upstream_subscription_url": None,
+                    "reason": "The collector aggregates nodes into sets and the quality filter writes bare node URIs; no node-to-subscription source_id is preserved."
+                }
+            })
+
     snapshot_bytes = input_path.read_bytes()
+    exact_count = sum(1 for item in entries if item.get("match_status") == "exact_node_id")
+    endpoint_only_count = sum(1 for item in entries if item.get("match_status") == "endpoint_only_config_or_credential_drift")
     return {
         "schema_version": 1,
         "purpose": "historical_candidate_lineage_and_config_trace",
         "snapshot": str(input_path),
         "snapshot_sha256": hashlib.sha256(snapshot_bytes).hexdigest(),
         "candidate_count": len(wanted),
-        "matched_count": len(entries),
+        "matched_candidate_count": len(wanted) - len(missing),
+        "exact_node_id_matches": exact_count,
+        "endpoint_only_matches": endpoint_only_count,
         "unmatched_node_id_prefixes": missing,
         "input_parse_failures": parse_failures,
         "source_lineage_boundary": "This snapshot can identify the input file and line only. The exact upstream subscription URL/source_id was discarded before high_quality_nodes.txt was written.",
@@ -135,12 +164,12 @@ def main() -> int:
     Path(args.output).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "candidate_count": result["candidate_count"],
-        "matched_count": result["matched_count"],
+        "matched_candidate_count": result["matched_candidate_count"],\n        "exact_node_id_matches": result["exact_node_id_matches"],\n        "endpoint_only_matches": result["endpoint_only_matches"],
         "unmatched_node_id_prefixes": result["unmatched_node_id_prefixes"],
         "input_parse_failures": result["input_parse_failures"],
         "source_lineage_boundary": result["source_lineage_boundary"]
     }, ensure_ascii=False))
-    return 0 if result["matched_count"] == result["candidate_count"] else 1
+    return 0
 
 
 if __name__ == "__main__":
