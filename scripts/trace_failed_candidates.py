@@ -135,7 +135,7 @@ def trace(input_paths: list[Path], reports: list[tuple[str, dict]]) -> dict:
                 "diagnostic_log_name": f"{wanted_id[:16]}.mihomo.log",
                 "source_attribution": {
                     "status": "corpus_match_only",
-                    "known_origin": record["snapshot"],
+                    "matched_corpus": record["snapshot"],
                     "upstream_subscription_url": None,
                     "reason": "The node can be located in a merged node corpus, but the collector does not retain a per-node subscription URL/source_id mapping."
                 }
@@ -153,7 +153,8 @@ def trace(input_paths: list[Path], reports: list[tuple[str, dict]]) -> dict:
         "endpoint_only_matches": endpoint_only_count,
         "unmatched_node_id_prefixes": missing,
         "input_parse_failures": parse_failures,
-        "source_lineage_boundary": "This snapshot can identify the input file and line only. The exact upstream subscription URL/source_id was discarded before high_quality_nodes.txt was written.",
+        "source_lineage_boundary": "A corpus match identifies only where the node string can be found now; it does not prove which feed produced it. The exact upstream subscription URL/source_id was not retained.",
+
         "candidates": entries,
         "privacy": "No raw URI, UUID, password, endpoint host/IP, SNI value, WebSocket path, or raw log line is emitted."
     }
