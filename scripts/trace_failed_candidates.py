@@ -93,7 +93,13 @@ def trace(input_paths: list[Path], reports: list[tuple[str, dict]]) -> dict:
         if candidates:
             # Prefer the original high-quality snapshot; use the committed raw export
             # when the diagnostic run generated a newer, uncommitted high-quality file.
-            candidates = sorted(candidates, key=lambda item: (item["snapshot"] != "sub/high_quality_nodes.txt", item["snapshot"]))
+            priority = {
+                "sub/sub_all_url_check.txt": 0,
+                "collected_nodes.txt": 1,
+                "sub/high_quality_nodes.txt": 2,
+                "test_nodes_raw_candidates.txt": 3,
+            }
+            candidates = sorted(candidates, key=lambda item: (priority.get(item["snapshot"], 9), item["snapshot"]))
             candidates = candidates[:1]
         if not candidates:
             missing.append(wanted_id[:16])
@@ -128,10 +134,10 @@ def trace(input_paths: list[Path], reports: list[tuple[str, dict]]) -> dict:
                 "upstream_handshake_error": diagnostic.get("upstream_error"),
                 "diagnostic_log_name": f"{wanted_id[:16]}.mihomo.log",
                 "source_attribution": {
-                    "status": "not_retained",
-                    "known_origin": "sub/high_quality_nodes.txt snapshot",
+                    "status": "corpus_match_only",
+                    "known_origin": record["snapshot"],
                     "upstream_subscription_url": None,
-                    "reason": "The collector aggregates nodes into sets and the quality filter writes bare node URIs; no node-to-subscription source_id is preserved."
+                    "reason": "The node can be located in a merged node corpus, but the collector does not retain a per-node subscription URL/source_id mapping."
                 }
             })
 
@@ -164,8 +170,9 @@ def main() -> int:
 
     input_paths = [Path(args.input)]
     fallback_path = Path(args.fallback_input)
-    if fallback_path.is_file():
-        input_paths.append(fallback_path)
+    for candidate_path in (fallback_path, Path("sub/sub_all_url_check.txt"), Path("collected_nodes.txt")):
+        if candidate_path.is_file() and candidate_path not in input_paths:
+            input_paths.append(candidate_path)
     reports = [
         ("run-47087654853", load_report(Path(args.history_report))),
         ("current-report", load_report(Path(args.current_report))),
