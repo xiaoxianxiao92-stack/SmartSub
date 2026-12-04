@@ -209,6 +209,18 @@ jobs:
           chmod +x ./mihomo
           ./mihomo -v
 
+      - name: Public/direct chain baseline
+        id: public_chain
+        timeout-minutes: 3
+        run: |
+          python scripts/public_chain_probe.py \
+            --mihomo ./mihomo \
+            --port 17888 \
+            --timeout 12 \
+            --endpoint https://www.google.com/generate_204 \
+            --report "$RUNNER_TEMP/public_chain_report.json"
+          cp "$RUNNER_TEMP/public_chain_report.json" public_chain_report.json
+
       - name: Determine measured-egress region policy
         id: region_policy
         env:
@@ -314,6 +326,14 @@ jobs:
           install -m 600 "$STAGING_DIR/cloud_robot_state.json" state/cloud_robot_state.json
           install -m 600 "$STAGING_DIR/cloud_robot_report.json" cloud_robot_report.json
 
+      - name: Upload public-chain baseline report
+        if: always() && hashFiles('public_chain_report.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-chain-baseline-${{ github.run_id }}
+          path: public_chain_report.json
+          retention-days: 3
+
       - name: Upload redacted Mihomo diagnostics
         if: always() && steps.region_policy.outputs.diagnostics_enabled == 'true'
         uses: actions/upload-artifact@v4
@@ -328,6 +348,22 @@ jobs:
         env:
           REALWORLD_OUTCOME: ${{ steps.realworld.outcome }}
         run: |
+          if [ -f public_chain_report.json ]; then
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("public_chain_report.json").read_text(encoding="utf-8"))
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("## Public/direct chain baseline\\n\\n")
+              f.write(f"- Status: **{report.get('status', 'unknown')}**\\n")
+              f.write(f"- Route: **{report.get('route', 'unknown')}** (direct egress)\\n")
+              f.write(f"- Mihomo started / listener ready: **{report.get('mihomo_started')} / {report.get('listener_ready')}**\\n")
+              f.write(f"- DNS / TCP / TLS seconds: **{report.get('dns_seconds')} / {report.get('tcp_connect_seconds')} / {report.get('tls_handshake_seconds')}**\\n")
+              f.write(f"- HTTP status: **{report.get('http_status')}**\\n")
+              f.write(f"- Failure stage: **{report.get('failure_stage') or 'none'}**\\n")
+              f.write("- Scope: validates Runner + Mihomo listener + direct DNS/TLS/HTTP only; does not test candidate upstream connections or a full proxy chain.\\n\\n")
+          PY
+          fi
           if [ -f cloud_robot_report.json ]; then
             python - <<'PY'
           import json
