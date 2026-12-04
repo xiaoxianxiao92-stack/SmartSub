@@ -1,0 +1,47 @@
+{
+  "run_id": 47087654853,
+  "run_number": 86,
+  "head_sha": "c7ff005c5d91380a598fdb8a46ffb5d86386b4ad",
+  "artifact_id": 15709618108,
+  "results": [
+    {
+      "node_id": "f6b7e265a14cc79284e1a7ab5d67f447e10a6415bc6d7ff742e4617c65e12943",
+      "endpoint_id": "0296f749d99650569e139b0bca6791010ecfee175e984f5f809b72aae84b0f9a",
+      "protocol": "vless",
+      "candidate_country_hint": "US",
+      "diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "curl_returncode": 28,
+        "elapsed_ms": 9314,
+        "upstream_error": "websocket_handshake_http_409"
+      }
+    },
+    {
+      "node_id": "ea2c4a01705becac14684ac1dad8791da0f7529064625e2064d1c3c82bbbba56",
+      "endpoint_id": "3b21389ba872983c94a940f09803914edd4f9a4201072ec7b63d8ec26bb32300",
+      "protocol": "vless",
+      "candidate_country_hint": "US",
+      "diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "curl_returncode": 28,
+        "elapsed_ms": 9304,
+        "upstream_error": "upstream_connect_http_403"
+      }
+    },
+    {
+      "node_id": "f27f504ba809972e58d32c1d99ca0eae49c955621d4d71d4e3d3ac5a6f13b344",
+      "endpoint_id": "783785486a97704e599adb2c9a1f7bd8652c9a811b00921cf9056757c2dda9d2",
+      "protocol": "vless",
+      "candidate_country_hint": "US",
+      "diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "curl_returncode": 28,
+        "elapsed_ms": 9303,
+        "upstream_error": "upstream_tls_handshake_failure"
+      }
+    }
+  ]
+}
