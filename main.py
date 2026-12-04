@@ -16,7 +16,7 @@ from urllib.parse import quote, urlencode, urlparse
 from pre_check import pre_check, get_sub_all
 from utils import is_safe_url, mask_sensitive_data
 from verify_subscription import verify_subscription_file
-from scripts.source_provenance import make_source_record
+from scripts.source_provenance import make_source_record, make_proxy_source_record
 
 class SubscriptionCollector:
     def __init__(self):
@@ -155,6 +155,16 @@ class SubscriptionCollector:
         """Keep node/source linkage without persisting raw node or source URLs."""
         try:
             record = make_source_record(node_uri, source_url, source_kind)
+        except Exception:
+            return
+        key = (record['node_id'], record['source_id'])
+        with self.lock:
+            self.node_source_records[key] = record
+
+    def record_proxy_source(self, proxy, source_url, source_kind):
+        """Record provenance for a proxy already parsed from a Clash YAML document."""
+        try:
+            record = make_proxy_source_record(proxy, source_url, source_kind)
         except Exception:
             return
         key = (record['node_id'], record['source_id'])
@@ -361,6 +371,15 @@ class SubscriptionCollector:
                 self.collected_nodes_set.update(node_list)
                 for node_uri in node_list:
                     self.record_node_source(node_uri, url, 'page')
+            if 'proxies:' in data:
+                try:
+                    page_config = yaml.safe_load(data)
+                    if isinstance(page_config, dict):
+                        for proxy in page_config.get('proxies', []):
+                            if isinstance(proxy, dict):
+                                self.record_proxy_source(proxy, url, 'page')
+                except Exception:
+                    pass
             # 3. 质量控制
             if len(url_list) == 0 and len(node_list) == 0:
                 logger.warning(f'{mask_sensitive_data(url)}\t无有效内容')
@@ -513,6 +532,15 @@ class SubscriptionCollector:
                         self.unique_nodes.update(nodes)
                     for node_uri in nodes:
                         self.record_node_source(node_uri, url, 'subscription')
+                if 'proxies:' in text:
+                    try:
+                        subscription_config = yaml.safe_load(text)
+                        if isinstance(subscription_config, dict):
+                            for proxy in subscription_config.get('proxies', []):
+                                if isinstance(proxy, dict):
+                                    self.record_proxy_source(proxy, url, 'subscription')
+                    except Exception:
+                        pass
                 # Clash 判断
                 try:
                     if 'proxies:' in text:
