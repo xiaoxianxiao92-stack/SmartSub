@@ -239,6 +239,7 @@ jobs:
           test -s sub/high_quality_nodes.txt
 
       - name: Download Mihomo
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.run_candidate_pipeline == true || inputs.run_public_chain_baseline == true))
         run: |
           python scripts/download_mihomo.py --output ./mihomo
           chmod +x ./mihomo
