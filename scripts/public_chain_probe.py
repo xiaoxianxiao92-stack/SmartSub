@@ -63,51 +63,54 @@ def run_probe(mihomo: Path, port: int, timeout: int, endpoint: str) -> dict:
         process = None
         try:
             with (work / "mihomo.log").open("wb") as log:
-                process = subprocess.Popen(
-                    [str(mihomo), "-d", str(work), "-f", str(config_path)],
-                    stdout=log,
-                    stderr=subprocess.STDOUT,
-                )
-                report["mihomo_started"] = True
-                deadline = time.monotonic() + 10
-                while time.monotonic() < deadline and process.poll() is None:
-                    try:
-                        with socket.create_connection(("127.0.0.1", port), timeout=0.25):
-                            report["listener_ready"] = True
-                            break
-                    except OSError:
-                        time.sleep(0.2)
-                if not report["listener_ready"]:
-                    report["failure_stage"] = "mihomo_listener"
-                    return report
-
-                fmt = "%{http_code}|%{time_namelookup}|%{time_connect}|%{time_appconnect}|%{time_total}"
                 try:
-                    result = subprocess.run(
-                        [
-                            "curl", "-sS", "--max-time", str(timeout),
-                            "-x", f"http://127.0.0.1:{port}",
-                            "-o", os.devnull, "-w", fmt, endpoint,
-                        ],
-                        capture_output=True, text=True, timeout=timeout + 2,
+                    process = subprocess.Popen(
+                        [str(mihomo), "-d", str(work), "-f", str(config_path)],
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
                     )
-                    parts = result.stdout.strip().split("|")
-                    if len(parts) == 5:
-                        try: report["http_status"] = int(parts[0] or 0)
-                        except ValueError: pass
-                        for key, value in zip(
-                            ("dns_seconds", "tcp_connect_seconds", "tls_handshake_seconds"),
-                            parts[1:4],
-                        ):
-                            try: report[key] = round(float(value), 3)
-                            except (ValueError, TypeError): pass
-                    success = result.returncode == 0 and report["http_status"] in (200, 204, 301, 302)
-                    if success:
-                        report["status"] = "passed"
+                    report["mihomo_started"] = True
+                except OSError:
+                    report["failure_stage"] = "mihomo_start"
+                if process is not None:
+                    deadline = time.monotonic() + 10
+                    while time.monotonic() < deadline and process.poll() is None:
+                        try:
+                            with socket.create_connection(("127.0.0.1", port), timeout=0.25):
+                                report["listener_ready"] = True
+                                break
+                        except OSError:
+                            time.sleep(0.2)
+                    if not report["listener_ready"]:
+                        report["failure_stage"] = "mihomo_listener"
                     else:
-                        report["failure_stage"] = classify_failure(result.stderr, report["http_status"])
-                except subprocess.TimeoutExpired:
-                    report["failure_stage"] = "curl_timeout"
+                        fmt = "%{http_code}|%{time_namelookup}|%{time_connect}|%{time_appconnect}|%{time_total}"
+                        try:
+                            result = subprocess.run(
+                                [
+                                    "curl", "-sS", "--max-time", str(timeout),
+                                    "-x", f"http://127.0.0.1:{port}",
+                                    "-o", os.devnull, "-w", fmt, endpoint,
+                                ],
+                                capture_output=True, text=True, timeout=timeout + 2,
+                            )
+                            parts = result.stdout.strip().split("|")
+                            if len(parts) == 5:
+                                try: report["http_status"] = int(parts[0] or 0)
+                                except ValueError: pass
+                                for key, value in zip(
+                                    ("dns_seconds", "tcp_connect_seconds", "tls_handshake_seconds"),
+                                    parts[1:4],
+                                ):
+                                    try: report[key] = round(float(value), 3)
+                                    except (ValueError, TypeError): pass
+                            success = result.returncode == 0 and report["http_status"] in (200, 204, 301, 302)
+                            if success:
+                                report["status"] = "passed"
+                            else:
+                                report["failure_stage"] = classify_failure(result.stderr, report["http_status"])
+                        except subprocess.TimeoutExpired:
+                            report["failure_stage"] = "curl_timeout"
         finally:
             if process is not None and process.poll() is None:
                 process.terminate()
