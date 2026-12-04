@@ -1177,7 +1177,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "ea2c4a01705becac14684ac1dad8791da0f7529064625e2064d1c3c82bbbba56": {
       "node_id": "ea2c4a01705becac14684ac1dad8791da0f7529064625e2064d1c3c82bbbba56",
@@ -1194,7 +1195,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "f27f504ba809972e58d32c1d99ca0eae49c955621d4d71d4e3d3ac5a6f13b344": {
       "node_id": "f27f504ba809972e58d32c1d99ca0eae49c955621d4d71d4e3d3ac5a6f13b344",
@@ -1206,6 +1208,58 @@
       "pass_streak": 0,
       "last_test_date": "2026-12-03",
       "last_test_at": "2026-12-03T10:36:54.748457+00:00",
+      "app_results": {},
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
+    },
+    "a3d495c1aba06dde538adb40672d3834cd56b97f4160861bcc692a465a356f81": {
+      "node_id": "a3d495c1aba06dde538adb40672d3834cd56b97f4160861bcc692a465a356f81",
+      "endpoint_id": "7cb1834ab4946876826df5b9f3a46c85424e4a38787aab24dd75d60c36e5a208",
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 1",
+      "status": "unknown",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-04",
+      "last_test_at": "2026-12-04T05:15:49.991039+00:00",
+      "app_results": {},
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "exit_stability": "unknown"
+    },
+    "b7725b0bb9ac06afaeb01069d705611f3cdddb5af874ba2a9ec19c4ae6be2e2d": {
+      "node_id": "b7725b0bb9ac06afaeb01069d705611f3cdddb5af874ba2a9ec19c4ae6be2e2d",
+      "endpoint_id": "351dc4be52f67a6725b9bba5cc46cea3ae4c595ada0ee24714189e52e32eabb7",
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 10",
+      "status": "unknown",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-04",
+      "last_test_at": "2026-12-04T05:15:59.304103+00:00",
+      "app_results": {},
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "exit_stability": "unknown"
+    },
+    "707b9b9e5c373583d595122b91ac94233e3c4341b046f7218c0298f4753d643b": {
+      "node_id": "707b9b9e5c373583d595122b91ac94233e3c4341b046f7218c0298f4753d643b",
+      "endpoint_id": "31872bd090b70eec0958e68043fe7a520f8156197c80bc2019441b1485e6894d",
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 100",
+      "status": "unknown",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-04",
+      "last_test_at": "2026-12-04T05:16:07.780041+00:00",
       "app_results": {},
       "exit_ip": null,
       "exit_country": null,

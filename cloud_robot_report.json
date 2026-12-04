@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "run_id": "gha-47087654853-1",
-  "generated_at": "2026-12-03T10:36:54.752241+00:00",
+  "run_id": "gha-47270706782-1",
+  "generated_at": "2026-12-04T05:16:07.783452+00:00",
   "policy": {
     "required_consecutive_days": 3,
     "apps": [
@@ -17,17 +17,16 @@
     "bootstrap_report_only": true
   },
   "runtime": {
-    "elapsed_seconds": 27.96,
+    "elapsed_seconds": 27.13,
     "elapsed_human": "0:00:27"
   },
   "summary": {
     "mihomo_failure_reasons": {
-      "mihomo_probe_timeout": 3
+      "mihomo_probe_http_error": 1,
+      "mihomo_probe_timeout": 2
     },
     "mihomo_upstream_errors": {
-      "upstream_connect_http_403": 1,
-      "upstream_tls_handshake_failure": 1,
-      "websocket_handshake_http_409": 1
+      "upstream_connect_http_404": 2
     },
     "candidates_tested": 3,
     "candidates_selected": 3,
@@ -63,9 +62,9 @@
   "formal_nodes": [],
   "results": [
     {
-      "id": "f6b7e265a14cc79284e1a7ab5d67f447e10a6415bc6d7ff742e4617c65e12943",
-      "node_id": "f6b7e265a14cc79284e1a7ab5d67f447e10a6415bc6d7ff742e4617c65e12943",
-      "endpoint_id": "0296f749d99650569e139b0bca6791010ecfee175e984f5f809b72aae84b0f9a",
+      "id": "a3d495c1aba06dde538adb40672d3834cd56b97f4160861bcc692a465a356f81",
+      "node_id": "a3d495c1aba06dde538adb40672d3834cd56b97f4160861bcc692a465a356f81",
+      "endpoint_id": "7cb1834ab4946876826df5b9f3a46c85424e4a38787aab24dd75d60c36e5a208",
       "candidate_country_hint": "US",
       "protocol": "vless",
       "status": "unknown",
@@ -103,14 +102,14 @@
         "port_ready": true,
         "curl_returncode": 28,
         "http_status": 0,
-        "elapsed_ms": 9314,
+        "elapsed_ms": 9312,
         "curl_attempts": [
           {
             "returncode": 7,
-            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 1 ms: Could not connect to server\n",
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
             "http_status": 0,
             "remote_ip": "",
-            "time_namelookup_s": 0.001,
+            "time_namelookup_s": 0.0,
             "time_connect_s": 0.0,
             "time_appconnect_s": 0.0,
             "time_starttransfer_s": 0.0,
@@ -129,118 +128,6 @@
           },
           {
             "returncode": 28,
-            "stderr": "curl: (28) Connection timed out after 2003 milliseconds\n",
-            "http_status": 0,
-            "remote_ip": "",
-            "time_namelookup_s": 0.0,
-            "time_connect_s": 0.0,
-            "time_appconnect_s": 0.0,
-            "time_starttransfer_s": 0.0,
-            "time_total_s": 2.004
-          },
-          {
-            "returncode": 28,
-            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
-            "http_status": 0,
-            "remote_ip": "",
-            "time_namelookup_s": 0.0,
-            "time_connect_s": 0.0,
-            "time_appconnect_s": 0.0,
-            "time_starttransfer_s": 0.0,
-            "time_total_s": 2.003
-          },
-          {
-            "returncode": 28,
-            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
-            "http_status": 0,
-            "remote_ip": "",
-            "time_namelookup_s": 0.0,
-            "time_connect_s": 0.0,
-            "time_appconnect_s": 0.0,
-            "time_starttransfer_s": 0.0,
-            "time_total_s": 2.003
-          }
-        ],
-        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
-        "curl_metrics": {
-          "http_status": 0,
-          "remote_ip": "",
-          "time_namelookup_s": 0.0,
-          "time_connect_s": 0.0,
-          "time_appconnect_s": 0.0,
-          "time_starttransfer_s": 0.0,
-          "time_total_s": 2.003
-        },
-        "upstream_error": "websocket_handshake_http_409"
-      }
-    },
-    {
-      "id": "ea2c4a01705becac14684ac1dad8791da0f7529064625e2064d1c3c82bbbba56",
-      "node_id": "ea2c4a01705becac14684ac1dad8791da0f7529064625e2064d1c3c82bbbba56",
-      "endpoint_id": "3b21389ba872983c94a940f09803914edd4f9a4201072ec7b63d8ec26bb32300",
-      "candidate_country_hint": "US",
-      "protocol": "vless",
-      "status": "unknown",
-      "pass_streak": 0,
-      "exit_stability": {
-        "status": "unknown",
-        "stable": false,
-        "reason": "mihomo_probe_timeout"
-      },
-      "exit_ip": null,
-      "exit_country": null,
-      "exit_country_name": null,
-      "exit_asn": null,
-      "app_results": {
-        "chatgpt": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_probe_timeout"
-        },
-        "gemini": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_probe_timeout"
-        },
-        "roblox": {
-          "ok": false,
-          "status": 0,
-          "reason": "mihomo_probe_timeout"
-        }
-      },
-      "mihomo_diagnostic": {
-        "category": "mihomo_probe_timeout",
-        "subreason": "probe_deadline",
-        "return_code": null,
-        "port_ready": true,
-        "curl_returncode": 28,
-        "http_status": 0,
-        "elapsed_ms": 9304,
-        "curl_attempts": [
-          {
-            "returncode": 7,
-            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
-            "http_status": 0,
-            "remote_ip": "",
-            "time_namelookup_s": 0.0,
-            "time_connect_s": 0.0,
-            "time_appconnect_s": 0.0,
-            "time_starttransfer_s": 0.0,
-            "time_total_s": 0.0
-          },
-          {
-            "returncode": 28,
-            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
-            "http_status": 0,
-            "remote_ip": "",
-            "time_namelookup_s": 0.0,
-            "time_connect_s": 0.0,
-            "time_appconnect_s": 0.0,
-            "time_starttransfer_s": 0.0,
-            "time_total_s": 2.002
-          },
-          {
-            "returncode": 28,
             "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
             "http_status": 0,
             "remote_ip": "",
@@ -283,13 +170,13 @@
           "time_starttransfer_s": 0.0,
           "time_total_s": 2.003
         },
-        "upstream_error": "upstream_connect_http_403"
+        "upstream_error": "upstream_connect_http_404"
       }
     },
     {
-      "id": "f27f504ba809972e58d32c1d99ca0eae49c955621d4d71d4e3d3ac5a6f13b344",
-      "node_id": "f27f504ba809972e58d32c1d99ca0eae49c955621d4d71d4e3d3ac5a6f13b344",
-      "endpoint_id": "783785486a97704e599adb2c9a1f7bd8652c9a811b00921cf9056757c2dda9d2",
+      "id": "b7725b0bb9ac06afaeb01069d705611f3cdddb5af874ba2a9ec19c4ae6be2e2d",
+      "node_id": "b7725b0bb9ac06afaeb01069d705611f3cdddb5af874ba2a9ec19c4ae6be2e2d",
+      "endpoint_id": "351dc4be52f67a6725b9bba5cc46cea3ae4c595ada0ee24714189e52e32eabb7",
       "candidate_country_hint": "US",
       "protocol": "vless",
       "status": "unknown",
@@ -327,7 +214,7 @@
         "port_ready": true,
         "curl_returncode": 28,
         "http_status": 0,
-        "elapsed_ms": 9303,
+        "elapsed_ms": 9307,
         "curl_attempts": [
           {
             "returncode": 7,
@@ -349,7 +236,7 @@
             "time_connect_s": 0.0,
             "time_appconnect_s": 0.0,
             "time_starttransfer_s": 0.0,
-            "time_total_s": 2.002
+            "time_total_s": 2.003
           },
           {
             "returncode": 28,
@@ -364,14 +251,14 @@
           },
           {
             "returncode": 28,
-            "stderr": "curl: (28) Connection timed out after 2001 milliseconds\n",
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
             "http_status": 0,
             "remote_ip": "",
             "time_namelookup_s": 0.0,
             "time_connect_s": 0.0,
             "time_appconnect_s": 0.0,
             "time_starttransfer_s": 0.0,
-            "time_total_s": 2.002
+            "time_total_s": 2.003
           },
           {
             "returncode": 28,
@@ -382,7 +269,7 @@
             "time_connect_s": 0.0,
             "time_appconnect_s": 0.0,
             "time_starttransfer_s": 0.0,
-            "time_total_s": 2.002
+            "time_total_s": 2.003
           }
         ],
         "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
@@ -393,9 +280,175 @@
           "time_connect_s": 0.0,
           "time_appconnect_s": 0.0,
           "time_starttransfer_s": 0.0,
-          "time_total_s": 2.002
+          "time_total_s": 2.003
         },
-        "upstream_error": "upstream_tls_handshake_failure"
+        "upstream_error": "upstream_connect_http_404"
+      }
+    },
+    {
+      "id": "707b9b9e5c373583d595122b91ac94233e3c4341b046f7218c0298f4753d643b",
+      "node_id": "707b9b9e5c373583d595122b91ac94233e3c4341b046f7218c0298f4753d643b",
+      "endpoint_id": "31872bd090b70eec0958e68043fe7a520f8156197c80bc2019441b1485e6894d",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_http_error"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_http_error"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_http_error"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_http_error"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_http_error",
+        "subreason": "node_connection_failed",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 35,
+        "http_status": 0,
+        "elapsed_ms": 8470,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.653
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.655
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.646
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.637
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.642
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.647
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.657
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.648
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.692
+          }
+        ],
+        "curl_stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 0.692
+        }
       }
     }
   ],
