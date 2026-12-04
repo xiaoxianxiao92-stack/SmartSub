@@ -20,6 +20,15 @@ on:
       - "tests/test_workflow_retention.py"
       - "scripts/trace_failed_candidates.py"
       - "diagnostics/history/run-47087654853.json"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/fetch.yml"
+      - "main.py"
+      - "scripts/source_provenance.py"
+      - "tests/test_source_provenance.py"
+      - "scripts/generate_mihomo_config.py"
+      - "scripts/identity.py"
   workflow_dispatch:
     inputs:
       run_mode:
@@ -104,7 +113,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
 
       - name: Restore recent discovery and collection cache
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
@@ -156,6 +165,10 @@ jobs:
 
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
+
+      - name: Run unit tests for pull requests
+        if: github.event_name == 'pull_request'
+        run: python -m unittest discover -s tests -v
 
       - name: Trace six historical failed candidates
         if: github.event_name == 'push' && hashFiles('scripts/trace_failed_candidates.py') != ''
