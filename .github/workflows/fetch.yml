@@ -20,6 +20,15 @@ on:
       - "tests/test_workflow_retention.py"
       - "scripts/trace_failed_candidates.py"
       - "diagnostics/history/run-47087654853.json"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/fetch.yml"
+      - "main.py"
+      - "scripts/source_provenance.py"
+      - "tests/test_source_provenance.py"
+      - "scripts/generate_mihomo_config.py"
+      - "scripts/identity.py"
   workflow_dispatch:
     inputs:
       run_mode:
@@ -104,7 +113,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
 
       - name: Restore recent discovery and collection cache
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
@@ -117,6 +126,7 @@ jobs:
             collected_nodes.txt
             sub/sub_all_url_check.txt
             runtime/collection_cache_meta.json
+            runtime/node_source_map.jsonl
           key: smartsub-collection-v1-${{ github.run_id }}
           restore-keys: |
             smartsub-collection-v1-
@@ -132,7 +142,7 @@ jobs:
           import datetime as dt, json, os
           from pathlib import Path
           meta=Path("runtime/collection_cache_meta.json")
-          required=[Path("collected_nodes.txt"),Path("sub/sub_all_url_check.txt")]
+          required=[Path("collected_nodes.txt"),Path("sub/sub_all_url_check.txt"),Path("runtime/node_source_map.jsonl")]
           fresh=False
           try:
               stamp=dt.datetime.fromisoformat(json.loads(meta.read_text())["created_at"])
@@ -155,6 +165,10 @@ jobs:
 
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
+
+      - name: Run unit tests for pull requests
+        if: github.event_name == 'pull_request'
+        run: python -m unittest discover -s tests -v
 
       - name: Trace six historical failed candidates
         if: github.event_name == 'push' && hashFiles('scripts/trace_failed_candidates.py') != ''
@@ -206,6 +220,14 @@ jobs:
           Path("runtime/collection_cache_meta.json").write_text(json.dumps({"created_at":dt.datetime.now(dt.timezone.utc).isoformat(),"source":"super_collector+main.py"})+"\n")
           PY
 
+      - name: Upload node source provenance
+        if: always() && hashFiles('runtime/node_source_map.jsonl') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: node-source-map-${{ github.run_id }}
+          path: runtime/node_source_map.jsonl
+          retention-days: 7
+
       - name: Cache discovery and collection outputs
         if: success() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)) && steps.cache_decision.outputs.reuse != 'true'
         uses: actions/cache/save@v4
@@ -216,6 +238,7 @@ jobs:
             collected_nodes.txt
             sub/sub_all_url_check.txt
             runtime/collection_cache_meta.json
+            runtime/node_source_map.jsonl
           key: smartsub-collection-v1-${{ github.run_id }}
 
       - name: Initial candidate screening
