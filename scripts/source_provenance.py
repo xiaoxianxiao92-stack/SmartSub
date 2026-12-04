@@ -10,12 +10,8 @@ from .generate_mihomo_config import build_proxy
 from .identity import node_id, source_id
 
 
-def make_source_record(node_uri: str, source_url: str, source_kind: str) -> dict:
-    """Bind a parsed node identity to a one-way source fingerprint.
-
-    Raw node URIs and source URLs are deliberately never returned or persisted.
-    """
-    proxy = build_proxy(node_uri.strip().replace("&amp;", "&"))
+def make_proxy_source_record(proxy: dict, source_url: str, source_kind: str) -> dict:
+    """Bind an already parsed proxy to a one-way source fingerprint."""
     parsed = urlsplit(source_url.strip())
     if not parsed.hostname:
         raise ValueError("source URL must contain a hostname")
@@ -27,3 +23,9 @@ def make_source_record(node_uri: str, source_url: str, source_kind: str) -> dict
         "source_kind": source_kind,
         "source_domain": parsed.hostname.lower().rstrip("."),
     }
+
+
+def make_source_record(node_uri: str, source_url: str, source_kind: str) -> dict:
+    """Bind a node URI to a one-way source fingerprint without retaining secrets."""
+    proxy = build_proxy(node_uri.strip().replace("&amp;", "&"))
+    return make_proxy_source_record(proxy, source_url, source_kind)
