@@ -161,6 +161,7 @@ jobs:
         run: |
           python scripts/trace_failed_candidates.py \
             --input sub/high_quality_nodes.txt \
+            --fallback-input test_nodes_raw_candidates.txt \
             --current-report cloud_robot_report.json \
             --history-report diagnostics/history/run-47087654853.json \
             --output "$RUNNER_TEMP/candidate_trace_report.json"
