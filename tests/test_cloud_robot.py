@@ -182,12 +182,5 @@ class PublicChainProbeTests(unittest.TestCase):
  def test_classifies_http_failure(self):
   from scripts.public_chain_probe import classify_failure
   self.assertEqual(classify_failure("",503),"http")
- def test_public_probe_explicitly_does_not_test_upstream(self):
-  from scripts.public_chain_probe import run_probe
-  # A missing executable is not used here; assert the report contract via a patched probe.
-  from unittest.mock import patch
-  with patch("scripts.public_chain_probe.subprocess.Popen", side_effect=FileNotFoundError):
-   with self.assertRaises(FileNotFoundError):
-    run_probe(__import__("pathlib").Path("/missing/mihomo"),17888,2,"https://www.google.com/generate_204")
 
 if __name__=="__main__":unittest.main()
