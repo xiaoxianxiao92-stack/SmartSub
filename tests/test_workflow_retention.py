@@ -65,6 +65,16 @@ class WorkflowRetentionTests(unittest.TestCase):
         self.assertIn('install -m 600 "$STAGING_DIR/formal.yaml" test_nodes.yaml', self.text)
         self.assertIn('install -m 600 "$STAGING_DIR/cloud_robot_state.json" state/cloud_robot_state.json', self.text)
 
+    def test_full_diagnostics_rebuild_candidates_from_the_current_collection(self):
+        self.assertIn("RUN_MODE: ${{ inputs.run_mode || 'fast' }}", self.text)
+        self.assertIn("COLLECTION_CACHE_REUSED: ${{ steps.cache_decision.outputs.reuse }}", self.text)
+        self.assertIn('[ "${RUN_MODE:-fast}" = "fast" ]', self.text)
+        self.assertIn('[ "${COLLECTION_CACHE_REUSED:-false}" = "true" ]', self.text)
+        self.assertIn("Reusing committed high-quality candidate snapshot for fast diagnostics with a fresh cached collection.", self.text)
+
+    def test_summary_labels_probe_failures_not_startup_failures(self):
+        self.assertIn("Mihomo probe failure categories", self.text)
+        self.assertNotIn("Mihomo startup failures", self.text)
 
 if __name__ == "__main__":
     unittest.main()
