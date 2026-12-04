@@ -27,7 +27,7 @@ on:
         options: [fast, full]
         default: fast
       diagnostic_sample_size:
-        description: Run Mihomo startup diagnostics on exactly 3-5 candidates (0 disables)
+        description: Run Mihomo proxy and egress diagnostics on exactly 3-5 candidates (0 disables)
         required: false
         type: number
         default: 0
@@ -188,13 +188,15 @@ jobs:
         timeout-minutes: 20
         env:
           DIAGNOSTIC_SAMPLE_SIZE: ${{ inputs.diagnostic_sample_size || (github.event_name == 'push' && contains(github.event.head_commit.message, '[mihomo-diagnostic]') && 3) || 0 }}
+          RUN_MODE: ${{ inputs.run_mode || 'fast' }}
+          COLLECTION_CACHE_REUSED: ${{ steps.cache_decision.outputs.reuse }}
         run: |
           if [ ! -s collected_nodes.txt ] && [ ! -s sub/sub_all_url_check.txt ]; then
             echo "::error::Collector produced no candidate input"
             exit 1
           fi
-          if [ "${DIAGNOSTIC_SAMPLE_SIZE:-0}" -gt 0 ] && [ -s sub/high_quality_nodes.txt ]; then
-            echo "Reusing committed high-quality candidate snapshot for bounded Mihomo diagnostics."
+          if [ "${DIAGNOSTIC_SAMPLE_SIZE:-0}" -gt 0 ] && [ "${RUN_MODE:-fast}" = "fast" ] && [ "${COLLECTION_CACHE_REUSED:-false}" = "true" ] && [ -s sub/high_quality_nodes.txt ]; then
+            echo "Reusing committed high-quality candidate snapshot for fast diagnostics with a fresh cached collection."
           else
             rm -f sub/high_quality_nodes.txt
             python node_quality_filter.py
@@ -341,7 +343,7 @@ jobs:
                   f.write(f"- {key}: **{summary.get(key, 0)}**\n")
               f.write(f"- Total runtime: **{runtime.get('elapsed_human', 'unknown')}** ({runtime.get('elapsed_seconds', 'unknown')} s)\n")
               failures = summary.get("mihomo_failure_reasons", {})
-              f.write(f"- Mihomo startup failures: **{failures or 'none'}**\n")
+              f.write(f"- Mihomo probe failure categories: **{failures or 'none'}**\n")
               f.write(f"- Required consecutive passing days: **{policy.get('required_consecutive_days', 'not completed')}**\n")
               f.write("- App probes: ChatGPT / Gemini / Roblox / Claude.ai / Anthropic.com\n")
               if os.getenv("REALWORLD_OUTCOME") == "success" and Path("realworld_quality_report.json").is_file():
