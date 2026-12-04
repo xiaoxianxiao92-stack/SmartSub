@@ -55,7 +55,7 @@ def load_report(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def trace(input_path: Path, reports: list[tuple[str, dict]]) -> dict:
+def trace(input_paths: list[Path], reports: list[tuple[str, dict]]) -> dict:
     wanted = {}
     for label, report in reports:
         for item in report.get("results", []):
@@ -66,19 +66,22 @@ def trace(input_path: Path, reports: list[tuple[str, dict]]) -> dict:
     by_node = {}
     by_endpoint = {}
     parse_failures = 0
-    for line_no, raw in enumerate(input_path.read_text(encoding="utf-8-sig").splitlines(), 1):
-        uri = raw.strip().replace("&amp;", "&")
-        if not uri or uri.startswith("#"):
-            continue
-        try:
-            proxy = build_proxy(uri)
-            node_id = canonical_node_id(proxy)
-            endpoint_id = canonical_endpoint_id(proxy)
-            record = {"line": line_no, "proxy": proxy, "node_id": node_id, "endpoint_id": endpoint_id}
-            by_node.setdefault(node_id, []).append(record)
-            by_endpoint.setdefault(endpoint_id, []).append(record)
-        except Exception:
-            parse_failures += 1
+    snapshot_hashes = {}
+    for input_path in input_paths:
+        snapshot_hashes[str(input_path)] = hashlib.sha256(input_path.read_bytes()).hexdigest()
+        for line_no, raw in enumerate(input_path.read_text(encoding="utf-8-sig").splitlines(), 1):
+            uri = raw.strip().replace("&amp;", "&")
+            if not uri or uri.startswith("#"):
+                continue
+            try:
+                proxy = build_proxy(uri)
+                node_id = canonical_node_id(proxy)
+                endpoint_id = canonical_endpoint_id(proxy)
+                record = {"snapshot": str(input_path), "line": line_no, "proxy": proxy, "node_id": node_id, "endpoint_id": endpoint_id}
+                by_node.setdefault(node_id, []).append(record)
+                by_endpoint.setdefault(endpoint_id, []).append(record)
+            except Exception:
+                parse_failures += 1
 
     entries = []
     missing = []
@@ -87,6 +90,11 @@ def trace(input_path: Path, reports: list[tuple[str, dict]]) -> dict:
         exact = by_node.get(wanted_id, [])
         endpoint_matches = by_endpoint.get(target_endpoint, []) if target_endpoint else []
         candidates = exact or endpoint_matches
+        if candidates:
+            # Prefer the original high-quality snapshot; use the committed raw export
+            # when the diagnostic run generated a newer, uncommitted high-quality file.
+            candidates = sorted(candidates, key=lambda item: (item["snapshot"] != "sub/high_quality_nodes.txt", item["snapshot"]))
+            candidates = candidates[:1]
         if not candidates:
             missing.append(wanted_id[:16])
             entries.append({
@@ -127,14 +135,12 @@ def trace(input_path: Path, reports: list[tuple[str, dict]]) -> dict:
                 }
             })
 
-    snapshot_bytes = input_path.read_bytes()
     exact_count = sum(1 for item in entries if item.get("match_status") == "exact_node_id")
     endpoint_only_count = sum(1 for item in entries if item.get("match_status") == "endpoint_only_config_or_credential_drift")
     return {
         "schema_version": 1,
         "purpose": "historical_candidate_lineage_and_config_trace",
-        "snapshot": str(input_path),
-        "snapshot_sha256": hashlib.sha256(snapshot_bytes).hexdigest(),
+        "snapshots": snapshot_hashes,
         "candidate_count": len(wanted),
         "matched_candidate_count": len(wanted) - len(missing),
         "exact_node_id_matches": exact_count,
@@ -150,17 +156,21 @@ def trace(input_path: Path, reports: list[tuple[str, dict]]) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", default="sub/high_quality_nodes.txt")
+    parser.add_argument("--fallback-input", default="test_nodes_raw_candidates.txt")
     parser.add_argument("--current-report", default="cloud_robot_report.json")
     parser.add_argument("--history-report", default="diagnostics/history/run-47087654853.json")
     parser.add_argument("--output", default="candidate_trace_report.json")
     args = parser.parse_args()
 
-    input_path = Path(args.input)
+    input_paths = [Path(args.input)]
+    fallback_path = Path(args.fallback_input)
+    if fallback_path.is_file():
+        input_paths.append(fallback_path)
     reports = [
         ("run-47087654853", load_report(Path(args.history_report))),
         ("current-report", load_report(Path(args.current_report))),
     ]
-    result = trace(input_path, reports)
+    result = trace(input_paths, reports)
     Path(args.output).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "candidate_count": result["candidate_count"],
