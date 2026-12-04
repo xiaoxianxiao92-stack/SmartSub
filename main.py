@@ -16,6 +16,7 @@ from urllib.parse import quote, urlencode, urlparse
 from pre_check import pre_check, get_sub_all
 from utils import is_safe_url, mask_sensitive_data
 from verify_subscription import verify_subscription_file
+from scripts.source_provenance import make_source_record
 
 class SubscriptionCollector:
     def __init__(self):
@@ -26,6 +27,7 @@ class SubscriptionCollector:
         self.config_path = os.path.join(self.base_dir, 'config.yaml')
         self.blacklist_path = os.path.join(self.base_dir, 'blacklist.txt')
         self.collected_nodes_path = os.path.join(self.base_dir, 'collected_nodes.txt')
+        self.node_source_map_path = os.path.join(self.base_dir, 'runtime', 'node_source_map.jsonl')
         self.failed_log_path = os.path.join(self.base_dir, 'failed_subscriptions.log')
         # 2. 初始化数据容器
         self.new_sub_list = []
@@ -34,6 +36,19 @@ class SubscriptionCollector:
         self.play_list = []
         self.airport_list = []
         self.collected_nodes_set = set()
+        self.node_source_records = {}
+        if os.path.isfile(self.node_source_map_path):
+            try:
+                with open(self.node_source_map_path, encoding='utf-8') as source_map:
+                    for line in source_map:
+                        try:
+                            record = json.loads(line)
+                            key = (record['node_id'], record['source_id'])
+                            self.node_source_records[key] = record
+                        except (ValueError, KeyError, TypeError):
+                            continue
+            except OSError as exc:
+                logger.warning(f'读取节点来源映射失败: {type(exc).__name__}')
         self.failed_sub_list = []
         self.failed_sub_reasons = {}
         self.low_quality_sub_reasons = {}
@@ -136,6 +151,34 @@ class SubscriptionCollector:
             return
         if url not in self.low_quality_sub_reasons:
             self.low_quality_sub_reasons[url] = reason
+    def record_node_source(self, node_uri, source_url, source_kind):
+        """Keep node/source linkage without persisting raw node or source URLs."""
+        try:
+            record = make_source_record(node_uri, source_url, source_kind)
+        except Exception:
+            return
+        key = (record['node_id'], record['source_id'])
+        with self.lock:
+            self.node_source_records[key] = record
+
+    def save_node_source_map(self):
+        """Persist the current node-to-source map as secret-free JSONL."""
+        try:
+            os.makedirs(os.path.dirname(self.node_source_map_path), exist_ok=True)
+            with self.lock:
+                records = sorted(
+                    self.node_source_records.values(),
+                    key=lambda item: (item['node_id'], item['source_id'])
+                )
+            temp_path = self.node_source_map_path + '.tmp'
+            with open(temp_path, 'w', encoding='utf-8') as output:
+                for record in records:
+                    output.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + '\\n')
+            os.replace(temp_path, self.node_source_map_path)
+            logger.info(f'已保存 {len(records)} 条脱敏节点来源映射')
+        except OSError as exc:
+            logger.warning(f'保存节点来源映射失败: {type(exc).__name__}')
+
     def get_abs_path(self, relative_path):
         """将相对路径转换为基于脚本目录的绝对路径"""
         if os.path.isabs(relative_path):
@@ -316,6 +359,8 @@ class SubscriptionCollector:
                 logger.info(f'{mask_sensitive_data(url)}\t发现 {len(direct_nodes)} 个直接节点')
             if node_list:
                 self.collected_nodes_set.update(node_list)
+                for node_uri in node_list:
+                    self.record_node_source(node_uri, url, 'page')
             # 3. 质量控制
             if len(url_list) == 0 and len(node_list) == 0:
                 logger.warning(f'{mask_sensitive_data(url)}\t无有效内容')
@@ -466,6 +511,8 @@ class SubscriptionCollector:
                 if nodes:
                     with self.lock:
                         self.unique_nodes.update(nodes)
+                    for node_uri in nodes:
+                        self.record_node_source(node_uri, url, 'subscription')
                 # Clash 判断
                 try:
                     if 'proxies:' in text:
@@ -923,6 +970,7 @@ class SubscriptionCollector:
             merge_url_list.extend(self.get_url_form_yaml(all_yaml))
             merge_url_list.extend(self.get_url_form_yaml(path_yaml))
             self.sub_update(merge_url_list, all_yaml)
+            self.save_node_source_map()
             self.write_sub_store(all_yaml)
             self.verify_subscription_outputs()
             self.write_merge_files(all_yaml)
