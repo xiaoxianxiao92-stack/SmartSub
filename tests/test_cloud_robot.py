@@ -146,6 +146,11 @@ class MihomoDiagnosticTests(unittest.TestCase):
   self.assertEqual(classify_mihomo_log("remote error: tls: handshake failure")["upstream_error"],"upstream_tls_handshake_failure")
   self.assertEqual(classify_mihomo_log("no upstream warning"),{})
 
+ def test_classify_curl_tls_unexpected_eof(self):
+  from scripts.cloud_robot import classify_curl_error
+  self.assertEqual(classify_curl_error("curl: (35) TLS connect error: unexpected eof while reading")["upstream_error"],"upstream_tls_unexpected_eof")
+  self.assertEqual(classify_curl_error("curl: (28) Connection timed out"),{})
+
  def test_parse_curl_metrics_preserves_connection_phase_timings(self):
   from scripts.cloud_robot import parse_curl_metrics
   result=parse_curl_metrics("204|203.0.113.7|0.001|0.020|0.140|0.310|0.315")
