@@ -150,13 +150,11 @@ jobs:
         run: python -m pip install -r requirements.txt
 
       - name: Install Scrapling browser engines
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
-        if: steps.cache_decision.outputs.reuse != 'true'
+        if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)) && steps.cache_decision.outputs.reuse != 'true'
         run: scrapling install
 
       - name: Discover public subscription sources
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
-        if: steps.cache_decision.outputs.reuse != 'true'
+        if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)) && steps.cache_decision.outputs.reuse != 'true'
         id: super_collector
         timeout-minutes: 15
         env:
@@ -169,13 +167,11 @@ jobs:
         run: python scripts/self_check.py
 
       - name: Collect subscription sources
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
-        if: steps.cache_decision.outputs.reuse != 'true'
+        if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)) && steps.cache_decision.outputs.reuse != 'true'
         run: python main.py
 
       - name: Save reusable collection snapshot
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
-        if: success() && steps.cache_decision.outputs.reuse != 'true'
+        if: success() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)) && steps.cache_decision.outputs.reuse != 'true'
         run: |
           mkdir -p runtime
           python - <<'PY'
@@ -185,8 +181,7 @@ jobs:
           PY
 
       - name: Cache discovery and collection outputs
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
-        if: success() && steps.cache_decision.outputs.reuse != 'true'
+        if: success() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)) && steps.cache_decision.outputs.reuse != 'true'
         uses: actions/cache/save@v4
         with:
           path: |
