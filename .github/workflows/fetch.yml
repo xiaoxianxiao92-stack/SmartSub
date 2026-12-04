@@ -18,6 +18,8 @@ on:
       - "tests/test_identity.py"
       - "tests/test_super_collector.py"
       - "tests/test_workflow_retention.py"
+      - "scripts/trace_failed_candidates.py"
+      - "diagnostics/history/run-47087654853.json"
   workflow_dispatch:
     inputs:
       run_mode:
@@ -33,6 +35,11 @@ on:
         default: 0
       run_candidate_pipeline:
         description: Continue into candidate screening and admission after the public-chain baseline
+        required: false
+        type: boolean
+        default: false
+      run_public_chain_baseline:
+        description: Explicitly rerun the direct public-chain baseline
         required: false
         type: boolean
         default: false
@@ -146,6 +153,24 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
+      - name: Trace six historical failed candidates
+        if: github.event_name == 'push' && hashFiles('scripts/trace_failed_candidates.py') != ''
+        run: |
+          python scripts/trace_failed_candidates.py \
+            --input sub/high_quality_nodes.txt \
+            --current-report cloud_robot_report.json \
+            --history-report diagnostics/history/run-47087654853.json \
+            --output "$RUNNER_TEMP/candidate_trace_report.json"
+          cp "$RUNNER_TEMP/candidate_trace_report.json" candidate_trace_report.json
+
+      - name: Upload candidate lineage and config trace
+        if: always() && hashFiles('candidate_trace_report.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-trace-${{ github.run_id }}
+          path: candidate_trace_report.json
+          retention-days: 7
+
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
@@ -220,6 +245,7 @@ jobs:
 
       - name: Public/direct chain baseline
         id: public_chain
+        if: github.event_name == 'workflow_dispatch' && inputs.run_public_chain_baseline == true
         timeout-minutes: 3
         run: |
           set +e
