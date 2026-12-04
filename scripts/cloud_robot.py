@@ -164,6 +164,7 @@ def parse_curl_metrics(raw):
 
 def classify_mihomo_log(raw):
  text=raw.decode("utf-8","replace") if isinstance(raw,bytes) else str(raw)
+ match=re.search(r"failed to dial WebSocket: unexpected status: (\\d{3})",text,re.I)
  match=re.search(r"failed to dial WebSocket: unexpected status: (\d{3})",text,re.I)
  if match:return {"upstream_error":f"websocket_handshake_http_{match.group(1)}"}
  match=re.search(r"connect error: unexpected status: (\d{3})",text,re.I)
@@ -259,6 +260,9 @@ def probe_one(candidate,mihomo,work_dir,port,timeout,bootstrap=False,diagnostics
    except subprocess.TimeoutExpired:process.kill();process.wait(timeout=3)
   raw_log=log_path.read_bytes() if log_path.exists() else b""
   diagnostic.update(classify_mihomo_log(raw_log))
+  curl_error=str(diagnostic.get("curl_stderr") or "")
+  if re.search(r"unexpected eof while reading|tls connect error.*eof",curl_error,re.I):
+   diagnostic["upstream_error"]="upstream_tls_unexpected_eof"
   if diagnostics_dir:
    target=Path(diagnostics_dir);target.mkdir(parents=True,exist_ok=True)
    safe_id=re.sub(r"[^a-zA-Z0-9_-]","",str(candidate.get("id","candidate")))[:16] or "candidate"
