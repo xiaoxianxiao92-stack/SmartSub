@@ -142,7 +142,7 @@ jobs:
           import datetime as dt, json, os
           from pathlib import Path
           meta=Path("runtime/collection_cache_meta.json")
-          required=[Path("collected_nodes.txt"),Path("sub/sub_all_url_check.txt")]
+          required=[Path("collected_nodes.txt"),Path("sub/sub_all_url_check.txt"),Path("runtime/node_source_map.jsonl")]
           fresh=False
           try:
               stamp=dt.datetime.fromisoformat(json.loads(meta.read_text())["created_at"])
