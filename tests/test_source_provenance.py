@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.source_provenance import make_source_record
+from scripts.source_provenance import make_proxy_source_record, make_source_record
 
 
 class NodeSourceProvenanceTests(unittest.TestCase):
@@ -27,6 +27,26 @@ class NodeSourceProvenanceTests(unittest.TestCase):
         first = make_source_record(node_uri, source_url, "subscription")
         second = make_source_record(node_uri, source_url, "subscription")
         self.assertEqual(first, second)
+
+    def test_clash_yaml_proxy_can_be_bound_to_source(self):
+        proxy = {
+            "name": "private-node-name",
+            "type": "vless",
+            "server": "node.example.net",
+            "port": 443,
+            "uuid": "11111111-2222-4333-8444-555555555555",
+            "tls": True,
+        }
+        record = make_proxy_source_record(
+            proxy,
+            "https://feeds.example/clash?token=private-token-value",
+            "subscription",
+        )
+        self.assertEqual(record["source_domain"], "feeds.example")
+        self.assertEqual(len(record["node_id"]), 64)
+        self.assertNotIn("private-node-name", repr(record))
+        self.assertNotIn("private-token-value", repr(record))
+        self.assertNotIn(proxy["uuid"], repr(record))
 
     def test_invalid_source_kind_is_rejected(self):
         with self.assertRaises(ValueError):
