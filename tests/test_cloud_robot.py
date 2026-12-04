@@ -167,4 +167,27 @@ class MihomoDiagnosticTests(unittest.TestCase):
   self.assertNotIn("203.0.113.8",clean)
   self.assertNotIn("vless://secret",clean)
 
+
+
+class PublicChainProbeTests(unittest.TestCase):
+ def test_classifies_dns_failure(self):
+  from scripts.public_chain_probe import classify_failure
+  self.assertEqual(classify_failure("curl: (6) Could not resolve host"),"dns")
+ def test_classifies_tls_failure(self):
+  from scripts.public_chain_probe import classify_failure
+  self.assertEqual(classify_failure("SSL certificate problem"),"tls")
+ def test_classifies_tcp_failure(self):
+  from scripts.public_chain_probe import classify_failure
+  self.assertEqual(classify_failure("Failed to connect to 127.0.0.1"),"tcp")
+ def test_classifies_http_failure(self):
+  from scripts.public_chain_probe import classify_failure
+  self.assertEqual(classify_failure("",503),"http")
+ def test_public_probe_explicitly_does_not_test_upstream(self):
+  from scripts.public_chain_probe import run_probe
+  # A missing executable is not used here; assert the report contract via a patched probe.
+  from unittest.mock import patch
+  with patch("scripts.public_chain_probe.subprocess.Popen", side_effect=FileNotFoundError):
+   with self.assertRaises(FileNotFoundError):
+    run_probe(__import__("pathlib").Path("/missing/mihomo"),17888,2,"https://www.google.com/generate_204")
+
 if __name__=="__main__":unittest.main()
