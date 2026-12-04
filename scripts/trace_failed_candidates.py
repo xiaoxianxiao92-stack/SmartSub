@@ -164,7 +164,9 @@ def main() -> int:
     Path(args.output).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "candidate_count": result["candidate_count"],
-        "matched_candidate_count": result["matched_candidate_count"],\n        "exact_node_id_matches": result["exact_node_id_matches"],\n        "endpoint_only_matches": result["endpoint_only_matches"],
+        "matched_candidate_count": result["matched_candidate_count"],
+        "exact_node_id_matches": result["exact_node_id_matches"],
+        "endpoint_only_matches": result["endpoint_only_matches"],
         "unmatched_node_id_prefixes": result["unmatched_node_id_prefixes"],
         "input_parse_failures": result["input_parse_failures"],
         "source_lineage_boundary": result["source_lineage_boundary"]
