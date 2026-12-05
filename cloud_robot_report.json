@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "run_id": "gha-47270706782-1",
-  "generated_at": "2026-12-04T05:16:07.783452+00:00",
+  "run_id": "gha-47467916993-1",
+  "generated_at": "2026-12-05T02:50:54.613033+00:00",
   "policy": {
     "required_consecutive_days": 3,
     "apps": [
@@ -9,7 +9,7 @@
       "gemini",
       "roblox"
     ],
-    "max_candidates_per_run": 3,
+    "max_candidates_per_run": 40,
     "exit_observations_per_node": 2,
     "region_source": "measured_exit_country",
     "allowed_regions": [],
@@ -17,26 +17,26 @@
     "bootstrap_report_only": true
   },
   "runtime": {
-    "elapsed_seconds": 27.13,
-    "elapsed_human": "0:00:27"
+    "elapsed_seconds": 368.49,
+    "elapsed_human": "0:06:08"
   },
   "summary": {
     "mihomo_failure_reasons": {
-      "mihomo_probe_http_error": 1,
-      "mihomo_probe_timeout": 2
+      "mihomo_probe_http_error": 4,
+      "mihomo_probe_timeout": 36
     },
     "mihomo_upstream_errors": {
-      "upstream_connect_http_404": 2
+      "upstream_tls_unexpected_eof": 4
     },
-    "candidates_tested": 3,
-    "candidates_selected": 3,
+    "candidates_tested": 40,
+    "candidates_selected": 40,
     "formal": 0,
     "provisional": 0,
     "rejected": 0,
     "parse_errors": 0,
     "stable_nodes": 0,
     "rotating_rejected": 0,
-    "exit_identity_unknown": 3,
+    "exit_identity_unknown": 40,
     "exit_change_reset_count": 0,
     "region_distribution": {
       "US": {
@@ -62,9 +62,9 @@
   "formal_nodes": [],
   "results": [
     {
-      "id": "a3d495c1aba06dde538adb40672d3834cd56b97f4160861bcc692a465a356f81",
-      "node_id": "a3d495c1aba06dde538adb40672d3834cd56b97f4160861bcc692a465a356f81",
-      "endpoint_id": "7cb1834ab4946876826df5b9f3a46c85424e4a38787aab24dd75d60c36e5a208",
+      "id": "200e6a3ec55f021c88499d1189beb07fe963e156b4214c0fdc1a9be9f682ce81",
+      "node_id": "200e6a3ec55f021c88499d1189beb07fe963e156b4214c0fdc1a9be9f682ce81",
+      "endpoint_id": "2fa993c20a0bd9a835ccc4651d7314e154583d8b21a3e011dffee4e64df3aba5",
       "candidate_country_hint": "US",
       "protocol": "vless",
       "status": "unknown",
@@ -102,19 +102,8 @@
         "port_ready": true,
         "curl_returncode": 28,
         "http_status": 0,
-        "elapsed_ms": 9312,
+        "elapsed_ms": 9079,
         "curl_attempts": [
-          {
-            "returncode": 7,
-            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
-            "http_status": 0,
-            "remote_ip": "",
-            "time_namelookup_s": 0.0,
-            "time_connect_s": 0.0,
-            "time_appconnect_s": 0.0,
-            "time_starttransfer_s": 0.0,
-            "time_total_s": 0.001
-          },
           {
             "returncode": 28,
             "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
@@ -169,14 +158,13 @@
           "time_appconnect_s": 0.0,
           "time_starttransfer_s": 0.0,
           "time_total_s": 2.003
-        },
-        "upstream_error": "upstream_connect_http_404"
+        }
       }
     },
     {
-      "id": "b7725b0bb9ac06afaeb01069d705611f3cdddb5af874ba2a9ec19c4ae6be2e2d",
-      "node_id": "b7725b0bb9ac06afaeb01069d705611f3cdddb5af874ba2a9ec19c4ae6be2e2d",
-      "endpoint_id": "351dc4be52f67a6725b9bba5cc46cea3ae4c595ada0ee24714189e52e32eabb7",
+      "id": "3cb5743500b50f0130768bb33d59c26db777ce59b9c148580a5e2441769f136b",
+      "node_id": "3cb5743500b50f0130768bb33d59c26db777ce59b9c148580a5e2441769f136b",
+      "endpoint_id": "a93c6bc62aca3709b10589507af374b724bb9e41f74b8d17be93e50874eeb3b8",
       "candidate_country_hint": "US",
       "protocol": "vless",
       "status": "unknown",
@@ -214,7 +202,7 @@
         "port_ready": true,
         "curl_returncode": 28,
         "http_status": 0,
-        "elapsed_ms": 9307,
+        "elapsed_ms": 9300,
         "curl_attempts": [
           {
             "returncode": 7,
@@ -281,14 +269,790 @@
           "time_appconnect_s": 0.0,
           "time_starttransfer_s": 0.0,
           "time_total_s": 2.003
-        },
-        "upstream_error": "upstream_connect_http_404"
+        }
       }
     },
     {
-      "id": "707b9b9e5c373583d595122b91ac94233e3c4341b046f7218c0298f4753d643b",
-      "node_id": "707b9b9e5c373583d595122b91ac94233e3c4341b046f7218c0298f4753d643b",
-      "endpoint_id": "31872bd090b70eec0958e68043fe7a520f8156197c80bc2019441b1485e6894d",
+      "id": "aac9283758b10a8dd9c75f4230d1af6b582bb880a20a3ff1098503280e87e539",
+      "node_id": "aac9283758b10a8dd9c75f4230d1af6b582bb880a20a3ff1098503280e87e539",
+      "endpoint_id": "eca813caa3fc3dd408a23eeef135f0c6d7fde8be42740e85895529f2b7959469",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9301,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.002
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2003 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "70322bc50ab5c55a9ccdace3368727dae05644698bf041f75ffa43bb14ad0501",
+      "node_id": "70322bc50ab5c55a9ccdace3368727dae05644698bf041f75ffa43bb14ad0501",
+      "endpoint_id": "0d5f2d49c953da3da41dd1b2c22e1852c9969bca83fc3f1ef0f6dcfd4714b33d",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "3cbc356cb03e607cb1bb0dadf09a18e5799f3de3e3d645861b06566fc6af637c",
+      "node_id": "3cbc356cb03e607cb1bb0dadf09a18e5799f3de3e3d645861b06566fc6af637c",
+      "endpoint_id": "c32975134b0700e535c0c0df14e8e12be6789360731aad8f68bd87d721fd28b9",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9301,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "456ed2aae56c1d3b27365c123157eca415b90c6efd2c35f2d8b2f92f28a4770f",
+      "node_id": "456ed2aae56c1d3b27365c123157eca415b90c6efd2c35f2d8b2f92f28a4770f",
+      "endpoint_id": "06017e0e18a1e918e54eaffbaa69a034878abde8e2e55989fe41265e33ab4129",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9301,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "f11bf8b1d652af6349ca90cf32c8bab670196e39920962c96bcf1171b89b605e",
+      "node_id": "f11bf8b1d652af6349ca90cf32c8bab670196e39920962c96bcf1171b89b605e",
+      "endpoint_id": "afedff556469ee76ad6bc89efca25a97371e4ec58993187e2c9ced8d849cd386",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "09b0ee41e6c3cd3f7cc89ae6cf64ac367b8ae07534e05e806798c27b5000909e",
+      "node_id": "09b0ee41e6c3cd3f7cc89ae6cf64ac367b8ae07534e05e806798c27b5000909e",
+      "endpoint_id": "a7534d12c29d8b5f6aceda595db36449234838a241115147ff6508d947734e08",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9302,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "25cf7dc543f1950ada700cbe3c1211c295878cd6c1b441b1cc11a4bfb40ec877",
+      "node_id": "25cf7dc543f1950ada700cbe3c1211c295878cd6c1b441b1cc11a4bfb40ec877",
+      "endpoint_id": "f2b1631b082b34c815ed1db17108c131cd7105923f7a8366ff8efb0810825a2d",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9301,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "d472318650682343393047d0c9ff1d1b10f0f5a89bc725b64c89d046d1b2cb42",
+      "node_id": "d472318650682343393047d0c9ff1d1b10f0f5a89bc725b64c89d046d1b2cb42",
+      "endpoint_id": "b2148f544dbae56d708a4d09c8f8adc36e56a13f8dda5967f32fe3411480c65a",
       "candidate_country_hint": "US",
       "protocol": "vless",
       "status": "unknown",
@@ -326,7 +1090,7 @@
         "port_ready": true,
         "curl_returncode": 35,
         "http_status": 0,
-        "elapsed_ms": 8470,
+        "elapsed_ms": 8246,
         "curl_attempts": [
           {
             "returncode": 7,
@@ -348,7 +1112,7 @@
             "time_connect_s": 0.0,
             "time_appconnect_s": 0.0,
             "time_starttransfer_s": 0.0,
-            "time_total_s": 0.653
+            "time_total_s": 0.616
           },
           {
             "returncode": 35,
@@ -359,18 +1123,7 @@
             "time_connect_s": 0.0,
             "time_appconnect_s": 0.0,
             "time_starttransfer_s": 0.0,
-            "time_total_s": 0.655
-          },
-          {
-            "returncode": 35,
-            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
-            "http_status": 0,
-            "remote_ip": "",
-            "time_namelookup_s": 0.0,
-            "time_connect_s": 0.0,
-            "time_appconnect_s": 0.0,
-            "time_starttransfer_s": 0.0,
-            "time_total_s": 0.646
+            "time_total_s": 0.625
           },
           {
             "returncode": 35,
@@ -392,7 +1145,7 @@
             "time_connect_s": 0.0,
             "time_appconnect_s": 0.0,
             "time_starttransfer_s": 0.0,
-            "time_total_s": 0.642
+            "time_total_s": 0.63
           },
           {
             "returncode": 35,
@@ -403,7 +1156,7 @@
             "time_connect_s": 0.0,
             "time_appconnect_s": 0.0,
             "time_starttransfer_s": 0.0,
-            "time_total_s": 0.647
+            "time_total_s": 0.623
           },
           {
             "returncode": 35,
@@ -414,7 +1167,18 @@
             "time_connect_s": 0.0,
             "time_appconnect_s": 0.0,
             "time_starttransfer_s": 0.0,
-            "time_total_s": 0.657
+            "time_total_s": 0.628
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.626
           },
           {
             "returncode": 35,
@@ -436,7 +1200,7 @@
             "time_connect_s": 0.0,
             "time_appconnect_s": 0.0,
             "time_starttransfer_s": 0.0,
-            "time_total_s": 0.692
+            "time_total_s": 0.636
           }
         ],
         "curl_stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
@@ -447,7 +1211,3825 @@
           "time_connect_s": 0.0,
           "time_appconnect_s": 0.0,
           "time_starttransfer_s": 0.0,
-          "time_total_s": 0.692
+          "time_total_s": 0.636
+        },
+        "upstream_error": "upstream_tls_unexpected_eof"
+      }
+    },
+    {
+      "id": "752fcab8df756b85923a188c261f892d449f7f6d50e55e67b368c2fcd107c20b",
+      "node_id": "752fcab8df756b85923a188c261f892d449f7f6d50e55e67b368c2fcd107c20b",
+      "endpoint_id": "9795cdaacdaa6e7a1fc5fb2e86b9532567a0341f374096d265dc92a20b79f0ce",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "9bd3221f993503d5572ab88a77621191331570cf63a7d098e0362d71071d9230",
+      "node_id": "9bd3221f993503d5572ab88a77621191331570cf63a7d098e0362d71071d9230",
+      "endpoint_id": "f423cfd6966171f472977268a45bc91765e97ddf36abb08c7c8da5cc0b12b1f0",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9301,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "924cff4ccf7acb52b63f838c816ff6c9826c27ed560a0b04551e888083a35d31",
+      "node_id": "924cff4ccf7acb52b63f838c816ff6c9826c27ed560a0b04551e888083a35d31",
+      "endpoint_id": "64bc508e15b7b1aa0c1adaee309294e9388e10116e83dacd0405dfe720b91b24",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_http_error"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_http_error"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_http_error"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_http_error"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_http_error",
+        "subreason": "node_connection_failed",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 35,
+        "http_status": 0,
+        "elapsed_ms": 8046,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.046
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.039
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.048
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.042
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.036
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.041
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.038
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.045
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.029
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.04
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.056
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.043
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.046
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.053
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.046
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.036
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.048
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.041
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.041
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.043
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.04
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.037
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.038
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.041
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.036
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.04
+          }
+        ],
+        "curl_stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 0.04
+        },
+        "upstream_error": "upstream_tls_unexpected_eof"
+      }
+    },
+    {
+      "id": "45e08bd8d72c639437017f16b0b4321117253ef6432d1cfca3acf1f37a1e28f6",
+      "node_id": "45e08bd8d72c639437017f16b0b4321117253ef6432d1cfca3acf1f37a1e28f6",
+      "endpoint_id": "3dbfb0cb606ee3b0c39c6001c8cb65b2c31db157164174fd76c8e781a8f32ece",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9301,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "daf5844eddf9a9db3a5174e89e24774f627f7eec503a00198fbc0c18d9ba6319",
+      "node_id": "daf5844eddf9a9db3a5174e89e24774f627f7eec503a00198fbc0c18d9ba6319",
+      "endpoint_id": "11610a75e9cf4cbc584b1d4d30c75ede45a81788e59dc579b7f336f5edf1eaf0",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "b32253936cc1535ad8e77928b0203a600a95d5efa335d0e3aed4d4ed4abc2fa9",
+      "node_id": "b32253936cc1535ad8e77928b0203a600a95d5efa335d0e3aed4d4ed4abc2fa9",
+      "endpoint_id": "fc2e17c0e48f24f7cdc994af8d20ee6a680565392f03cd38c6fe9e2137fdd664",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9302,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2003 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2003 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "8917570b7559b9adac555c96e5ea625c596996a56a12d4c9c1091b53bb0ccb93",
+      "node_id": "8917570b7559b9adac555c96e5ea625c596996a56a12d4c9c1091b53bb0ccb93",
+      "endpoint_id": "4e3596ad9da023fdebd720a35c5f34d3152aa8c3136219f57d8ae0807f53d3eb",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9301,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "a48dc795e62dd8d6417a0cb08f3a043a9d6c714e65ee92390498fea988e87fbc",
+      "node_id": "a48dc795e62dd8d6417a0cb08f3a043a9d6c714e65ee92390498fea988e87fbc",
+      "endpoint_id": "25cf3a05c507586cafcf774cfa45bdf448f76102e2db8a87629166d763be12ce",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9301,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.002
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2003 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2003 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2003 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "55b59cc81dbd2ea626c82c35e5aa2025754213b4973ac0887a35916048921eca",
+      "node_id": "55b59cc81dbd2ea626c82c35e5aa2025754213b4973ac0887a35916048921eca",
+      "endpoint_id": "b0a8091885da9b2d66edf6588810c990ef10302b84b23584ad7316ef456da018",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "5ef2e37a68ecc43047d8768f6f759fd784f1e324fe7c90e1c461f4f7f496ec21",
+      "node_id": "5ef2e37a68ecc43047d8768f6f759fd784f1e324fe7c90e1c461f4f7f496ec21",
+      "endpoint_id": "e7736889a653490398b2e725cc5fbf206fcbc38c226324a62b1a0b2c5a1ca68d",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.002
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "26cba99f53c684d06f8e7e542fb0b5a30bf7fc8fb960a125e507e1b0af3c56a3",
+      "node_id": "26cba99f53c684d06f8e7e542fb0b5a30bf7fc8fb960a125e507e1b0af3c56a3",
+      "endpoint_id": "96f9b18b8899035a2db0504e165fbe2ceab864dea0bfad7b8dad2575aa5b91ec",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9299,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.002
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "6066ede405107ff2625e0d2cce26f9ceeb95be42f9f6a3f4fcf2e5a77817a94a",
+      "node_id": "6066ede405107ff2625e0d2cce26f9ceeb95be42f9f6a3f4fcf2e5a77817a94a",
+      "endpoint_id": "19f09b02ea230be4b40d2517bf35591c6ff8acf1b159e1168aa6215488cc3b58",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2003 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "fe36d0b4190084e64917a1c11e88e8c7fb5e6d3d557a6d424a4a8f72f82d5b3a",
+      "node_id": "fe36d0b4190084e64917a1c11e88e8c7fb5e6d3d557a6d424a4a8f72f82d5b3a",
+      "endpoint_id": "c2664dc23b1a59965bc20f2a8a6607dabc3a0d743ff1c1720cc2fd5a61dc0ce2",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "bd3a3f5dde915aa07697e26bfd11198d2b16da8b482a9cc39a97c72884e2fcc8",
+      "node_id": "bd3a3f5dde915aa07697e26bfd11198d2b16da8b482a9cc39a97c72884e2fcc8",
+      "endpoint_id": "a7c7d1e103877e2d89007e9b06c1c43f9ca1ae53e0bf494fc03b694468377fa3",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_http_error"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_http_error"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_http_error"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_http_error"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_http_error",
+        "subreason": "node_connection_failed",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 35,
+        "http_status": 0,
+        "elapsed_ms": 9221,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 1.925
+          }
+        ],
+        "curl_stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 1.925
+        },
+        "upstream_error": "upstream_tls_unexpected_eof"
+      }
+    },
+    {
+      "id": "b68736393c18b2efb1e56c75fcb3633db50f446040f595773aad89854a0e6a6e",
+      "node_id": "b68736393c18b2efb1e56c75fcb3633db50f446040f595773aad89854a0e6a6e",
+      "endpoint_id": "f1454c62c83c904ca5e8f563a55a40905f88bb7501f73f0bed7475b5d6f07a0a",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9301,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "2a0b3419140fc0ef59c1379e791c4de2a5a660198d201a1ab619992aa6187226",
+      "node_id": "2a0b3419140fc0ef59c1379e791c4de2a5a660198d201a1ab619992aa6187226",
+      "endpoint_id": "7384096d62d78dbc730d76a8a65d23c592e3f5591ddcac7ed302fcc1cd306eff",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2003 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.002
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.002
+        }
+      }
+    },
+    {
+      "id": "3ff510dc944e09d65f757dfa078387f91302a751be3b5628f62682bb01b74416",
+      "node_id": "3ff510dc944e09d65f757dfa078387f91302a751be3b5628f62682bb01b74416",
+      "endpoint_id": "5977537738292bd407ee04eb5d69a2f8a2ac925c27c78e2d740fa6edcccb7145",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.002
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "ccdf882d350d92f7d5d559b892f37355d99106a97d25f7c334590fa5147c8947",
+      "node_id": "ccdf882d350d92f7d5d559b892f37355d99106a97d25f7c334590fa5147c8947",
+      "endpoint_id": "b27d1339847ae73a33527c103f58aefe459ce8f73ac058c59e8a8e6f90f2787f",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "c8bfcfa2a308b0aedec2ef1187f6e16fd46748511d12f707c170af53ed093856",
+      "node_id": "c8bfcfa2a308b0aedec2ef1187f6e16fd46748511d12f707c170af53ed093856",
+      "endpoint_id": "8f44dbde7914155ada4084eba23737ddbafe4d2f46af6b8f1ea554d2e703bfdf",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "91cb3e2118a77c2f71fdefd9d2efe3bde260eadf3717d295f775e414bb0742f4",
+      "node_id": "91cb3e2118a77c2f71fdefd9d2efe3bde260eadf3717d295f775e414bb0742f4",
+      "endpoint_id": "3776c1e6eb6de2d176e380a46a3fbeb35ef1a6acd697962a0d4c41f8221f7e73",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9301,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "80703bb47e49851f5541df1b3baae915d24633f197dc901a9a476c77dae76b75",
+      "node_id": "80703bb47e49851f5541df1b3baae915d24633f197dc901a9a476c77dae76b75",
+      "endpoint_id": "b271b5932b43c78c3ea64ac55a35423df05bb0ceae0b4739b12264e63ef69cd3",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "5e0dcebe44234d2a9c667447e0d6ec63b59f02d9aa9d5003373338d8e7c83552",
+      "node_id": "5e0dcebe44234d2a9c667447e0d6ec63b59f02d9aa9d5003373338d8e7c83552",
+      "endpoint_id": "527a436032b7edcfd6e0ab4e355d08e12fe561dc549d0eb56f4d1d7610c85064",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "1f8c6ac5920160ac1fe0d52b17c75ef1cdb1b31349c57528069dee56cc1becf0",
+      "node_id": "1f8c6ac5920160ac1fe0d52b17c75ef1cdb1b31349c57528069dee56cc1becf0",
+      "endpoint_id": "e16a58fb081d4e7fe520d5ab6a542669e960b786bab7268416228ab551ba5e3a",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9299,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "5aa3d4eec227e662c716ad23dc4c43c38448a0ddd0124e34ab83ffeb46a465c3",
+      "node_id": "5aa3d4eec227e662c716ad23dc4c43c38448a0ddd0124e34ab83ffeb46a465c3",
+      "endpoint_id": "98f9039d99982643d9164a84bcd420ea81ee926857e7872cb65029b5cac15c5c",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9301,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2003 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "b1a2b9bb9e850557c42da9495a87871b40d7896f7bb30cbc47e6ecf94b250751",
+      "node_id": "b1a2b9bb9e850557c42da9495a87871b40d7896f7bb30cbc47e6ecf94b250751",
+      "endpoint_id": "9b35740102ece482fe6ccb53c0da9e0916af7dd19e7ebfb3680bf70d4eaeb044",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2003 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "81910b936254617ecec7a847f87066f14323f9d8de8d1371e58cccc4901a8db8",
+      "node_id": "81910b936254617ecec7a847f87066f14323f9d8de8d1371e58cccc4901a8db8",
+      "endpoint_id": "3c272aad13ed893d497df1de1e310af799294debdb5a1aaa84832f081b821418",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2003 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "c3bf729293af8015b04e3590ba33460a913c1a44b0d6df8edd7cd22c14f5c085",
+      "node_id": "c3bf729293af8015b04e3590ba33460a913c1a44b0d6df8edd7cd22c14f5c085",
+      "endpoint_id": "401232dcd5339cd14457cb4c6f7d593ae55fbad7e9dfc42313ae1ae9ac42f469",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_http_error"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_http_error"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_http_error"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_http_error"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_http_error",
+        "subreason": "node_connection_failed",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 35,
+        "http_status": 0,
+        "elapsed_ms": 8177,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.048
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.041
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.051
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.046
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.045
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.043
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.05
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.054
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.058
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.05
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.045
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.043
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.041
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.055
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.046
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.048
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.047
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.049
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.052
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.059
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.053
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.048
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.037
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.042
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.04
+          },
+          {
+            "returncode": 35,
+            "stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.042
+          }
+        ],
+        "curl_stderr": "curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 0.042
+        },
+        "upstream_error": "upstream_tls_unexpected_eof"
+      }
+    },
+    {
+      "id": "e6c9c9d75c39c1ddadfdcdf757766ebd694bf802e8bfe4738167900071b37643",
+      "node_id": "e6c9c9d75c39c1ddadfdcdf757766ebd694bf802e8bfe4738167900071b37643",
+      "endpoint_id": "47b53a5a1aa1a7d891db3cb73646f7693442c1bce303ab7708b237e8a0bb98ae",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9299,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.002
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2003 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "1bd3106f66031c22b0a4ee2966bdf6c6194a234a81dc4c0a8ee9ed064d737cc7",
+      "node_id": "1bd3106f66031c22b0a4ee2966bdf6c6194a234a81dc4c0a8ee9ed064d737cc7",
+      "endpoint_id": "f4267e0f26ec6ba8713c2b1ada47e58c2e91224c25f83dba7501d21b7aec5302",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9301,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2003 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
+        }
+      }
+    },
+    {
+      "id": "29c07c5ce26338ae1446996dd64dec317badebcfbe1e133d97984bb25ff7261b",
+      "node_id": "29c07c5ce26338ae1446996dd64dec317badebcfbe1e133d97984bb25ff7261b",
+      "endpoint_id": "13b914f7b25ec356f3a198dda0e5133b47e023ec78609a2a5ea5c0be573b6374",
+      "candidate_country_hint": "US",
+      "protocol": "vless",
+      "status": "unknown",
+      "pass_streak": 0,
+      "exit_stability": {
+        "status": "unknown",
+        "stable": false,
+        "reason": "mihomo_probe_timeout"
+      },
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "app_results": {
+        "chatgpt": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "gemini": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        },
+        "roblox": {
+          "ok": false,
+          "status": 0,
+          "reason": "mihomo_probe_timeout"
+        }
+      },
+      "mihomo_diagnostic": {
+        "category": "mihomo_probe_timeout",
+        "subreason": "probe_deadline",
+        "return_code": null,
+        "port_ready": true,
+        "curl_returncode": 28,
+        "http_status": 0,
+        "elapsed_ms": 9300,
+        "curl_attempts": [
+          {
+            "returncode": 7,
+            "stderr": "curl: (7) Failed to connect to [HOST_REDACTED] port 443 via [IP_REDACTED] after 0 ms: Could not connect to server\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 0.0
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          },
+          {
+            "returncode": 28,
+            "stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+            "http_status": 0,
+            "remote_ip": "",
+            "time_namelookup_s": 0.0,
+            "time_connect_s": 0.0,
+            "time_appconnect_s": 0.0,
+            "time_starttransfer_s": 0.0,
+            "time_total_s": 2.003
+          }
+        ],
+        "curl_stderr": "curl: (28) Connection timed out after 2002 milliseconds\n",
+        "curl_metrics": {
+          "http_status": 0,
+          "remote_ip": "",
+          "time_namelookup_s": 0.0,
+          "time_connect_s": 0.0,
+          "time_appconnect_s": 0.0,
+          "time_starttransfer_s": 0.0,
+          "time_total_s": 2.003
         }
       }
     }
