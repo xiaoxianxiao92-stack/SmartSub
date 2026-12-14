@@ -42,12 +42,13 @@ class CandidateValidationTests(unittest.TestCase):
             {"uri": "vless://slow@example.com:443", "proxy": {"name": "slow-node", "type": "vless"}},
             {"uri": "vless://fast@example.com:443", "proxy": {"name": "fast-node", "type": "vless"}},
         ]
-        calls = iter([
-            subprocess.TimeoutExpired(["mihomo"], 30),
-            subprocess.CompletedProcess(["mihomo"], 0, "", ""),
-        ])
-
-        with patch("scripts.publish_candidates.subprocess.run", side_effect=lambda *a, **k: next(calls)):
+        with patch(
+            "scripts.publish_candidates.subprocess.run",
+            side_effect=[
+                subprocess.TimeoutExpired(["mihomo"], 30),
+                subprocess.CompletedProcess(["mihomo"], 0, "", ""),
+            ],
+        ):
             accepted, rejected = validate_candidates(candidates, Path("/fake/mihomo"))
 
         self.assertEqual([item["proxy"]["name"] for item in accepted], ["fast-node"])
