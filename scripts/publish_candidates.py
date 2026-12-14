@@ -111,18 +111,17 @@ def main() -> int:
             timeout=30,
         )
         if check.returncode != 0:
-            detail = (check.stdout + "\\n" + check.stderr).strip()[-1500:]
-            raise SystemExit(f"Combined Mihomo profile validation failed:\\n{detail}")
+            detail = (check.stdout + "\n" + check.stderr).strip()[-1500:]
+            raise SystemExit(f"Combined Mihomo profile validation failed:\n{detail}")
 
         temp_uris = Path(temp_dir) / "provisional.txt"
         temp_uris.write_text(
-            "".join(candidate["uri"] + "\\n" for candidate in accepted),
+            "".join(candidate["uri"] + "\n" for candidate in accepted),
             encoding="utf-8",
         )
         os.replace(temp_yaml, output_yaml)
         os.replace(temp_uris, output_uris)
 
-    rejected_count = len(parse_errors) + len(rejected)
     print(
         f"PROVISIONAL_POOL_OK nodes={len(accepted)} "
         f"parse_errors={len(parse_errors)} config_rejected={len(rejected)} "
@@ -131,11 +130,11 @@ def main() -> int:
     summary_path = os.getenv("GITHUB_STEP_SUMMARY")
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as summary:
-            summary.write("### Provisional candidate pool\\n")
-            summary.write(f"- Published nodes: **{len(accepted)}**\\n")
-            summary.write(f"- Parse errors: **{len(parse_errors)}**\\n")
-            summary.write(f"- Mihomo-invalid candidates skipped: **{len(rejected)}**\\n")
-            summary.write("- Validation: each candidate and the final combined profile passed Mihomo config test\\n")
+            summary.write("### Provisional candidate pool\n")
+            summary.write(f"- Published nodes: **{len(accepted)}**\n")
+            summary.write(f"- Parse errors: **{len(parse_errors)}**\n")
+            summary.write(f"- Mihomo-invalid candidates skipped: **{len(rejected)}**\n")
+            summary.write("- Validation: each candidate and the final combined profile passed Mihomo config test\n")
     return 0
 
 if __name__ == "__main__":
