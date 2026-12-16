@@ -469,31 +469,63 @@ jobs:
 
       - name: Commit validated outputs and evidence
         if: always() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true))
+        shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for file in super_collector_report.json state/cloud_robot_state.json cloud_robot_report.json realworld_quality_report.json test_nodes.txt test_nodes.yaml test_nodes_raw_candidates.txt test_nodes_raw_candidates.yaml test_nodes_provisional.txt test_nodes_provisional.yaml test_nodes_app_provisional.txt test_nodes_app_provisional.yaml; do
-            if [ -f "$file" ]; then git add "$file"; fi
-          done
-          if ! git diff --cached --quiet; then
-            git commit -m "🤖 Cloud Robot: refresh validated node pools"
-            # Scheduled/manual runs must publish on top of the latest main,
-            # not the event's potentially stale checkout SHA.
+          set -euo pipefail
+
+          # Publish from a clean worktree based on the newest main. The collection
+          # checkout is intentionally dirty; never rebase or push from that tree.
+          PUBLISH_DIR="$RUNNER_TEMP/smartsub-publish-worktree"
+          git fetch origin main
+          git worktree add --detach "$PUBLISH_DIR" FETCH_HEAD
+
+          git -C "$PUBLISH_DIR" config user.name "github-actions[bot]"
+          git -C "$PUBLISH_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          files=(
+            super_collector_report.json
+            state/cloud_robot_state.json
+            cloud_robot_report.json
+            realworld_quality_report.json
+            test_nodes.txt
+            test_nodes.yaml
+            test_nodes_raw_candidates.txt
+            test_nodes_raw_candidates.yaml
+            test_nodes_provisional.txt
+            test_nodes_provisional.yaml
+            test_nodes_app_provisional.txt
+            test_nodes_app_provisional.yaml
+          )
+
+          for attempt in 1 2 3; do
+            # A concurrent main update may win the previous push. Start each
+            # attempt from the newest main and re-apply only the approved outputs.
             git fetch origin main
-            git rebase origin/main
-            for attempt in 1 2 3; do
-              if git push origin HEAD:main; then
-                echo "Published validated outputs to the latest main."
-                exit 0
-              fi
-              if [ "$attempt" -lt 3 ]; then
-                echo "Push raced with another main update; rebasing and retrying ($attempt/3)."
-                git fetch origin main
-                git rebase origin/main
+            git -C "$PUBLISH_DIR" reset --hard FETCH_HEAD
+
+            for file in "${files[@]}"; do
+              if [ -f "$GITHUB_WORKSPACE/$file" ]; then
+                mkdir -p "$PUBLISH_DIR/$(dirname "$file")"
+                cp "$GITHUB_WORKSPACE/$file" "$PUBLISH_DIR/$file"
+                git -C "$PUBLISH_DIR" add -- "$file"
               fi
             done
-            echo "::error::Could not publish after three fetch/rebase attempts."
-            exit 1
-          else
-            echo "No changes to publish."
-          fi
+
+            if git -C "$PUBLISH_DIR" diff --cached --quiet; then
+              echo "No validated output changes to publish."
+              exit 0
+            fi
+
+            git -C "$PUBLISH_DIR" commit -m "🤖 Cloud Robot: refresh validated node pools"
+            if git -C "$PUBLISH_DIR" push origin HEAD:main; then
+              echo "Published validated outputs from a clean worktree."
+              exit 0
+            fi
+
+            if [ "$attempt" -lt 3 ]; then
+              echo "Push raced with another main update; refreshing clean worktree ($attempt/3)."
+            fi
+          done
+
+          echo "::error::Could not publish after three clean-worktree attempts."
+          exit 1
