@@ -477,7 +477,7 @@ jobs:
           # checkout is intentionally dirty; never rebase or push from that tree.
           PUBLISH_DIR="$RUNNER_TEMP/smartsub-publish-worktree"
           git fetch origin main
-          git worktree add --detach "$PUBLISH_DIR" FETCH_HEAD
+          git worktree add --detach "$PUBLISH_DIR" origin/main
 
           git -C "$PUBLISH_DIR" config user.name "github-actions[bot]"
           git -C "$PUBLISH_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -501,7 +501,7 @@ jobs:
             # A concurrent main update may win the previous push. Start each
             # attempt from the newest main and re-apply only the approved outputs.
             git fetch origin main
-            git -C "$PUBLISH_DIR" reset --hard FETCH_HEAD
+            git -C "$PUBLISH_DIR" reset --hard origin/main
 
             for file in "${files[@]}"; do
               if [ -f "$GITHUB_WORKSPACE/$file" ]; then
