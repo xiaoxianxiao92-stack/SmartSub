@@ -184,7 +184,7 @@ def classify_mihomo_log(raw):
 def probe_one(candidate,mihomo,work_dir,port,timeout,bootstrap=False,diagnostics_dir=None):
  config_path=work_dir/"probe.yaml"; log_path=work_dir/"mihomo.log"
  proxy=dict(candidate["proxy"]); proxy["name"]="candidate"
- config_path.write_text(yaml.safe_dump(build_config(proxy,port,"info" if diagnostics_dir else "error"),allow_unicode=True,sort_keys=False),encoding="utf-8")
+ config_path.write_text(yaml.safe_dump(build_config(proxy,port,"info"),allow_unicode=True,sort_keys=False),encoding="utf-8")
  process=None; diagnostic={"category":None,"subreason":None,"return_code":None,"port_ready":False,"curl_returncode":None,"http_status":0,"elapsed_ms":0,"curl_attempts":[]}
  started=time.monotonic(); process_started=False; last_check=None; timed_out=False; ready=False
  try:
@@ -197,7 +197,7 @@ def probe_one(candidate,mihomo,work_dir,port,timeout,bootstrap=False,diagnostics
     failed={name:{"ok":False,"status":0,"reason":diagnostic["category"]} for name,_,_ in APP_PROBES}
     return {"apps":failed,"exit_stability":{"status":"unknown","stable":False,"reason":diagnostic["category"]},"mihomo_diagnostic":diagnostic}
    if process_started:
-    proxy_url=f"http://127.0.0.1:{port}"; deadline=time.monotonic()+8
+    proxy_url=f"http://127.0.0.1:{port}"; deadline=time.monotonic()+15
     while time.monotonic()<deadline:
      return_code=process.poll()
      if return_code is not None:
@@ -210,7 +210,7 @@ def probe_one(candidate,mihomo,work_dir,port,timeout,bootstrap=False,diagnostics
       pass
      try:
       writeout="%{http_code}|%{remote_ip}|%{time_namelookup}|%{time_connect}|%{time_appconnect}|%{time_starttransfer}|%{time_total}"
-      last_check=subprocess.run(["curl","-sS","--max-time","2","-x",proxy_url,"-o",os.devnull,"-w",writeout,"https://www.google.com/generate_204"],capture_output=True,text=True,timeout=2.5)
+      last_check=subprocess.run(["curl","-sS","--max-time","5","-x",proxy_url,"-o",os.devnull,"-w",writeout,"https://www.google.com/generate_204"],capture_output=True,text=True,timeout=5.5)
       metrics=parse_curl_metrics(last_check.stdout)
       status=metrics.get("http_status",0)
       stderr=redact_mihomo_log(last_check.stderr or "")[:500]
