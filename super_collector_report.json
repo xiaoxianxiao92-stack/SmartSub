@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "run_id": "gha-50414202464-1",
-  "timestamp_utc": "2026-12-19T00:15:37Z",
+  "run_id": "gha-50551886088-1",
+  "timestamp_utc": "2026-12-19T23:12:58Z",
   "limits": {
     "max_repositories": 40,
     "max_pages": 80
@@ -9,9 +9,9 @@
   "stats": {
     "github_repositories": 40,
     "gitlab_repositories": 2,
-    "pages_fetched": 204,
+    "pages_fetched": 181,
     "browser_fallbacks": 0,
-    "sources_found": 591,
+    "sources_found": 541,
     "pages_found": 80,
     "errors": 0,
     "candidate_rejections": 0
@@ -31,6 +31,21 @@
       "source_id": "da628a51d69453873cc625b419db34af6613356c92e59bad6ecaea92b7667453",
       "kind": "subscription",
       "url": "https://0xradikal.github.io/Free-v2ray-Configs/fa/)):"
+    },
+    {
+      "source_id": "1bbecd87b990b1dcbde52bb2aa468133f6ac7399693062996bc7cc699cd0ec15",
+      "kind": "subscription",
+      "url": "https://apps.apple.com/app/pekpik-vpn-fast-secure-proxy/id1300111146"
+    },
+    {
+      "source_id": "5a653d1811c86535f72ab454840096bdf09277491a17a3d1f06dec101597de43",
+      "kind": "subscription",
+      "url": "https://apps.apple.com/app/pekpik-vpn-fast-secure-proxy/id1300111146?ct=download-hub"
+    },
+    {
+      "source_id": "911865269bc2b80ddd8ec008da07ca08579791d0f6276e8764ee2e0a5574834c",
+      "kind": "subscription",
+      "url": "https://apps.apple.com/app/pekpik-vpn-fast-secure-proxy/id1300111146?ct=download-iphone"
     },
     {
       "source_id": "304200d53ee9ba3b109b1f99e65e12f81e27732b86d1e086aeeca4cf9e59fcba",
@@ -98,6 +113,11 @@
       "url": "https://apps.apple.com/us/app/proxyman-capture-https/id1551292695"
     },
     {
+      "source_id": "cb92506a4b682e6877f458291fbd756c69a3feb4ea595f863ae0ab4ddb53f450",
+      "kind": "subscription",
+      "url": "https://apps.apple.com/us/app/shadowclash/id6760091330"
+    },
+    {
       "source_id": "9a10f5d5fca6751e4e2b4b1a837f5e91a6c5315175c61950cd5cf47b83d9fa9b",
       "kind": "subscription",
       "url": "https://apps.apple.com/us/app/sing-box-mt/id6785326793"
@@ -116,6 +136,11 @@
       "source_id": "a44ba5e7a51ac440cfddeb544a99126a50065bb3ff420376700d9dcdd7b5d59e",
       "kind": "subscription",
       "url": "https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690"
+    },
+    {
+      "source_id": "cae3b9018f7062d7cea06b52fa4ac22f8d841e82cb4cb2a57265745d1e65a5e0",
+      "kind": "subscription",
+      "url": "https://au1rxx.github.io/free-vpn-subscriptions/"
     },
     {
       "source_id": "9d572e9a72981911db6541a861adce3ab4350d16adbfc423e4c3bbb83edd7dc2",
@@ -218,11 +243,6 @@
       "url": "https://cdn.jsdelivr.net/gh/morpheusadam/v2ray-config@main/subs/all.txt"
     },
     {
-      "source_id": "aab0b828d449d6d1c6c138de4b18cdb2c0c219007ce8fc0139a4a2e954ec50aa",
-      "kind": "subscription",
-      "url": "https://clash-verge-rev.github.io/faq/windows.html"
-    },
-    {
       "source_id": "9c23dd972ce1b44780971425e2620efb1fb627b85bbb6fdb622843f12e6958d0",
       "kind": "subscription",
       "url": "https://clashmi.app"
@@ -258,29 +278,9 @@
       "url": "https://codeberg.org/telegavpn/free-vpn-keys/raw/branch/main/sub/singbox/for-russia.json`"
     },
     {
-      "source_id": "7297c83380411825123756400332ae6d41efc896486b2b205c5af0e89c25c713",
-      "kind": "subscription",
-      "url": "https://do2caruec6nwa.cloudfront.net/2024/10/30/shadowrocket-import-clash-subscription/"
-    },
-    {
-      "source_id": "4e7661aa4bc542b43600e7e60e4cdf163275c5d999a55b65e3947473f678e9d3",
-      "kind": "subscription",
-      "url": "https://do2caruec6nwa.cloudfront.net/2024/10/30/win7-clash-verge-error-coincrementmtausage-ole32.dll/"
-    },
-    {
       "source_id": "36af94f83d22b8f2787d80627016d2d145789d0850271f5ef63bd86796a8266a",
       "kind": "subscription",
       "url": "https://egernapp.com/docs/configuration/policy_groups/"
-    },
-    {
-      "source_id": "6f688bf97bd2017bec1bc6c1e12d852220ad837c8594aa5957be4ae81d1744ee",
-      "kind": "subscription",
-      "url": "https://example.com/subscription-one"
-    },
-    {
-      "source_id": "5f248d574a4d256c4a0876e5d60950bdd023dbd1ceded27d1caa44957a58621e",
-      "kind": "subscription",
-      "url": "https://example.net/subscription-two"
     },
     {
       "source_id": "b358bced5e602fe77b64d68c641d6a3ff99a49cba223fd8aa4ffff209f47ac20",
@@ -303,39 +303,9 @@
       "url": "https://freekeys.org/telegram-proxy/"
     },
     {
-      "source_id": "1d283717e11bee7a2b4d52647c25e823577fe079c3efba82d63cdfe9dd7b90ef",
-      "kind": "subscription",
-      "url": "https://freevpnkeys.com/apps/clash/"
-    },
-    {
-      "source_id": "67b861d537e273607593ac270f0d1b7596be54abafce33139d552aaf1c33fc13",
-      "kind": "subscription",
-      "url": "https://freevpnkeys.com/apps/sing-box/"
-    },
-    {
-      "source_id": "94851e032ba6fd5ab00bab0c5496c8d0b8e370e19282354268868da966b2831b",
-      "kind": "subscription",
-      "url": "https://freevpnkeys.com/apps/v2rayng/"
-    },
-    {
-      "source_id": "3220a4033d3d70d8cdc71bce03f1ecafc9eca5299fa1815b97076a53d4e77cbd",
-      "kind": "subscription",
-      "url": "https://freevpnkeys.com/apps/v2raytun/"
-    },
-    {
-      "source_id": "32ecc0d75db8c5c543917b1410fc9538a7ec92acf85cf28e197807fd87a8ca99",
-      "kind": "subscription",
-      "url": "https://freevpnkeys.com/protocol/mtproxy/"
-    },
-    {
       "source_id": "1eb140b5ae6e9225ce15c51c6d245ccd4bf6882624db1361011052a29dcc91f1",
       "kind": "subscription",
       "url": "https://freevpnkeys.com/protocol/webproxy/"
-    },
-    {
-      "source_id": "bbef05858f4c70156dd6cc13e69385483c087b2bd47ae5e7e20b3aa74ef806ab",
-      "kind": "subscription",
-      "url": "https://ghproxy.net/https://raw.githubusercontent.com/"
     },
     {
       "source_id": "15c11d9fda5b0ea70c49c58849f41bfd5046b01e73705756350a2819a7b5e0a5",
@@ -393,11 +363,6 @@
       "url": "https://github.com/2dust/v2rayNG/releases"
     },
     {
-      "source_id": "edef9470f9c8da3615cd24abf1de6c0900d78e4120c76cc4ef31aead86b49458",
-      "kind": "subscription",
-      "url": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_universal.apk"
-    },
-    {
       "source_id": "bf196ad8cd92d65069b3693aa452c3213f68a1a60335a6f5fdd3b8cb66163221",
       "kind": "subscription",
       "url": "https://github.com/2dust/v2rayNG/releases/latest"
@@ -408,19 +373,304 @@
       "url": "https://github.com/2dust/v2rayNG/wiki/Mode"
     },
     {
-      "source_id": "df5a523e13619103337c846e7643cd33d823ca545e65922eb4c1fe9264c8ca71",
+      "source_id": "7106a72b68b571690d6f0e2a87ee776d8bcdb3bf35f5d6202c7cd31b88f0a5e3",
       "kind": "subscription",
-      "url": "https://github.com/AmirVoid12/Free-Configs/releases"
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs"
     },
     {
-      "source_id": "e591308de1168a57856d0b81df8579b84d48f61e9a21af1a6a46c588de9131ed",
+      "source_id": "951a1c5eee17c05a770143c89c9a8db6d7986b7339e66a31615376d1f8e792d9",
       "kind": "subscription",
-      "url": "https://github.com/AmirVoid12/Free-Configs/releases/latest/download/US.txt"
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/actions"
     },
     {
-      "source_id": "01f932718bfe801a82a7f65fccd3b0d5b0d4e57a623adbbbb4f48202722e4e79",
+      "source_id": "282640f9f3d9c13468d70c4c55bef3ff783c02547ec95ed19f895af63ca12087",
       "kind": "subscription",
-      "url": "https://github.com/AmirVoid12/Free-Configs/releases/latest/download/configs.txt"
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/activity"
+    },
+    {
+      "source_id": "ad3e7a1bfaa8d9241f98ef55fdc3330973f3beef4da6c704b9d0bcf3ab8f5eff",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/blob/main/README.md"
+    },
+    {
+      "source_id": "f35e643dbe45ecef7f014c927cbc6535a19068d6c2270851639237e5ec3d46fb",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/blob/main/base64.txt"
+    },
+    {
+      "source_id": "7b9fe7ebc6d6ecb9ed720090c63700c26a5fd5870c0e5a5f80e48114fc836440",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/blob/main/index.html"
+    },
+    {
+      "source_id": "6fe8c033338e06380beee082e6924a6129b562c5134a067ad39eb3672af25c80",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/blob/main/robots.txt"
+    },
+    {
+      "source_id": "3647e0863dbc627035ef2643736b9054daab8473e26780d5022d07abcbaacaa6",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/blob/main/sitemap.xml"
+    },
+    {
+      "source_id": "48f8915dba39cfc1cdeb4d0e0437231523ae4a7608e28afd2a0b7b29af351b94",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/blob/main/sub.txt"
+    },
+    {
+      "source_id": "26c8ca08644863d2b31ef45b4f3f7d949a738ad25a21e12cb83b374f817db983",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/branches"
+    },
+    {
+      "source_id": "7f2b92a1a76b7eb105d6af936608141fe9edd1ae37e78d41a7a16d157d00f030",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/commits/main/"
+    },
+    {
+      "source_id": "bb6177004b6ca93ab3f3856a2dc7c7e7550f4c3c666b3db6897303a8d0791949",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/forks"
+    },
+    {
+      "source_id": "d8dc863b731c48025db50baf39510dbb368319541ed8216c1deceef1403d4d1b",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/issues"
+    },
+    {
+      "source_id": "8b7b24df841c4b1f8597ddacfa711c0816e4a17199d9e871d403f211b1b4a4a3",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/projects"
+    },
+    {
+      "source_id": "aa2d4dae4d0233468a3344caabd21e214a21e1452f2399977ece3bdaf6e46365",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/pulls"
+    },
+    {
+      "source_id": "44c882708bf6e84500e2c2e721ec480fae87c15e6ea2eb6b06f2fb7ed7858548",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/pulse"
+    },
+    {
+      "source_id": "18640b88b6bc8b818a2fdb6d251b6388d6e1c4f448d5d4139187788f9f28a07b",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/security"
+    },
+    {
+      "source_id": "21e2672c26e1fd344eb3e08ce504fbbaa7ba8097411562865ec3d68717214bb1",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs/tags"
+    },
+    {
+      "source_id": "d32752f45e738d8f94b7dac1af8eaa1179e7a836950074f52a680df7e3be53df",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru"
+    },
+    {
+      "source_id": "d1125db0cd8a33ec6484f670b870bde8f66785e449363265ce6d103cc66eca86",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/actions"
+    },
+    {
+      "source_id": "20bbf3ac65a96a4e207a969d19bb5e58ce8ad95bcde867baeebfd77364ecd95f",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/activity"
+    },
+    {
+      "source_id": "c2633b12393a49a3377ecf21ec8b8210793366dbcba4f496a7a56ab2eb5bcb9c",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/blob/main/README.md"
+    },
+    {
+      "source_id": "c77163f03755f6157110d3b4e818fc4029ad0954f19cc13282ae7bb39c2969a2",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/blob/main/base64.txt"
+    },
+    {
+      "source_id": "1e0defff456fca660e9b23b484ea4c635537f5f2b0a90bb8fea32479e5be9206",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/blob/main/index.html"
+    },
+    {
+      "source_id": "c5d044feafaac6e3ce290d044c5a24a65da9a39be8e0b05ddb57c4ae9d80920a",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/blob/main/robots.txt"
+    },
+    {
+      "source_id": "04ea300bce9245f4cffad4b596acb0dc487a0c1a11200d338c31868b4a7d75ba",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/blob/main/sitemap.xml"
+    },
+    {
+      "source_id": "796af59ed7c38e69bcbde3267d6863fd99e41fcb615c7777caffde0b4b77b298",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/blob/main/sub.txt"
+    },
+    {
+      "source_id": "89fbefa7bf43f442dcb7beea8b20a0b0d951e75313d36faff55cf29fa9731d38",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/branches"
+    },
+    {
+      "source_id": "0ff0cb069f1faa265ff6922ba7ca40b70114bb7008a655aaec09341712c58bc5",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/commits/main/"
+    },
+    {
+      "source_id": "299ce8519fbbb30c40fd1288e0730f78f13c08c7fceb5a9d48c442b68a816062",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/forks"
+    },
+    {
+      "source_id": "21f1ecf84e97b6cc2040113eac41a06c8125c66ce2169b21e35778d62d57de62",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/issues"
+    },
+    {
+      "source_id": "a1575bffdd0131f5bb1c1d4b0290a5d18de45775f3c76b44c253d8d0a371226a",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/projects"
+    },
+    {
+      "source_id": "d3a30942ef5f09849ac6502b1e397ae8857f32b302a095622a6bbb243c539b9f",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/pulls"
+    },
+    {
+      "source_id": "5f4afe45b2e373d8d35e8385b0c6cb258f8812b3a218426c45b3a0ca3fd2864e",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/pulse"
+    },
+    {
+      "source_id": "887a791f97bd0d6423be3bb149c29d7ebfa75245b2ce8afc4c64478522f71e6e",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/security"
+    },
+    {
+      "source_id": "57d7a47abf52ab2dc714a43af1cc104c7de3b6f4a803b1038d09f65606d33600",
+      "kind": "subscription",
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru/tags"
+    },
+    {
+      "source_id": "1a42e1fc5ba281c66ac5b22569854163322dbf110cbd7d647109ed68166efd57",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions"
+    },
+    {
+      "source_id": "80ece8e429b15140ff7e94f9afca533919a8845ba9b1daf0985d1f8e2f46c490",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/actions"
+    },
+    {
+      "source_id": "f9ebeda6b57ffa895901864b3dcf7ca9b54fd843a187089ad9cb9bc8557f35fa",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/activity"
+    },
+    {
+      "source_id": "f4b3e1e4933743e5e469753e13a63ece752db886f1dceb454d0ddff94a3eac40",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/blob/main/.gitignore"
+    },
+    {
+      "source_id": "84dfbf86c81c6f63ca525582f7f11ef53bc76a5c1b9924207246314edb2be51d",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/blob/main/AGENTS.md"
+    },
+    {
+      "source_id": "7e044c571a88ae0c934110210c311e5d5a14e0c7edae74246bd2556ccc093d9d",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/blob/main/CODE_OF_CONDUCT.md"
+    },
+    {
+      "source_id": "fabde85fdc3e7b9c2c527a6792400512f8d0472918c05b7ed06a356b52c9787e",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/blob/main/CONTRIBUTING.md"
+    },
+    {
+      "source_id": "3ecc30065ed1dd4372575055cf82c11b8bd4d9e777ca263d7a6cac0f46202f49",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/blob/main/LICENSE"
+    },
+    {
+      "source_id": "3f10a9ae56e3c544133b45ced256a68e88c74362f404201c5fa19607a413494e",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/blob/main/README.md"
+    },
+    {
+      "source_id": "3a6cc68fa40031cf04f7b814326f3d17664d39c218102cea9461c4566bb6a135",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/blob/main/README_CN.md"
+    },
+    {
+      "source_id": "e71056b984d5049f2be311b3d6add3ec2996215258b06adc22f48f07d897349d",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/blob/main/README_ES.md"
+    },
+    {
+      "source_id": "ba258681e362695305ab38bab7b5e92fe5dcabebee0bce0bc0fcdc7d6bacd875",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/blob/main/README_JA.md"
+    },
+    {
+      "source_id": "9c44b8154c3e3bb7c8791f9933f37992b6fc8a517effa3f307711377c5b30b54",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/blob/main/README_KO.md"
+    },
+    {
+      "source_id": "2c6d27c90d1b57219e1e77013eaa0d11bdb3b241a78d991afab992d473469cc0",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/blob/main/README_PT.md"
+    },
+    {
+      "source_id": "f247397e90648500f8379848702c0661c8e09c269a63f533c44d5e0f94ca91eb",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/blob/main/README_RU.md"
+    },
+    {
+      "source_id": "560ca49890f7b7b0a92cf202cfe2771f5297257f315d0fba10f28fa715072116",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/blob/main/SECURITY.md"
+    },
+    {
+      "source_id": "0b88831614860b546744d4d3d215feac42c795f033385704a860776145b6df9c",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/branches"
+    },
+    {
+      "source_id": "a17af08fdd228c128bf990de38a2086f635304e865ca6aa21b2636255850280f",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/commits/main/"
+    },
+    {
+      "source_id": "8f193598ec457d25f778bbbebb23bbf15b0225b806430d779ebcae353b9eabe0",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/discussions"
+    },
+    {
+      "source_id": "0f21ca883fcf7f592e47da3ccd90376933417de893d428e657810d37b73670eb",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/forks"
+    },
+    {
+      "source_id": "4da5b4ad69ec03c4fb556e3d9a9d0ede18064697bd0893f274d1b553e6286942",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/issues"
+    },
+    {
+      "source_id": "c47c6dced6e169720a659b399d5c56575b8c3133382ace4ba3ca2c1f36d34cf1",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/projects"
+    },
+    {
+      "source_id": "c0d791873c8d7456d1b1402e243b0d8709803cb38b27fc4451cc898c03d0d69b",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/pulls"
+    },
+    {
+      "source_id": "25cc13d6084c5be3d90dadd32f297c6358ddd6714e819e7289ce6f561544d637",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/pulse"
     },
     {
       "source_id": "696538023e0d10b4d94f0e667d91dfdff11fa2c5f6ab631aab68654993538a36",
@@ -438,19 +688,19 @@
       "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/clash-CA.yaml"
     },
     {
-      "source_id": "551ff53927dc0970804c62044e11621134be5ebaba39b2ca9c9defc89b8fd422",
+      "source_id": "613366b647d52a81c6d3ddf7b1c5aadfd928fe6e99353bfde665a2615757ac89",
       "kind": "subscription",
-      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/clash-CH.yaml"
-    },
-    {
-      "source_id": "e4b816335ba5db3016caeb5418b81f892711d426b278c5eb6763f407e038f69f",
-      "kind": "subscription",
-      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/clash-DE.yaml"
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/clash-FR.yaml"
     },
     {
       "source_id": "1c2ea1145a8451f8ae7ad783bb8e7b11f2756bac806a7a9b133a43ff3f4b7c45",
       "kind": "subscription",
       "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/clash-HK.yaml"
+    },
+    {
+      "source_id": "ca302707a5a158a341cd7e0866a61351a1952eddb6fea5d7f9dc40ec6f00c13e",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/clash-IN.yaml"
     },
     {
       "source_id": "4b36692b366fd1508f2de978030320ab6d1a993640eaf6d9fc61812ce00e8958",
@@ -461,6 +711,16 @@
       "source_id": "0c9a49fb10761fd3139254e63df2cfe9690d1e56f784f261aa43837751525e55",
       "kind": "subscription",
       "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/clash-KR.yaml"
+    },
+    {
+      "source_id": "56f9097c5ee43e40705eab1096665e002303f14121adab8e7f0e37c8d9ff2a9c",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/clash-MX.yaml"
+    },
+    {
+      "source_id": "4d544aab9c8f7f8ec6fe42a03a754c7d2d1b39303fde50d4be72525888c25dc2",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/clash-NL.yaml"
     },
     {
       "source_id": "ffb490a3cfd5965653c0708ee2cae08c14c364dd1ddaea511b035e432bfbae01",
@@ -493,19 +753,19 @@
       "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/singbox-CA.json"
     },
     {
-      "source_id": "2083c7e214451978b54d5613262efe51fdd12cff3e92919733c9a2a054cfa872",
+      "source_id": "d41b3c99164345544fc27e0d7efb655a92a91ac6881ce2a15f02898d38fe7a3f",
       "kind": "subscription",
-      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/singbox-CH.json"
-    },
-    {
-      "source_id": "afed20d9bdb738b6d5aca4d15d9d14655b9ac278c9392b88600199c5551c3cc6",
-      "kind": "subscription",
-      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/singbox-DE.json"
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/singbox-FR.json"
     },
     {
       "source_id": "9dbc8e5da15951ad7800c35c6093ebf1f2bd81ac3fdbe346ff905b5ff2cd40af",
       "kind": "subscription",
       "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/singbox-HK.json"
+    },
+    {
+      "source_id": "382fa81346d12bfd0a8d15934dd9638c41fc02bd9e33a3d1ef38a6051239244c",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/singbox-IN.json"
     },
     {
       "source_id": "90c85acef1981e4b3fd7f879ae84d6f365b5388c5cfad1cc8711d910a41435be",
@@ -516,6 +776,16 @@
       "source_id": "1003cddfac587a3e537ecc7a2a35ceda4ebf4b85bc687ef6e98cc3c5867478ee",
       "kind": "subscription",
       "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/singbox-KR.json"
+    },
+    {
+      "source_id": "4588dc77245816bae6ec7c9860802f81a26bcf32f8da440f7d1e807743619598",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/singbox-MX.json"
+    },
+    {
+      "source_id": "8d93a4d47dcdb4c264ad69951504a4260a90adc749e17088121e76740b8f2cbc",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/singbox-NL.json"
     },
     {
       "source_id": "62431dc24ce14e3a0c51331f0edd7d6cc8f9a8c8749f865d8a65d93118dc146b",
@@ -548,19 +818,19 @@
       "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/v2ray-base64-CA.txt"
     },
     {
-      "source_id": "dff59fcd3f94a15ff496fa65b035aab629e3d01796c76453d83756c68d666821",
+      "source_id": "c9a07c459c3f9f59106341d8d8d8a34a40033d5e58a1761f15b52ff0ea2a168d",
       "kind": "subscription",
-      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/v2ray-base64-CH.txt"
-    },
-    {
-      "source_id": "678a2bc5661000fcd9605f4f515bea28bf39abb816ecc45a6f7d09bc099d67b4",
-      "kind": "subscription",
-      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/v2ray-base64-DE.txt"
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/v2ray-base64-FR.txt"
     },
     {
       "source_id": "2694f244e3bebcb8e28731d32f02abb6efc19db8ef4eaddef014b8f28cf49c33",
       "kind": "subscription",
       "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/v2ray-base64-HK.txt"
+    },
+    {
+      "source_id": "0b85f1e3b65ef95394787803cff4f09726417a3c84cb8fce0270f8ac990190c3",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/v2ray-base64-IN.txt"
     },
     {
       "source_id": "0f2d76e14aa7aefd83db236c21de7fc4b6fc0940fb2b65994d7068864717a064",
@@ -571,6 +841,16 @@
       "source_id": "8ec94ade79ff8f500a632c775ebabac9ea03ea6761272d548ae1817cd2f54b27",
       "kind": "subscription",
       "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/v2ray-base64-KR.txt"
+    },
+    {
+      "source_id": "2ed1137a2b12f20d2205665434acb584bea735ccec1d5f1ce60370e21776ba29",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/v2ray-base64-MX.txt"
+    },
+    {
+      "source_id": "bbd6534992772b55c199a26b1840eba978bd6e67cd51ae603d9d4e0deffc83a5",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/by-country/v2ray-base64-NL.txt"
     },
     {
       "source_id": "0391db9656e45579ab9c4061806f631bb9f95e28b36bbb516482b2e3e8a37769",
@@ -608,24 +888,39 @@
       "url": "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/v2ray-base64.txt`"
     },
     {
+      "source_id": "274b60f4e3e18d9ecfec6485b9b945503e93c60052dc73269ced274644893ef5",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/security"
+    },
+    {
+      "source_id": "fb9912f24eca14a8ce0e9b0036373deded0e6bae9ec5314684bbdaa4eea43a39",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/tags"
+    },
+    {
+      "source_id": "321079371d9bd52ad29c61ef2b7194b991b1db7247962d6c10830399135d30ab",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/tree/main/.github/ISSUE_TEMPLATE"
+    },
+    {
+      "source_id": "c0c40380225c4f2cba1032dc49ce25bf8d5ed8cb7d8d63a7a4c60032ffef1057",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/tree/main/assets"
+    },
+    {
+      "source_id": "42955c73122a8e0f8692d1be71f01682321e3a9f8c8361a9b3722507dbda6b6b",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/tree/main/docs"
+    },
+    {
+      "source_id": "61eb3bb4dc7d4ff419e7a922ca4ea3f9a6fa4044a586ba6a23b1656faa5ad16b",
+      "kind": "subscription",
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions/tree/main/output"
+    },
+    {
       "source_id": "1ba51ef8cd881b4da0ed2f29762a99214fd575cee2b8156a09f8b795f2a4ec54",
       "kind": "subscription",
       "url": "https://github.com/Au1rxx/free-vpn-subscriptions/tree/main/output](https://github.com/Au1rxx/free-vpn-subscriptions/tree/main/output)"
-    },
-    {
-      "source_id": "17c8a0da072f128cc68689f5d960f348792b113b464672b616828b85001b6b0a",
-      "kind": "subscription",
-      "url": "https://github.com/Cenmrev/V2RayW/releases"
-    },
-    {
-      "source_id": "093a05e4e1f1fff9bf193d8efecbfc9a3e9b67e5cabb57243ca5d93d4945edc9",
-      "kind": "subscription",
-      "url": "https://github.com/Cenmrev/V2RayX/releases"
-    },
-    {
-      "source_id": "a09af9cdd7f3af1c6fd8d69b3a069dcf960f73ba7b54e80e35a735f7fa299658",
-      "kind": "subscription",
-      "url": "https://github.com/Fndroid/clash_for_windows_pkg/releases"
     },
     {
       "source_id": "e69667d5f6ca669a48fe4723cb67420847b26740529cd8cef3e35f0ae8260ffb",
@@ -633,34 +928,9 @@
       "url": "https://github.com/Happ-proxy/happ-android/releases"
     },
     {
-      "source_id": "3adbc068391ccc3a3474fb5f940ec89b11bb21f1e3c52803865489ed440ea53c",
-      "kind": "subscription",
-      "url": "https://github.com/Happ-proxy/happ-desktop/releases"
-    },
-    {
-      "source_id": "2ad03546e00c590cb01a5d1160bb0f0d9de8e197d9554170db86cf4a3aa797cb",
-      "kind": "subscription",
-      "url": "https://github.com/Happ-proxy/happ-desktop/releases/latest"
-    },
-    {
-      "source_id": "51061a51efed73bb1d01b7138bd16d7d95a67c1689b53e2315919ecd1d259bdb",
-      "kind": "subscription",
-      "url": "https://github.com/Kr328/ClashForAndroid/releases"
-    },
-    {
-      "source_id": "9725575d941fae8a3806b920552fe7e97fee594bb5671fa37c3e0e46da16495d",
-      "kind": "subscription",
-      "url": "https://github.com/MahsaNetConfigTopic/config"
-    },
-    {
       "source_id": "0e1ff96b8a46f6db5b737fbc8a02ded810244875fba38606a18cf2cdf2f63047",
       "kind": "subscription",
       "url": "https://github.com/MetaCubeX/ClashMetaForAndroid"
-    },
-    {
-      "source_id": "cceb48518c6fb4391d93bcefc3adf16a3d2ade9525e8a63475beb9699eabb75b",
-      "kind": "subscription",
-      "url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.0/cmfa-2.11.0-meta-universal-release.apk"
     },
     {
       "source_id": "c6eab925f386986fbfd98e5e17da1cf3fcbb03be3ca1f16b8128f4e1f71c7c4f",
@@ -673,16 +943,6 @@
       "url": "https://github.com/Pawdroid/Free-servers/blob/main/sub"
     },
     {
-      "source_id": "5284a32a069bb32305670a19440f2c249cafb424f25844b8ead6d09b9c9a129e",
-      "kind": "subscription",
-      "url": "https://github.com/Qv2ray/Qv2ray"
-    },
-    {
-      "source_id": "3fb134f1bd5d8d42ef5d56594acb8255ec38cb03110956888be5e03488bc1afa",
-      "kind": "subscription",
-      "url": "https://github.com/Rayan-Config/C-Sub"
-    },
-    {
       "source_id": "28b1da966cef07c3047153bf9324b5ffb0d87cb6ebf60ec4205b7298e7ae8b9f",
       "kind": "subscription",
       "url": "https://github.com/SagerNet/sing-box"
@@ -691,56 +951,6 @@
       "source_id": "3cea1e83c199dcbceac29753178fef85cbdfd0288aa1533ac92e51f013ddc34b",
       "kind": "subscription",
       "url": "https://github.com/SagerNet/sing-box/releases/latest"
-    },
-    {
-      "source_id": "3ba2848fe5fe2af34fffbd32dceeef65d5b0950ade1f55aa36514d37c620cd04",
-      "kind": "subscription",
-      "url": "https://github.com/Shinlor/V2RayS/releases"
-    },
-    {
-      "source_id": "2b1d585b2da841b48aeab363ec1839dcd828c2c3d0bebc99f2e8a02e5feca8b1",
-      "kind": "subscription",
-      "url": "https://github.com/Surfboardv2ray/TGParse"
-    },
-    {
-      "source_id": "235426482ee8fcd5a768a35f54b2c797e27dbf2cae7fcba4783253944ab8ae16",
-      "kind": "subscription",
-      "url": "https://github.com/TelegaVPN/free-vpn-keys/blob/main/rules/singbox-ru-direct.json"
-    },
-    {
-      "source_id": "6b9bc4757675b3da3a28bc69ff1c6d1c62f92463181ba05c1612db73dd0c1314",
-      "kind": "subscription",
-      "url": "https://github.com/TelegaVPN/free-vpn-keys/blob/main/scripts/audit_sub.py"
-    },
-    {
-      "source_id": "bc823324f2ed9d2f35d967cf476976ce435aac7b8e7a66d2fd79561500de1965",
-      "kind": "subscription",
-      "url": "https://github.com/TelegaVPN/free-vpn-keys/blob/main/sub/base64"
-    },
-    {
-      "source_id": "3d1bba9994ab7be4452e5fdb1e11846caf248a81d77d4d9d25385e4f2aedf9df",
-      "kind": "subscription",
-      "url": "https://github.com/TelegaVPN/free-vpn-keys/blob/main/sub/clash"
-    },
-    {
-      "source_id": "c1eef4626ed3167518a3e874b907d94e82a84dd69d303a5109622537f463f62b",
-      "kind": "subscription",
-      "url": "https://github.com/TelegaVPN/free-vpn-keys/blob/main/sub/happ"
-    },
-    {
-      "source_id": "be74eb341aa95dd3196e338892117c0f25c0b905a24b15566bdebbb410f26b0a",
-      "kind": "subscription",
-      "url": "https://github.com/TelegaVPN/free-vpn-keys/blob/main/sub/singbox"
-    },
-    {
-      "source_id": "3c04715a71dd5126dc12e7aa12539ef628171d7807ffb8c4a0b49e080fa5b3a2",
-      "kind": "subscription",
-      "url": "https://github.com/TelegaVPN/free-vpn-keys/tree/main/sub"
-    },
-    {
-      "source_id": "b8f4c885f403649fb62afbf1910e7348c96cee539cc433da7375b0f098f080a0",
-      "kind": "subscription",
-      "url": "https://github.com/arshiacomplus/v2rayExtractor"
     },
     {
       "source_id": "557dba47d6683eeabe16acae11dbb83d2d491d367166ceb585e3f1e3e42fb30b",
@@ -758,64 +968,24 @@
       "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases"
     },
     {
-      "source_id": "df61cbc13b4d667a319bfeda3597cdc22e28b1b5ea839a93841edee96f8cb432",
-      "kind": "subscription",
-      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v1.7.7/Clash.Verge_1.7.7_x86-setup.exe"
-    },
-    {
-      "source_id": "dc567b47697c5e68d38fa9002c4fa235732b8a7fb6b265358b04b1263f793807",
-      "kind": "subscription",
-      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.3.1/Clash.Verge_2.3.1_aarch64.dmg"
-    },
-    {
-      "source_id": "05f1d5a651d690d9ac38d5fda586a8a029a534cd27a368ddec88a7b035afa4e4",
-      "kind": "subscription",
-      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.3.1/Clash.Verge_2.3.1_arm64-setup.exe"
-    },
-    {
-      "source_id": "121315b9cfc70729c4daa83e2ae8207fc3046f15ab312b1dca37f16932e66e4e",
-      "kind": "subscription",
-      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.3.1/Clash.Verge_2.3.1_x64-setup.exe"
-    },
-    {
-      "source_id": "d3487b7846a0627a6218b0b632340992dc09f5ba3ee9aef81f4af2c0e8d57d9f",
-      "kind": "subscription",
-      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.3.1/Clash.Verge_2.3.1_x64.dmg"
-    },
-    {
-      "source_id": "069a9ad3c9c8eab5e3ae53a898e6dbbc682947a266de2148fecbadc146c2207c",
-      "kind": "subscription",
-      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_aarch64.dmg"
-    },
-    {
-      "source_id": "58f214e083fc401fae578923011b62f0afa52d8293f3766675ab9b5f7270342b",
-      "kind": "subscription",
-      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_amd64.deb"
-    },
-    {
-      "source_id": "980a2c811f4fe3721b43a811455ee437d1121009bcc0ebe6be5a7f1bc492490d",
-      "kind": "subscription",
-      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe"
-    },
-    {
-      "source_id": "857afd4cb949fd4bae2470b527f39a2767b485cf1de12e3fee8e35dc3a7896eb",
-      "kind": "subscription",
-      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64.dmg"
-    },
-    {
       "source_id": "7b7574f5e46ed12c448259c524a1f6fd4619517b2e21357625c5ee54fa33d53d",
       "kind": "subscription",
       "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/latest"
     },
     {
-      "source_id": "d9e57dafe3312879c7a08e7d1f76cabde9237e00c293711332479f4f84e9ae8d",
+      "source_id": "e9cf392ed47784dbf2ed7aa4b7985c9ecec404cc4b4239085b13cfc9630ecc2f",
       "kind": "subscription",
-      "url": "https://github.com/crossxx-labs/free-proxy)**"
+      "url": "https://github.com/contact/report-content?content_url=https%3A%2F%2Fgithub.com%2FAndrejewild%2Fhapp-v2rayng-configs&report=Andrejewild+%28user%29"
     },
     {
-      "source_id": "dba2d5737ff89b07f4cd43d11f7e8b72ab10ee02255d648667a71b6e34765d37",
+      "source_id": "728319eff3fdce22530b5b90806c671aa4928635f453375d157653cf2af63be4",
       "kind": "subscription",
-      "url": "https://github.com/hiddify/Hiddify-Manager/wiki/Tutorial-for-V2rayNG-app"
+      "url": "https://github.com/contact/report-content?content_url=https%3A%2F%2Fgithub.com%2FAndrejewild%2Fhiddify-singbox-configs-ru&report=Andrejewild+%28user%29"
+    },
+    {
+      "source_id": "93ce469c9811476e31a23d06cc82deffdeecec01bdc792c5a7421be6a046a471",
+      "kind": "subscription",
+      "url": "https://github.com/contact/report-content?content_url=https%3A%2F%2Fgithub.com%2FAu1rxx%2Ffree-vpn-subscriptions&report=Au1rxx+%28user%29"
     },
     {
       "source_id": "4b7dc02a12e1737ab5b6290348700d87f64444a5338221e10aa5871d996410ca",
@@ -823,14 +993,34 @@
       "url": "https://github.com/immortalwrt/homeproxy"
     },
     {
-      "source_id": "717deef7e5087863c11c6c322b2c27c3cf3175f649a6a8c9e6a6ba11e5b26684",
+      "source_id": "a20d5cde9af3c4e6d08d92996536424d61a1a486415f4c8c0878e99cf6ccb298",
       "kind": "subscription",
-      "url": "https://github.com/jiangxufeng/v2rayL"
+      "url": "https://github.com/login?return_to=%2FAndrejewild%2Fhapp-v2rayng-configs"
     },
     {
-      "source_id": "47bb423474fa3954179a9e41aca9c18c4c26cbf0764e263e83f404c6bd3fc273",
+      "source_id": "04168c7a338c31091471a27c826cc566aeb7c77353dcc49a648f3f9f3e9a96b3",
       "kind": "subscription",
-      "url": "https://github.com/mahsanet/MahsaFreeConfig"
+      "url": "https://github.com/login?return_to=%2FAndrejewild%2Fhiddify-singbox-configs-ru"
+    },
+    {
+      "source_id": "529e9dc37e64265e76e82bf75639ac540fced24cf97a8fbfe11bceffd34e4940",
+      "kind": "subscription",
+      "url": "https://github.com/login?return_to=%2FAu1rxx%2Ffree-vpn-subscriptions"
+    },
+    {
+      "source_id": "a13300675b561319ab616dcc332aa964a8684b0ca95e697c56b75c683f1dc459",
+      "kind": "subscription",
+      "url": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2FAndrejewild%2Fhapp-v2rayng-configs"
+    },
+    {
+      "source_id": "820e97075b6395617602e43af88e7cc8d7a057667f21a2f5bbf06e9109fa88d8",
+      "kind": "subscription",
+      "url": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2FAndrejewild%2Fhiddify-singbox-configs-ru"
+    },
+    {
+      "source_id": "fd89e24e85a7ab7a04a3b99356b1926873861bf0fd66f6a5788339eff83ec342",
+      "kind": "subscription",
+      "url": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2FAu1rxx%2Ffree-vpn-subscriptions"
     },
     {
       "source_id": "6b39a60d8d97f409360aa955327a2de9a241687a4d1efb27147c5c284d6106f1",
@@ -903,19 +1093,19 @@
       "url": "https://github.com/nodesradar/nodesradar-vi"
     },
     {
-      "source_id": "3727f8d19dcb7d28d52467fee4ebd6aa20c51d7452a58c4cf4297d0aff68f137",
+      "source_id": "0d616481b1295afa625c3d0e84227c8be31eb752dddc7de8eaac9d66e4ddaf1d",
       "kind": "subscription",
-      "url": "https://github.com/nyeinkokoaung404/V2ray-Configs/actions/workflows/main.yml/badge.svg)](https://github.com/nyeinkokoaung404/V2ray-Configs/actions/workflows/main.yml"
+      "url": "https://github.com/signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E&source=header-repo&source_repo=Andrejewild%2Fhapp-v2rayng-configs"
     },
     {
-      "source_id": "fbb3fccbcda0045def5005a03f056f6085674220fbd08bb684ee90e224f816dc",
+      "source_id": "ca54067ed1ad71a363960de5df5a3f4ad2161cef98beef017ec0ab7656cdad07",
       "kind": "subscription",
-      "url": "https://github.com/nyeinkokoaung404/V2ray-Configs/tree/dev/Base64"
+      "url": "https://github.com/signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E&source=header-repo&source_repo=Andrejewild%2Fhiddify-singbox-configs-ru"
     },
     {
-      "source_id": "3ecf0db1689506829f4acf398b9883c98822686e7943d5c9efd2d1fead860eac",
+      "source_id": "3d117dcec4bd9fd92847edb0e42d8f45355f345bd830d8b49fbc0f23b7483cd0",
       "kind": "subscription",
-      "url": "https://github.com/patterniha/Free-Configs"
+      "url": "https://github.com/signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E&source=header-repo&source_repo=Au1rxx%2Ffree-vpn-subscriptions"
     },
     {
       "source_id": "de30ead300166b02cef48f668c8b20134471639ab6d1a81d1f133285e8ade2ea",
@@ -928,14 +1118,24 @@
       "url": "https://github.com/topics/clash-meta"
     },
     {
-      "source_id": "682113c9704283df4e6b59c4b001951f5469ac0cd3bee78d565327380e2244d6",
+      "source_id": "d06fb52a27dbc751b87b1ff18f16306e8552f19c99f9bb734b24ef09c9d32d86",
       "kind": "subscription",
-      "url": "https://github.com/topics/mtproto-proxy"
+      "url": "https://github.com/topics/free-nodes"
+    },
+    {
+      "source_id": "648c6424a405a22eb5a8c73f0d53fd923f214c79fa81f794a9adb044ecb8fe0c",
+      "kind": "subscription",
+      "url": "https://github.com/topics/free-proxy"
     },
     {
       "source_id": "209ac81f83b11322adcf7ccbb36d40b4f03bbd555ca8abc78d0c1ac51cc418ce",
       "kind": "subscription",
       "url": "https://github.com/topics/proxy"
+    },
+    {
+      "source_id": "270f17ebcf4828d0aaa2120c5281bbad41a33f0d55a99a7453f7b3e3350158d2",
+      "kind": "subscription",
+      "url": "https://github.com/topics/proxy-list"
     },
     {
       "source_id": "13af9e1b4983dc9936782a76c636b6014bc69aa339362cd9b217c74fe7a213f8",
@@ -948,6 +1148,11 @@
       "url": "https://github.com/topics/sing-box"
     },
     {
+      "source_id": "b51db3573b4e3016300126e6a8a0cef73021fc9eead545dadd03b3d78ef81ce6",
+      "kind": "subscription",
+      "url": "https://github.com/topics/subscription"
+    },
+    {
       "source_id": "d6d63051b85941f85eb7287d9ff93d017db5f35876a3dcb434961f75e111a1bf",
       "kind": "subscription",
       "url": "https://github.com/topics/transparent-proxy"
@@ -958,19 +1163,14 @@
       "url": "https://github.com/topics/v2ray"
     },
     {
+      "source_id": "f74aff96f6f3d7b1ef120e9971ec1d6f35974a2e9e18c4b3aac722a94a943a4a",
+      "kind": "subscription",
+      "url": "https://github.com/topics/v2rayng"
+    },
+    {
       "source_id": "d190ddac30f614282ae3d3c784ef760d50491b48e38b7cb553f1b3e1323631fb",
       "kind": "subscription",
       "url": "https://github.com/vernesong/OpenClash"
-    },
-    {
-      "source_id": "11455ce8b98faac446a66a01f5bfd927aa2b7000ccff1202e162b468ddeec3b1",
-      "kind": "subscription",
-      "url": "https://github.com/yanue/V2rayU/releases"
-    },
-    {
-      "source_id": "256067822dd00a340fbb2a0a65a8356bb60ade981c8c80f9a6a60706907090b8",
-      "kind": "subscription",
-      "url": "https://github.com/yichengchen/clashX/releases"
     },
     {
       "source_id": "4ad3ac0c7c908a350899cd6810e347f55c0b8058d4f85567affa214fc5b69678",
@@ -1143,19 +1343,9 @@
       "url": "https://img.shields.io/github/license/Au1rxx/free-vpn-subscriptions?color=blue)](https://github.com/Au1rxx/free-vpn-subscriptions/blob/main/LICENSE"
     },
     {
-      "source_id": "567f298321583a335122d10c318173e7674e292b0c13cef827a12a79bc6a4526",
-      "kind": "subscription",
-      "url": "https://img.shields.io/github/repo-size/nyeinkokoaung404/V2ray-Configs"
-    },
-    {
       "source_id": "2d9519040f6ac1c04520f25f6cc16ee9b6423383aa84fd4ed1bfed42d2d6a4e8",
       "kind": "subscription",
       "url": "https://img.shields.io/github/stars/Au1rxx/free-vpn-subscriptions?style=flat&color=gold&logo=github)](https://github.com/Au1rxx/free-vpn-subscriptions/stargazers"
-    },
-    {
-      "source_id": "b4d5ba67f9308fbd29e8c9763ae1b334cb514f01932ce0f3dcd99f261d59ad45",
-      "kind": "subscription",
-      "url": "https://img.shields.io/github/stars/nyeinkokoaung404/V2ray-Configs.svg)](https://github.com/nyeinkokoaung404/V2ray-Configs/stargazers"
     },
     {
       "source_id": "fb1375369121a7e53315887a844044fabd729390d533d3c1e085dbb6ce831199",
@@ -1183,6 +1373,21 @@
       "url": "https://kzeng.github.io/docs/clash.yaml。"
     },
     {
+      "source_id": "3601856718b1a4ca4fb461a295e797d3ad3b6c3e929868aefcbf656face420b6",
+      "kind": "subscription",
+      "url": "https://leidahub.top/clash.yaml`"
+    },
+    {
+      "source_id": "feed003c4febc891eb629aea161de9747005dfc7919eb4c7a7403938f287637c",
+      "kind": "subscription",
+      "url": "https://leidahub.top/sing-box.json`"
+    },
+    {
+      "source_id": "e8c4b2a000f3bffa06e66bc0d39a26278987b596a7adb727aae5a68ba9211c19",
+      "kind": "subscription",
+      "url": "https://leidahub.top/v2ray.txt`"
+    },
+    {
       "source_id": "93a0b835cc9d43933991c7700d5e7c592b8d6fb2842c9430f495818d5a1690b8",
       "kind": "subscription",
       "url": "https://manual.nssurge.com/features/subnet-settings.html"
@@ -1206,6 +1411,11 @@
       "source_id": "fa9bfb312cca0124f74a37b8c01395fd554f28174a489291e9b3286870343720",
       "kind": "subscription",
       "url": "https://nodesradar.com/"
+    },
+    {
+      "source_id": "65fd7a66c335b4724f80ffdeca992b22677f289c1c824a5941220d8111fe79ae",
+      "kind": "subscription",
+      "url": "https://nodesradar.com/)**"
     },
     {
       "source_id": "d3195d55d146e099b90ebc72a987307b75c9edfe595366ae38b18029b8da4e00",
@@ -1233,6 +1443,11 @@
       "url": "https://nodesradar.com/fa/"
     },
     {
+      "source_id": "8a03dcf12ff5b40ffe8185a7c4ac8a92d689bd26d4a4f00f13b6cdd64c06db90",
+      "kind": "subscription",
+      "url": "https://nodesradar.com/fa/)**"
+    },
+    {
       "source_id": "14e91d8a30bb1e1a373d6b3f39c553dcd14d01519d42077baf2e7e0ee93bf23a",
       "kind": "subscription",
       "url": "https://nodesradar.com/id/"
@@ -1258,9 +1473,19 @@
       "url": "https://nodesradar.com/ru/"
     },
     {
+      "source_id": "04ffb372f6ed410abb5887af294a7938f742ae7209a7b0d39701100e4ca05be2",
+      "kind": "subscription",
+      "url": "https://nodesradar.com/ru/)**"
+    },
+    {
       "source_id": "f5a79434e82cdbbc9be868e81016b1caf870617db82296542e02be9aaf4579f9",
       "kind": "subscription",
       "url": "https://nodesradar.com/tr/"
+    },
+    {
+      "source_id": "ac89a0c7ac35454405296390fe08557db2b7aac9964e94d8ac6f92f204e7317f",
+      "kind": "subscription",
+      "url": "https://nodesradar.com/tr/)**"
     },
     {
       "source_id": "5ba7c9acb046020dc690447174021f0e5cb6549130529c979aba63c912e0f592",
@@ -1288,14 +1513,34 @@
       "url": "https://nsloon.app/docs/Node/subscription/"
     },
     {
+      "source_id": "ffb46de4b5c411d6d57e949c8c47cc0439e8dbec4312896f250f8d3d9dbf022e",
+      "kind": "subscription",
+      "url": "https://pekpik.com/help/auto-switching-node/"
+    },
+    {
+      "source_id": "be9f48b1ec97c9c6931046da7905a3ca54bbf5b04a1141500c7f56de1542c419",
+      "kind": "subscription",
+      "url": "https://pekpik.com/help/cancel-subscription-apple/"
+    },
+    {
+      "source_id": "545ce974e108b69bbde9a759a8d55fad1cfe2a43ac25f644d6a171642c68e99c",
+      "kind": "subscription",
+      "url": "https://pekpik.com/help/ios-allow-vpn-config/"
+    },
+    {
+      "source_id": "c2d855b123cce3989431d9c534c84bb8d8bb7215916d66d8eb297bf49e185647",
+      "kind": "subscription",
+      "url": "https://pekpik.com/help/subscribe-ios/"
+    },
+    {
+      "source_id": "6c4335da939258d933aef2d94d6e04627209676c54f0e0174d9d53c5c3401382",
+      "kind": "subscription",
+      "url": "https://pekpik.com/help/tried-n-nodes/"
+    },
+    {
       "source_id": "d7761be9522c7ddac9de6189b31ad7f6f14617000b05a2a1d9c35d353d5e3aec",
       "kind": "subscription",
       "url": "https://play.google.com/store/apps/details?id=com.v2cross.proxy"
-    },
-    {
-      "source_id": "5798a6b5c3997b7c260e3dd70c32e74246e0bf2ad7af2cffcf6cdb51dc1ff288",
-      "kind": "subscription",
-      "url": "https://play.google.com/store/apps/details?id=com.v2raytun.android"
     },
     {
       "source_id": "955a7282be2cf99971907fa9c188bd804fccc1dca2aaa0e7063ca42005ed61af",
@@ -1603,234 +1848,9 @@
       "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main`"
     },
     {
-      "source_id": "14be421fe8619937838021a06ec12a80c9e12cc87d5a00a104f2be574516a195",
+      "source_id": "3fb3fb524495750459c41c3cea922a7214d38ad1c55521bc43534964832b97ad",
       "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/FavoriteSubBlack.txt"
-    },
-    {
-      "source_id": "2502d7236e5c3963bf177a0dbbfb1e90815505da732ac8ebd5b7786a602d09f8",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/merged_all.txt"
-    },
-    {
-      "source_id": "1f3c8a88e415b5610d6d3f5bb377593aee0c6672288221b913d671fa6f66473c",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs.txt"
-    },
-    {
-      "source_id": "6886a4bbe3f33fd3038ec410dbdc5b4ea0435939f6ecde7fa498867f1191e19d",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs.txt`"
-    },
-    {
-      "source_id": "e2f9bf7fd077a301f2748ab88f94ecc270a1cbba9960e6c276c1d44a517ba1be",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs_base64.txt`"
-    },
-    {
-      "source_id": "ea99bb2277c0a3b557e0e289f9bb71d7ca730dedc3fcba2c145979809e452516",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs_plain.txt"
-    },
-    {
-      "source_id": "e66dfbff58a931f309fcfcc4d6793229124434cf55bc5e6fe56d3952e62dfe32",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs_plain.txt`"
-    },
-    {
-      "source_id": "8b35218f829adcd2bea64a4b35d641ecf0b7b8595600d616ba0141356cfa8843",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs_plain_base64.txt`"
-    },
-    {
-      "source_id": "b76f1bec17ca645f86d192b0266e57c12d884fd75ee8ab65ef49fbd865ed9d0d",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/AT.txt`"
-    },
-    {
-      "source_id": "267264381f793ffcecae9685cff661421755e9ae882645ed6af1586952539afa",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/AU.txt`"
-    },
-    {
-      "source_id": "a87dddaf5380e76e0a49ea8aebdb86fd568660e7e10d2164634b0eeaef88ba5b",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/BE.txt`"
-    },
-    {
-      "source_id": "f4e6936ec18afdb01a44f34fc6cfb4098e24e019b4eafc0b80db59a095214747",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/BG.txt`"
-    },
-    {
-      "source_id": "6780bd12fdbd994ff29e2962cf41fe76c4dea3803832b961220dcbf93dfbb72e",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/BR.txt`"
-    },
-    {
-      "source_id": "29172a1d2c833f73051e173f789806a74ac497ee3bfe73c89e8a5e395826b721",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/CA.txt`"
-    },
-    {
-      "source_id": "6fa060ecb6541aec3c6d721d3f2c50671e4d4c16d0752f528b30118dfd23b68b",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/CH.txt`"
-    },
-    {
-      "source_id": "2800ab91d2117bcd590f50423eb8e0b5d4c01d229c33006774094e320ec90335",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/CO.txt`"
-    },
-    {
-      "source_id": "f8b0ab018526e16cc450f665bb8c41579e9f47f68da4fb984a59b9bf32f0f4fb",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/CZ.txt`"
-    },
-    {
-      "source_id": "3bb4ab652804acfd8c38f2cba1efac5b16219c0327a8a184f16189825a435aaf",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/DE.txt`"
-    },
-    {
-      "source_id": "7932c2568aba85661292a57371a4661f3f07aeb9c7e2af8aa85f8c3d58257a50",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/DK.txt`"
-    },
-    {
-      "source_id": "01ae3725e7d93903c1bceb78b7d11670ed7186204c7f7a735680dfb335ac9b6c",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/ES.txt`"
-    },
-    {
-      "source_id": "1eee3ee2c6b326d9910a3c182fc9e51c15aa8de7618b87d9e497cd36666fdef3",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/FI.txt`"
-    },
-    {
-      "source_id": "6e18a7ebe7cf6c33dbbce523e835abd7f2325a8cf2d7b6ed215bbf1347154eb4",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/FR.txt`"
-    },
-    {
-      "source_id": "9a70b2e1eed6d26050c73d97bec75c7f56b477a98719e68b066bc55f7a427b73",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/GB.txt`"
-    },
-    {
-      "source_id": "93595895e4167dc19fd3ad8ad0b80efd93b880aabec72d98ccb4f3b5e5fecf86",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/GR.txt`"
-    },
-    {
-      "source_id": "3c9f8ce0d736ebfd79db42a0188c6cc5c3b64be124f9e29b864c7ac67559f346",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/HK.txt`"
-    },
-    {
-      "source_id": "ad5551943dd3b44b02ce83e8fef97c1e5893298a5e34172617ec3ec0d5358306",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/HR.txt`"
-    },
-    {
-      "source_id": "45f5f59fa61d117dd33c2ed0e91ff6d62d28064be7d2da6e830450dca7de1c12",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/HU.txt`"
-    },
-    {
-      "source_id": "1fbc928a3cbd8ae80edccf1f14403bce7bdf106d4c27ab423f4a1a010bd6868e",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/IE.txt`"
-    },
-    {
-      "source_id": "809e351dc404d9ea5218a4552a0b8ac2b7fae2ec2a75b06812d446ff0751c0f4",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/IL.txt`"
-    },
-    {
-      "source_id": "3eb3103e5177202c98ab8bd3fb9dbc1b741b9f5954d30fbc8a800e0483337992",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/IN.txt`"
-    },
-    {
-      "source_id": "a8dc481c24bd48611bb213add351fed159c6fdb7199991161ecc65138221a633",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/IT.txt`"
-    },
-    {
-      "source_id": "7ce534ad2d8bb74911e84317f49c22991b9abeb460508c088126039f39c0f502",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/JP.txt`"
-    },
-    {
-      "source_id": "05d300bf0eaf4e81ee91ffd26f9c6140c5328afed06f6f612222cf1148f2b058",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/KR.txt`"
-    },
-    {
-      "source_id": "cf59c11d5788f67d8f1fb6188efdecd8df72737a7a19eabb4e7462eee0a439fb",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/LK.txt`"
-    },
-    {
-      "source_id": "ddf48c395747eea4ea0d0518bf51c6b7cc09238bab6a179fe7d86c610bdcbc61",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/NL.txt`"
-    },
-    {
-      "source_id": "5f8891a7e97d5de8a724ef842796e132281c441ac6b6ea52b9b45d3b40e58bfa",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/NO.txt`"
-    },
-    {
-      "source_id": "f00aff403fac48d6b47bf48cd67d46fa0324647547d6573dc5da117b905a2220",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/NZ.txt`"
-    },
-    {
-      "source_id": "ecfdcdf96d256f9e7fb9c1f7b8172d3dab0d2d312cf2042427f6a94fe0ed7164",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/PL.txt`"
-    },
-    {
-      "source_id": "e5cd137642502e20e8f54358305e5cc8b1425f1a472f7acc63d1a8ea736cb509",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/PT.txt`"
-    },
-    {
-      "source_id": "1d2a9d73bc13de9387edaa0e585c785b58b80c33d7536c3d858a566ebcc0f1f7",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/RO.txt`"
-    },
-    {
-      "source_id": "e13b8859bfded300aba6f2b5fefa8f300ca57143edec5fa86a573eb32ad1c839",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/RU.txt`"
-    },
-    {
-      "source_id": "257191269a0cfd87cc7e70401595c8e0182fea8a62bc5cff37792917b9d5e37b",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/SE.txt`"
-    },
-    {
-      "source_id": "e4c5f7809b7f27f060f4c7abb33d365a749b63b6ab8d7111c865fbf1b7d81fe0",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/SG.txt`"
-    },
-    {
-      "source_id": "3ba37079a6a28d0daeae8c7aae5acae27fee4eb599bf92f698640724e2e14afd",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/SK.txt`"
-    },
-    {
-      "source_id": "ee8b6edc201e8f14e8f0b1216b7dd6593e11eda118e3524c82f4dd18f75fe055",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/TR.txt`"
-    },
-    {
-      "source_id": "4d562dc537b63b79592db46688fba776c135925fb8f615836d05dea9879a79c1",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/countries/IPv4/US.txt`"
+      "url": "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/protocols/trojan.txt`"
     },
     {
       "source_id": "9afdfe37f5152eb4d772e3d4b96c7bcce5dd1da3d9646a4094f86964bce22ee1",
@@ -1843,154 +1863,9 @@
       "url": "https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt"
     },
     {
-      "source_id": "816e9faf58462b9ea7ec985cf25890527342e1b7a5be79f6c1c308e4f5c0481b",
+      "source_id": "e74c9eb49b16a2e86699dc89d0e959455941096e49fe42571436237919607918",
       "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/All/All_Configs_Sub.txt"
-    },
-    {
-      "source_id": "e87ea00b2d4680530e78556b7fd756ea75a77706cc13e524fa2272fcc7857a14",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/All/Base64/All_Configs_base64_Sub.txt"
-    },
-    {
-      "source_id": "c5816fa99a94aea7707c4869b43c094595b54a48f48bc0e11626b44bb34344af",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/Base64/hy2_base64.txt"
-    },
-    {
-      "source_id": "0301e5e7f92ff12b2db5554631867ec9d8650d36f0d9c8e81447d1e58e4770a7",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/Base64/ss_base64.txt"
-    },
-    {
-      "source_id": "2742c71c7de8d93a65cc3c0d1b9aafd60e91c87b3eb7f65431927235d72cf9e0",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/Base64/ssr_base64.txt"
-    },
-    {
-      "source_id": "d27304294e64f3e107e7ce232dbcec3065c5e8bd625c2e1aac4d017285b22d94",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/Base64/trojan_base64.txt"
-    },
-    {
-      "source_id": "d0b7f6fe3324dbc47b0499e93ec7d55348d06ad497f475f507e5bfbf5c495ca5",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/Base64/tuic_base64.txt"
-    },
-    {
-      "source_id": "edcf22b90cc8e44e04b20ff472b06e7c0f8f4538ac9958a100b964f83b135d1b",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/Base64/vless_base64.txt"
-    },
-    {
-      "source_id": "37329202acdd7200049f04229551ea99962677441d101d363d02c48addb8a3ee",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/Base64/vmess_base64.txt"
-    },
-    {
-      "source_id": "d1ccbad8f342d0935571cce35870874d71e00da5ac94677731a82affbcfaebb7",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/Base64/warp_base64.txt"
-    },
-    {
-      "source_id": "999d24115ae1b634e45c38f493f8359894e204eed7fdad04eb401c171d2faa44",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/hy2.txt"
-    },
-    {
-      "source_id": "f6ffed91b592dcfeaab1d15cf420a1ec39533173eb395d929ea21b0e5b7b3290",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/ss.txt"
-    },
-    {
-      "source_id": "5e743e3d6d17376089d43688b6b9e3874b155f3381b7cfd1edd9a29e2e31fddd",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/ssr.txt"
-    },
-    {
-      "source_id": "f124e44e9c5a6e80ef15726e062302d200166e3debfa20c49a3e862eec041cd5",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/trojan.txt"
-    },
-    {
-      "source_id": "fd00f9dd2aeefef7d04a731c4fe55edf9c36a67bc2fc2302dd52dbd3a380c0d4",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/tuic.txt"
-    },
-    {
-      "source_id": "0a671e98a204fb3395fab0c70e6cee64436e999210625f5cf43a789ab86d9e54",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/vless.txt"
-    },
-    {
-      "source_id": "1209f5c7025e46c6d32bd901e6bb1647b25283020d28d8fc80be4dfc4a75661d",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/vmess.txt"
-    },
-    {
-      "source_id": "1b35522f5757c14455601ef0f7db62385e266d0e0810f7eb16d71c6534569ae1",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted-By_Protocol/warp.txt"
-    },
-    {
-      "source_id": "ca3fe43273ec9f70104c22470be48fda20779ebef6db233e099f7a9731a45569",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/500/Base64/Sub1_base64.txt"
-    },
-    {
-      "source_id": "57da81f0239fc5b0a826706339241b0bcc74e7fe075bf739a797dc85f6307713",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/500/Base64/Sub2_base64.txt"
-    },
-    {
-      "source_id": "2e76d2bd409180f14ed8e7468c38a64a12f6517e663c59e36635a2e619a51a76",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/500/Base64/Sub3_base64.txt"
-    },
-    {
-      "source_id": "ebc7ba5a957315e4a01aba4fcf1d9ff67b9ba251689a39a71a75643b0448bc39",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/500/Sub1.txt"
-    },
-    {
-      "source_id": "2639dd1cd5065550c7257a65e1fdd2ffcbc10622a4460da9580646226a7feb95",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/500/Sub2.txt"
-    },
-    {
-      "source_id": "1d425a19270d25ad464197915871f9558a1f1c13863d431460b6b789cf6e5bc5",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/500/Sub3.txt"
-    },
-    {
-      "source_id": "68dbb79fd4448735cc93ce8f3ddf21b3f6940c949c12800891812e639b0bba75",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/80/Base64/Sub1_base64.txt"
-    },
-    {
-      "source_id": "c17c7768f9c3ee31c6e153d9a6103d977b991cbb43be3a6e4bda0817a2878cdd",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/80/Base64/Sub2_base64.txt"
-    },
-    {
-      "source_id": "18f5b98cce053dc632c29f33d46f22039ecf5cc95030c8e2897d724c3d6b01e3",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/80/Base64/Sub3_base64.txt"
-    },
-    {
-      "source_id": "bc41d7e039bf7d2cca7aac06e8ec66a745fab24e17837281f18afe77278235a2",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/80/Sub1.txt"
-    },
-    {
-      "source_id": "9f1fb166344ae0fc943a4e0c6ff39a39904bfb3469cc89a15251e8c92ce521c2",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/80/Sub2.txt"
-    },
-    {
-      "source_id": "56cc6d99e4b0028666a9853aa365e15d1cf5ea1622a568b85e1421bc0cc4f15b",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/Splitted/80/Sub3.txt"
+      "url": "https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Indonesia.txt`"
     },
     {
       "source_id": "e8e7e2e2437f5733c1aff73b7762830ac63816fd7ba184a2fa7ded4afaf32a19",
@@ -2038,14 +1913,9 @@
       "url": "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt`"
     },
     {
-      "source_id": "a32d67329493e35b28a2d878739f31220094e51a383157fe6040537322498e82",
+      "source_id": "70580bfc5ccdb64eec3029012ac99de381748ba9fd1adc6687e6e399bdb44189",
       "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/Leon406/SubCrawler/master/sub/share/vless`"
-    },
-    {
-      "source_id": "4f2a26401438c43c387057dedaee5d74d087d5234a2f85b4068d22e6fbdc3fc6",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/HEAD/configs/trojan.txt`"
+      "url": "https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/trojan_sub.txt`"
     },
     {
       "source_id": "c05d93849358274eb62883a988214ca844bdb6358c0ef7ffde818fd58a94d995",
@@ -2248,19 +2118,19 @@
       "url": "https://raw.githubusercontent.com/VPNLK-online/VPNLK.online/main/configs/vmess.txt"
     },
     {
-      "source_id": "49d82743aaad8d782a0df7c7b21875da445893ef9556b3ab930d6e784d4a6cbe",
+      "source_id": "b532cb1a44a7b8b15109957066d69a1be354eaed9d89f0a63ca007f3c8730362",
       "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/008.txt`"
+      "url": "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/011.txt`"
     },
     {
-      "source_id": "0ce738802a63a741d3354a531429fd78fb8d5ceba58128507d1aa07c727270d9",
+      "source_id": "4d25b3d6cde85baed44c63b4d29b86dd44c26f64564dc91d4d4830ba61c59976",
       "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/auuuu4/clash-sub-auto/main/s/y37ocm2gmz4m018gwkfbrraeaijr/sub.yaml"
+      "url": "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/023.txt`"
     },
     {
-      "source_id": "d88419e9ba55f6aff2d7c278fd5577228de29341631571d277ee5d86fe2b4953",
+      "source_id": "331f4552879d02da0099e320a5a8a69dd9c1b7495202c460b00214887e9e00d0",
       "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/freenodess/freenodess/refs/heads/main/output/v2ray-base64.txt`"
+      "url": "https://raw.githubusercontent.com/arg9244/V2R-Subs/HEAD/subs/1000/024.txt`"
     },
     {
       "source_id": "6933ecd6340b3affa53c4afbc2e48ff1625a08b00bbd4b52e3193f16daefe22b",
@@ -2271,11 +2141,6 @@
       "source_id": "d79e4bb886bebffe403d19ef899ae64528ff5dc0b2c6950c92193ba0e96d2a31",
       "kind": "subscription",
       "url": "https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub_base64.txt`"
-    },
-    {
-      "source_id": "e05fbf565ee0651d7b56ce1ac05d4134a5a32c7daa5ed5ee020afa121949fd58",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/ss.txt`"
     },
     {
       "source_id": "aae169d4069d4ec6010ac8b01e07e74ec9a60ed437145a3a84fca6b9fd7f0d7f",
@@ -2463,101 +2328,6 @@
       "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/wireguard.txt`"
     },
     {
-      "source_id": "a6f0f6dcebc97e7f5f6fc54b4621a91084da8447782704d60fe04eee5814e94a",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/All_Configs_Sub.txt"
-    },
-    {
-      "source_id": "8f6e8df999ec258febc99079ae529e839e693ea3caf58992d6034993cae3135d",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/All_Configs_base64_Sub.txt"
-    },
-    {
-      "source_id": "a1057260e284a130cc83fadffe969df75b71cc073f77c0395bda0e420300134c",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/Splitted-By-Protocol/hysteria2.txt"
-    },
-    {
-      "source_id": "b82de9e8fa14419c52c726b3c2ab051a6c01d9989068d1010c066c80b6219188",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/Splitted-By-Protocol/ss.txt"
-    },
-    {
-      "source_id": "b4d4777de687486862fa8cabf9a0eb74e9d8f7cede1eb27075703c461815e3d5",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/Splitted-By-Protocol/ssr.txt"
-    },
-    {
-      "source_id": "82cf4c8d40e4ab3a91ddf2c2abf9556fe4fd8e608c42689058e8f5946a5c2a03",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/Splitted-By-Protocol/trojan.txt"
-    },
-    {
-      "source_id": "9b9a0bdcc6eef233d8088c1aecd756bbc86da61b14a184e02bd2cf7308f063eb",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/Splitted-By-Protocol/tuic.txt"
-    },
-    {
-      "source_id": "94c71332007772397183282e241613a2105d060e204aec98e504cc11d231d096",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/Splitted-By-Protocol/vless.txt"
-    },
-    {
-      "source_id": "6ddea44180a0ea788ef992647f94db4dd5c1c5f8bd2ba6cb5dd0eb15f0580790",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/Splitted-By-Protocol/vmess.txt"
-    },
-    {
-      "source_id": "6dcf69d46ff56d4d5a422fe497613bc6b6f489d97f4b5c4aa741cc2baf4f53ec",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/Sub1.txt"
-    },
-    {
-      "source_id": "17ab914b5c9fc5814f09ca4749cba8fad41da9e486979b0b1deb37ac99d4245f",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/Sub2.txt"
-    },
-    {
-      "source_id": "a20bec3389298b55acd15e1f8a3dcf4ec5f0ef4c47ca191227ab530d3ec53c6f",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/Warp_sub.txt"
-    },
-    {
-      "source_id": "5d71c27088d81c56f9356159be5f1abd94b897751577ad62ed04c57b724c78cd",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/configs/proxy_configs.txt"
-    },
-    {
-      "source_id": "e64c322f2daf7966ac4c468949689fde443c1279bbae4817b4613fddf607dd4f",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/configs/proxy_configs_tested.txt"
-    },
-    {
-      "source_id": "097d315c0bb7464b7835e31441299f1c38a3b6f7b9777896fadd389da70e9680",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/configs/singbox_configs_all.json"
-    },
-    {
-      "source_id": "c409e84b9f458908db2a39df04e7fa71b326365a44bf0d054ecec3f59ca8c0ee",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/configs/singbox_configs_secure.json"
-    },
-    {
-      "source_id": "b2944db7367879d03d261dfca639b5d485819c6aff390ea4f20dfa5403cdd558",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/configs/singbox_configs_tested.json"
-    },
-    {
-      "source_id": "268261d6a7f09731595e802499cb1a3a11a39453cbacad121b605d626ac4781a",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/configs/xray_loadbalanced_config.json"
-    },
-    {
-      "source_id": "06d32effa53c9ec76ae582a171c2b3d9fb64a9fee2496d70a6ad0189604cd2d9",
-      "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/nyeinkokoaung404/V2ray-Configs/main/configs/xray_secure_loadbalanced_config.json"
-    },
-    {
       "source_id": "cf5ccccd1342ade0a3ae6e9ae830875823f9649a773de231c52ab1f7de4006ea",
       "kind": "subscription",
       "url": "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/all-base64.txt"
@@ -2598,9 +2368,19 @@
       "url": "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/light.txt"
     },
     {
-      "source_id": "152d36dee3a4806ea85a74f3c758ba0486a7e7af55085f04e29a6e4424d56b01",
+      "source_id": "854077a4f0671c09731ca8aba913b4dfffccc458c95d49f33789a5fae8f2d563",
       "kind": "subscription",
-      "url": "https://raw.githubusercontent.com/thealiiakbarii-ai/VCC/main/configs/vless.txt`"
+      "url": "https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/clash/ClashFone.yaml"
+    },
+    {
+      "source_id": "648637e1cb193d5ea44ca4b6a981c58cfa701768d1c1e5b81763a7b3efad4dc4",
+      "kind": "subscription",
+      "url": "https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/clash/ClashPC.yaml"
+    },
+    {
+      "source_id": "d9ae51a3db1fed9543463755d71664c3fb6a36c1afaa7f96c9f49f263e510dd3",
+      "kind": "subscription",
+      "url": "https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/clash/openwrtXkeenetic.yaml"
     },
     {
       "source_id": "00e4761bf3663ddddfc988f395996a6ae07968c35b90c8ead2651c633ea8af24",
@@ -2863,11 +2643,6 @@
       "url": "https://sub.shadowsharing.com/sub"
     },
     {
-      "source_id": "e91c008f474b8cc01b960475b85f427d3c945fe6879dfb038079709fafcb5dfc",
-      "kind": "subscription",
-      "url": "https://subwork.top/](https://subwork.top/)"
-    },
-    {
       "source_id": "8ba36c9692d23bd42a23a2060c8cc0a2e3be3c5d632b2865754cc474110b869e",
       "kind": "subscription",
       "url": "https://t.me/ConfigExBot"
@@ -2913,26 +2688,6 @@
       "url": "https://throneproj.github.io/zh/get_started/configuration/"
     },
     {
-      "source_id": "05fd040b27657429b12bf5603681d4d77f8c57af4cc7ffe1786c0f1f8fd2abf6",
-      "kind": "subscription",
-      "url": "https://v-p-n.trade/instrukcii/flclash/"
-    },
-    {
-      "source_id": "5baa09d33f5424c7f6fcb59111d3bdd9b99975433ed1032ccf774a1803c30404",
-      "kind": "subscription",
-      "url": "https://v-p-n.trade/instrukcii/singbox/"
-    },
-    {
-      "source_id": "ece323d83f25fe1e0c61a550da3af19232b0ae61d7c8de7edaf2c52c3ccdca08",
-      "kind": "subscription",
-      "url": "https://v-p-n.trade/instrukcii/v2raytun/"
-    },
-    {
-      "source_id": "e18dcce42d159867ca1a2319561654e4917b013717dd1042d478ca2e3c1c89cb",
-      "kind": "subscription",
-      "url": "https://v-p-n.trade/telegram-proxy/"
-    },
-    {
       "source_id": "fb33b6a8f6bfde90cacb25d2996d05c862997d5aa6571ba01499c8a09b77fb59",
       "kind": "subscription",
       "url": "https://vpnlk.online/guides/are-free-v2ray-configs-safe"
@@ -2958,11 +2713,6 @@
       "url": "https://www.clashverge.dev/guide/quickstart.html"
     },
     {
-      "source_id": "a98e46f2d585a3c0432d33c0a75fbfdc28b068016dc027d1f507f9aecf8c975e",
-      "kind": "subscription",
-      "url": "https://www.freeclash.top/ui/free_clash"
-    },
-    {
       "source_id": "a26c046e34debe4924e0724a47d9ad723d36092cd2863e8e60571d59af6b6a45",
       "kind": "subscription",
       "url": "https://www.surflare.com/docs/residential-proxy-agreement"
@@ -2973,14 +2723,14 @@
       "url": "https://www.surflare.com/welcome/guide/dedicated-ip/proxy"
     },
     {
+      "source_id": "9553dacad784ca373540badc24cd75413ac9a691cfc244425b460946e4897461",
+      "kind": "page",
+      "url": "https://apps.apple.com/app/id6754278334"
+    },
+    {
       "source_id": "27a6e94eb7eb3bd745db8683bc7e63a6a26260143f49f596e29ccf260a7be90f",
       "kind": "page",
       "url": "https://apps.apple.com/cn/app/shadowshare/id1612647259"
-    },
-    {
-      "source_id": "5da66ccb2ea30808defe276cb5d8c0c66764b89269520b801dc4f690443cabd7",
-      "kind": "page",
-      "url": "https://apps.apple.com/ru/app/incy/id6756943388"
     },
     {
       "source_id": "a5ffad41139d414d9720d7c981607cf0df65d64e28bd602eb763244a013ee8bc",
@@ -3028,99 +2778,24 @@
       "url": "https://apps.null2null.com/"
     },
     {
-      "source_id": "d4dfe4208e37523206a4d58593fb9f2aed10205fb04ca84f5c8dab9ea0f97a1d",
+      "source_id": "50f14d327253b07151def803aaf851bff3bfd0a28ddef68e341236b2e3401d22",
       "kind": "page",
-      "url": "https://files-hub.com/?p=android"
+      "url": "https://bsky.app/profile/megavpnhub.bsky.social/post/3n4yx2ve3ix2v"
     },
     {
-      "source_id": "aa44b4878c20b839a25e5e0d18f69b8ed03659d2488f8c4a8e0d3e3bc3ad94b4",
+      "source_id": "9ec5486b344a6b566577a6c9e8bc890c5e772d2384d225ebe23f6f36c0bf5c8f",
       "kind": "page",
-      "url": "https://freekeys.org"
+      "url": "https://github.com/Andrejewild/happ-v2rayng-configs"
     },
     {
-      "source_id": "de4204e4bef79244f9c96b2601362efc59bda872b0e0cae91641ff537985fcf1",
+      "source_id": "1ab82b51a953faaf6ea7655bab9bd68849ee4a9847f2702bb02ee190c8dcb1a7",
       "kind": "page",
-      "url": "https://freekeys.org/belye-spiski/"
+      "url": "https://github.com/Andrejewild/hiddify-singbox-configs-ru"
     },
     {
-      "source_id": "e152e7f412d4e7e0c357fef05355d97b8723638817f47ddec788b2d90dd72d38",
+      "source_id": "9c1f137fa2dacc94fea754a18b2c8e17dddd6280a82ce5a68ab95df76fd260b8",
       "kind": "page",
-      "url": "https://freekeys.org/blog/happ-ne-dostupen-v-app-store-i-google-play-chto-delat/"
-    },
-    {
-      "source_id": "888f3019c0db0226238b208f0682faf49948de87304e98c603f1e81bd7d57e4b",
-      "kind": "page",
-      "url": "https://freekeys.org/blog/incy-ne-dostupen-v-app-store-rossiya-kak-ustanovit/"
-    },
-    {
-      "source_id": "46a26011ebc7511d3c7274c783f896d6b93ddc03135b34b5f019d845c6e66b87",
-      "kind": "page",
-      "url": "https://freekeys.org/blog/smena-regiona-app-store-kazahstan-belarus-iphone/"
-    },
-    {
-      "source_id": "69ff949c7a80188321ad4fa79b697655871e749c4e95a606175cff265686b04f",
-      "kind": "page",
-      "url": "https://freekeys.org/blog/uxway-novoe-prilozhenie-vless-dlya-iphone-ios-obzor-i-nastrojka/"
-    },
-    {
-      "source_id": "1e6526c6825ff411b9ffbdc7d75b19454fc5b20e6f5f9bce4c35560823d26b30",
-      "kind": "page",
-      "url": "https://freekeys.org/operator/beeline/"
-    },
-    {
-      "source_id": "a0bf851fa8de4b496ed6a65cea534a8027533ead610c839d07813433873f6e8c",
-      "kind": "page",
-      "url": "https://freekeys.org/operator/domru/"
-    },
-    {
-      "source_id": "60a66f0e99274f9ee7b6ff28dbbb471ca7669d270a5a2047af55c00c6f3e3c66",
-      "kind": "page",
-      "url": "https://freekeys.org/operator/megafon/"
-    },
-    {
-      "source_id": "badf190c0a404cbab3be3e992e76ae13c2ca9f50728a1bbca0c37bc07e3d368c",
-      "kind": "page",
-      "url": "https://freekeys.org/operator/mts/"
-    },
-    {
-      "source_id": "9859e899965805e84f552d9146863c5423a6473ae3dc58d25450c76795a8fe03",
-      "kind": "page",
-      "url": "https://freekeys.org/operator/rostelecom/"
-    },
-    {
-      "source_id": "f507c7537da3ac3c7132ac988f7314cbba9a8ca806baa86eac570a7dd8494e46",
-      "kind": "page",
-      "url": "https://freekeys.org/operator/tele2/"
-    },
-    {
-      "source_id": "b78503c2d9f5488be5f1290e04ae13a72e5505e6eeae9dbffa61afbd805ad357",
-      "kind": "page",
-      "url": "https://freekeys.org/operator/yota/"
-    },
-    {
-      "source_id": "89824f7dccf5a717c59e987bca25147d3d316ccae927f4bc3aa2bd5de4f2cfe9",
-      "kind": "page",
-      "url": "https://freekeys.org/proverka/"
-    },
-    {
-      "source_id": "5ff654973d6ec747d2bc8e65c8554cd0f86411c8f850d2f33dece1f87d7f255c",
-      "kind": "page",
-      "url": "https://freevpnkeys.com"
-    },
-    {
-      "source_id": "8cd1adc09cc7dd2ba5900140a4a18abcbf83d1c260a255cf47c7735d42a70476",
-      "kind": "page",
-      "url": "https://freevpnkeys.com/blog/smena-regiona-app-store-kazahstan-belarus-iphone/"
-    },
-    {
-      "source_id": "6a99d9e53bb484f46efc8363046c49ac24826b209de64da5ffa6ca29a8405fe8",
-      "kind": "page",
-      "url": "https://freevpnkeys.com/tools/"
-    },
-    {
-      "source_id": "7ecf2fb022bd95be34c77df47592309f16eaf76df7335617ce7098e61dedfea3",
-      "kind": "page",
-      "url": "https://github.com/INCY-DEV/incy-platforms"
+      "url": "https://github.com/Au1rxx/free-vpn-subscriptions"
     },
     {
       "source_id": "522e1c0e6eab77d68e0055fe980494d0f24dfb9e0f520248ccbc9374918d1364",
@@ -3163,9 +2838,9 @@
       "url": "https://github.com/Pawdroid/shadowrocket_for_android/releases)；安装及版本说明见[更新日志](https://shadowrockets.app/changelog/)。"
     },
     {
-      "source_id": "bee2e432cdf4f72709006f9ded3bf61e6e3fe4d923ef941867ad77c1c2d9e92c",
+      "source_id": "52d91b6985497c1aa574316650e4966c59dada8c3e3da0aa0f917159e34c8463",
       "kind": "page",
-      "url": "https://github.com/TelegaVPN/free-vpn-keys"
+      "url": "https://github.com/Romaxa55/MegaV_Public"
     },
     {
       "source_id": "f9f2f96ed2cd3dfd657086a8665e614d0ac0a32f32a32a8d39dde76df919ebc8",
@@ -3191,6 +2866,11 @@
       "source_id": "903633c8afccbccf209eded80b1b6a07c08a4959f776cf148a6a19ecba73e39b",
       "kind": "page",
       "url": "https://github.com/throneproj/Throne"
+    },
+    {
+      "source_id": "40d1cff07d67d9c4a600dc7de4610356a74fe41cdbb45324a6c8687ebb9fcb36",
+      "kind": "page",
+      "url": "https://hackmd.io/@UCrRVnWRTEybROs5rXcyfQ/rJRC2iXWQl"
     },
     {
       "source_id": "1ea2f7ff0fc0f3fbf94a30a74add30b836367f6b454221af713c7d4c37f4778c",
@@ -3278,19 +2958,24 @@
       "url": "https://img.shields.io/badge/Language-Vietnamese-red?style=for-the-badge)](static/README-vi.md"
     },
     {
-      "source_id": "f448e15d9cae784de9a038aab18b41c78f3936de67d7ab372a2ef56125d95992",
+      "source_id": "1a364022e0c394fcbd2aeba8d48bb94a0f5daffcb206b4ed0b4d10dd11912e1e",
       "kind": "page",
-      "url": "https://img.shields.io/badge/audit-Xray--core_%26_sing--box-0ea5e9?style=flat-square)]("
+      "url": "https://img.shields.io/badge/curated-2000-brightgreen"
     },
     {
-      "source_id": "1260ff40fdc3844b9b2a1559bb932caa468a2d8d5584370d491a48aee88e6b1f",
+      "source_id": "4975279ff3f8c609aebacf88dc30798294799dce4b2195925566d775d2d94c0b",
       "kind": "page",
-      "url": "https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE"
+      "url": "https://img.shields.io/badge/median--rtt-422ms-orange"
     },
     {
-      "source_id": "88b3afb38a5619bcbb4f1bd08e35ffaf9b1d9d709b21ea699a6df210ee531ca6",
+      "source_id": "cdbd7f2f231f8c24878d7355fb71caa45d801823a52a450ac84d47dd89aa5fb9",
       "kind": "page",
-      "url": "https://img.shields.io/badge/sync-every_30_min-10b981?style=flat-square)]("
+      "url": "https://img.shields.io/badge/updated-2026--12--19_23:02_UTC-informational"
+    },
+    {
+      "source_id": "b1b9b7d39d770b04afe38129b9e91a57adbc6a42cbf943794b16620fa3100a9f",
+      "kind": "page",
+      "url": "https://img.shields.io/badge/verified-25817-blue"
     },
     {
       "source_id": "82509181c22b810a21089df444044f743121a27fd92ac7d4763dfa01efdcf06d",
@@ -3303,14 +2988,59 @@
       "url": "https://manual.nssurge.com/getting-started/quick-start.html"
     },
     {
+      "source_id": "e84f4b745a466391647b8dbd7359b00427ca94fcbec51f8faf7f90978e6c3d47",
+      "kind": "page",
+      "url": "https://my-vpn.click"
+    },
+    {
+      "source_id": "aa646cd754c1e93014cbb62a9fa210950e4a2ee70528f1f8d60f47b912ca9971",
+      "kind": "page",
+      "url": "https://my-vpn.click/)**"
+    },
+    {
       "source_id": "05b5e73dc18c77f697455a8a7f84c7b13cca56164b7932534593950adfb3657e",
       "kind": "page",
       "url": "https://nssurge.com/"
     },
     {
-      "source_id": "74fcd59b10fb8d69746fda5f989d0b8d9edd3614e8ddbc17f6d80883533442f0",
+      "source_id": "61bfaa4c80ff6ead7b6c5a44e52ea8136115c0831a1fc70e9982d4ed6f7e9121",
       "kind": "page",
-      "url": "https://play.google.com/store/apps/details?id=llc.itdev.incy"
+      "url": "https://paste.armbian.com/alonobazipakoraq"
+    },
+    {
+      "source_id": "58d64622cb137558e7de051af7d188738a002807e8ac410e7f4b627fef2f1f99",
+      "kind": "page",
+      "url": "https://paste.gg/p/anonymous/c7b93f4fcda8402595f5849e16dec7a8"
+    },
+    {
+      "source_id": "184a8b363356833921dd7f7b4ee93a4153cab0920b00bf1dd64ec70865e24172",
+      "kind": "page",
+      "url": "https://pekpik.com/download/"
+    },
+    {
+      "source_id": "7726efd7536f8c52f15d92e545cfb69ee0ffae2333bae2647170ff6ef0289bdb",
+      "kind": "page",
+      "url": "https://pekpik.com/download/android/"
+    },
+    {
+      "source_id": "d3b3bd109c37a0d4041e18e6f9e6f25d7680e32e9e7e434289b86e3ba103cf8f",
+      "kind": "page",
+      "url": "https://pekpik.com/download/iphone/"
+    },
+    {
+      "source_id": "8c20356800a92522a044330cd499c09ef255d1e6278229c634561ae618e7b1ba",
+      "kind": "page",
+      "url": "https://pekpik.com/download/mac/"
+    },
+    {
+      "source_id": "c953e5c60a8daa28ddf8174ce337593d941cda7f354ffe4035cfee8901441dcf",
+      "kind": "page",
+      "url": "https://pekpik.com/download/windows/"
+    },
+    {
+      "source_id": "e4037c95da3e9f1cdad8b33724152ba6a8ab25b4d11454d4ed75f60413f69d6f",
+      "kind": "page",
+      "url": "https://play.google.com/store/apps/details?id=com.megav.secure&referrer=utm_source%3Dgithub%26utm_medium%3Drepo_readme%26utm_campaign%3Dmegav_public_en"
     },
     {
       "source_id": "1379eece31f1e998d2930b17e5623bdb185c1b579cf17b4050d36f07cca78b29",
@@ -3343,29 +3073,49 @@
       "url": "https://t.me/shadowrocket_android_master"
     },
     {
-      "source_id": "2c43157e5f789a5f671aa67b826d99c07f8ec57ac0acf8df5f1ad01addc9f7fe",
+      "source_id": "be6ba6616897ff5ec7eb630c450c4f957ef1100587f41ff2264c5ffd8c6e22e7",
       "kind": "page",
-      "url": "https://testflight.apple.com/join/dFw66h3a"
+      "url": "https://t.me/vpnsmega)**"
     },
     {
-      "source_id": "5c3b1b6e9ffae6d79f13b1d50bc882c19c197756fe8b688b7d46651948732b22",
+      "source_id": "13b7c067462defa324faf64847dd6a414179ad00e33e5ec05b0475a70112f243",
       "kind": "page",
-      "url": "https://v-p-n.trade/blog/happ-ne-dostupen-v-app-store-i-google-play-chto-delat/"
+      "url": "https://t.me/vpnsmegabot?start=gh_promo)**"
     },
     {
-      "source_id": "548d3eed64d01c32da7e9a2d1108f5865de90ca434f2a7c758a6c0f76f423b89",
+      "source_id": "3879105d6cdd4b298ca62fe19ae732ec851e4a2a07300a1b57b5b370c0aec0d5",
       "kind": "page",
-      "url": "https://v-p-n.trade/blog/incy-ne-dostupen-v-app-store-rossiya-kak-ustanovit/"
+      "url": "https://telegra.ph/Skachat-mega-vpn-mega-vpn-na-iPhone-Android-i-PK--100-serverov-besplatno-19122026-12-19"
     },
     {
-      "source_id": "c346037dadbe02b8ab84d33b972ebb175314e7668f1500d23586f167a64ae862",
+      "source_id": "a1daad3550b2147dfd43034d05cf565cc7314f5cd4716bc86c3b96a18aa5446e",
       "kind": "page",
-      "url": "https://v-p-n.trade/blog/smena-regiona-app-store-kazahstan-belarus-iphone/"
+      "url": "https://telegra.ph/mega-vpn-mega-vpn--Oficialnyj-Telegram-bot-vpnsmegabot-i-rabochie-klyuchi-VLESS-19122026-12-19"
     },
     {
-      "source_id": "f482be184a08d0e8556528f302021dbdd7aad83a137eeff3891ae52565ba84a8",
+      "source_id": "f9415f76240947f84c90aeca9e7eed56fd84779169528b35cdd3396395aae838",
       "kind": "page",
-      "url": "https://v-p-n.trade/blog/uxway-novoe-prilozhenie-vless-dlya-iphone-ios-obzor-i-nastrojka/"
+      "url": "https://telegra.ph/mega-vpn-mega-vpn-v-Telegram--Besplatnaya-podpiska-Happ-i-Hiddify-17122026-12-17"
+    },
+    {
+      "source_id": "9c116aeb2f2a115afc0309f397a9d6fa1c6d4ff0161d53215c0958db6cfbd472",
+      "kind": "page",
+      "url": "https://telegra.ph/mega-vpn-mega-vpn-v-Telegram--Besplatnaya-podpiska-Happ-i-Hiddify-18122026-12-18"
+    },
+    {
+      "source_id": "49b060ca56d350f6dce1db8a32a61afa3e29d3cf67ba035a8ab922062830672b",
+      "kind": "page",
+      "url": "https://telegra.ph/mega-vpn-vpnsmegabot-Rabochie-klyuchi-VLESS-Reality-i-obhod-Belyh-Spiskov-17122026-12-17"
+    },
+    {
+      "source_id": "bc9e9fbe34eba3eff3cf21b47490ab05515917430fcf2dd24322a41995e01ff4",
+      "kind": "page",
+      "url": "https://telegra.ph/mega-vpn-vpnsmegabot-Rabochie-klyuchi-VLESS-Reality-i-obhod-Belyh-Spiskov-18122026-12-18"
+    },
+    {
+      "source_id": "59744f5fb5d90ea4de5150a0afd57c7492f71dd9a6e328c07da89d502dabced1",
+      "kind": "page",
+      "url": "https://www.cloudflare.com/cdn-cgi/trace`"
     },
     {
       "source_id": "caafec0e507cb7fe594724500d5ed74a9df092fd4f72581ecbf89499e1fcab89",
