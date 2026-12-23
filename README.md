@@ -359,6 +359,12 @@ Actions 现在分成两道门：
 
 当前没有正式池出口基线时，工作流只执行出口实测与地区统计，跳过应用/DNS 深测，正式池保持空并等待地区确认。查看 `cloud_robot_report.json` 后，可在仓库 Actions Variables 设置 `SMARTSUB_ALLOWED_REGIONS`，例如 `US,Europe`。统计和筛选均依据实测出口国家，不读取节点名称标签。
 
+### 真实出口质量验证（v2）
+
+`scripts/realworld_quality.py` 为每个候选用独立 Mihomo 进程和端口做真实流量验证，TCP 连通或本地端口监听本身不算通过。报告分别记录入口与出口、声明与实际地区（match/mismatch/unknown）、出口类型（仅当有明确证据时标记住宅/数据中心/CDN，否则 unknown）、DNS 路径与 resolver-echo 泄漏检查、直连绕过哨兵、IPv4/IPv6 独立出口、应用探测（保留 401/302，区分超时/拒绝/TLS/地区限制/服务故障）以及可解释的六维评分。
+
+结果分类为 `fully_verified`、`proxy_usable_with_unknown_info`、`proxy_usable_with_restricted_services`、`verification_failed`、`insufficient_sample`；单个应用失败不会直接丢弃节点。可配置并发与总/单节点时间预算，日志只保存脱敏内容。详细规则见 [Cloud Robot 说明](docs/CLOUD_ROBOT.md)。
+
 ## 🤖 GitHub Actions 自动化
 
 本项目完全支持 GitHub Actions，实现自动化抓取：

@@ -32,6 +32,8 @@ on:
       - "tests/test_source_provenance.py"
       - "scripts/generate_mihomo_config.py"
       - "scripts/identity.py"
+      - "scripts/realworld_quality.py"
+      - "tests/test_realworld_quality.py"
   workflow_dispatch:
     inputs:
       run_mode:
@@ -349,6 +351,9 @@ jobs:
             --mihomo ./mihomo \
             --max-candidates 40 \
             --timeout 6 \
+            --concurrency 4 \
+            --total-budget 1500 \
+            --node-budget 90 \
             --output-yaml "$STAGING_DIR/realworld.yaml" \
             --output-uris "$STAGING_DIR/realworld.txt" \
             --report "$STAGING_DIR/realworld_report.json"
@@ -456,11 +461,17 @@ jobs:
               failures = summary.get("mihomo_failure_reasons", {})
               f.write(f"- Mihomo probe failure categories: **{failures or 'none'}**\n")
               f.write(f"- Required consecutive passing days: **{policy.get('required_consecutive_days', 'not completed')}**\n")
-              f.write("- App probes: ChatGPT / Gemini / Roblox / Claude.ai / Anthropic.com\n")
+              f.write("- Cloud Robot strict admission app probes: ChatGPT / Gemini / Roblox\n")
+              f.write("- Real-world candidate app probes: ChatGPT / Gemini / Roblox / Claude.ai / Anthropic.com\n")
               if os.getenv("REALWORLD_OUTCOME") == "success" and Path("realworld_quality_report.json").is_file():
                   real = json.loads(Path("realworld_quality_report.json").read_text(encoding="utf-8"))
                   rs = real.get("summary", {})
-                  f.write(f"- Real-world tested: **{rs.get('candidates_tested', 0)}**; all app + DNS pass: **{rs.get('passed', 0)}**\n")
+                  f.write(f"- Real-world tested: **{rs.get('candidates_tested', 0)}**; usable: **{rs.get('usable', 0)}**; "
+                          f"fully verified: **{rs.get('fully_verified', rs.get('passed', 0))}**\n")
+                  f.write(f"- Real-world tunnel established: **{rs.get('tunnel_established', 0)}**; "
+                          f"exit-IP success: **{rs.get('exit_ip_success', 0)}**\n")
+                  f.write(f"- Real-world categories: `{rs.get('category_counts', {})}`\n")
+                  f.write(f"- Failure reasons by stage: `{rs.get('failure_reasons_by_stage', {})}`\n")
                   f.write("- IP intelligence is informational; WebRTC is not inferred from curl\n")
           PY
           else

@@ -26,16 +26,27 @@ GitHub-hosted runners test from their own network locations. Results describe re
 ## Tests
 Run: python -m unittest discover -s tests -p "test_cloud_robot.py"
 
-## Real-world usability standard (v1)
-The provisional user-facing pool is now screened by `scripts/realworld_quality.py` before publication. A candidate must pass all of these through its own isolated Mihomo process:
-- ChatGPT, Gemini, Roblox, Claude.ai, and Anthropic.com HTTP access probes (status and timing recorded separately).
-- Google connectivity bootstrap to prove the local Mihomo proxy path actually carries traffic.
-- DNS-over-HTTPS lookup of claude.ai through the proxy, with a non-empty answer.
-- Exit-IP lookup plus IP/network intelligence (country, ASN/organization, hosting/proxy/Tor/reputation fields when supplied). These are recorded as context and ranking signals, not hard rejection by themselves: free nodes are expected to be hosting/VPN egress.
+## Real-exit verification standard (v2)
 
-The raw parsed candidate pool is kept separately as `test_nodes_raw_candidates.txt/.yaml`; `test_nodes_provisional.txt/.yaml` now means candidates that passed the real-world app + proxy-DNS gate. The run tests up to 40 candidates per scheduled execution. Candidate, real-world, and strict-admission outputs are staged and promoted only after their validation succeeds; failed or skipped stages retain the last successfully published version. HTTP status, connect/TLS/total latency, and individual failures are included in `realworld_quality_report.json`.
+`scripts/realworld_quality.py` verifies every candidate through its own isolated, unique-port Mihomo process. TCP reachability or a listening local port is never accepted as proof that a proxy works: the tunnel must carry a real HTTPS request (Google `generate_204`, or an exit-IP provider lookup through the same tunnel).
 
-WebRTC UDP leakage is not certified by the headless curl runner. It must be tested in an actual browser/client; the report explicitly marks this as untested. DNS-over-HTTPS-through-proxy verifies the configured DNS path but is not a full browser DNS/WebRTC leak test.
+For each candidate the runner records:
+
+- **Tunnel/process lifecycle**: process start, listener observation (diagnostic only), HTTPS bootstrap, timeout/refusal/TLS/auth/disconnect classification, redacted log tail, and terminate/kill cleanup.
+- **Exit identity**: exit IP, country, ASN and network type measured through the tunnel; entry server is reported separately as `entry_identity.entry_ip` and is never called the exit IP. Two exit observations before and after app probes must match to bind application evidence to the exit IP. Missing fields are stored as `unknown`.
+- **Declared vs actual region**: the node label is only a hint (`declared_country`); `region.status` is `match`, `mismatch` or `unknown` against the measured exit country.
+- **Exit type**: residential / datacenter / cdn are emitted only when a provider gives an explicit network-type signal; conflicts or absent evidence remain `unknown`. ISP/org names alone are not used as classification evidence.
+- **DNS and path**: DNS A and AAAA queries through the per-node Mihomo DNS listener (with `respect-rules`) plus explicit DoH A/AAAA through the proxy; a resolver-echo comparison (`whoami.akamai.net`) with the direct runner resolver reports `no_leak_observed`, `leak_suspected` or `unknown`. A local loopback sentinel request through the proxy detects direct/proxy-rule bypass.
+- **IPv4/IPv6**: independent exit-IP probes via IPv4-only and IPv6-only endpoints through the same tunnel; one family being unavailable is recorded without inventing the other.
+- **Apps**: ChatGPT, Gemini, Roblox, Claude.ai and Anthropic.com are probed separately. Redirects are not followed so 401/302 remain visible; timeout, connection refusal, TLS failure, HTTP 403/451 access restriction, 429 rate limit and 5xx service outage are distinguished. One failing service does not discard a working node.
+
+Scoring is explainable: `score.total` sums six reported dimensions (tunnel, exit identity, region, DNS/path, apps, latency/stability/failure counts), each with its own `reasons`. The result category is one of `fully_verified`, `proxy_usable_with_unknown_info`, `proxy_usable_with_restricted_services`, `verification_failed`, or `insufficient_sample`; it is derived from evidence, not from the score alone. The report also records candidates tested, input TCP-prescreen count (explicitly not a tunnel proof), process starts, listener observations, tunnel established, exit-IP success, failure reasons by stage, category counts and elapsed time.
+
+`test_nodes_provisional.txt/.yaml` contains usable candidates (the first three categories). Strict Cloud Robot admission in `cloud_robot.py` still requires all three core apps plus stable exit identity across consecutive UTC days before a node can become formal. `test_nodes_raw_candidates.txt/.yaml` remains the validated raw parsed pool.
+
+The run tests up to 40 candidates per scheduled execution with configurable concurrency and wall-clock budgets (`--concurrency`, `--total-budget`, `--node-budget`). Candidate, real-world, and strict-admission outputs are staged and promoted only after their validation succeeds; failed or skipped stages retain the last successfully published version. HTTP status, connect/TLS/total latency, and individual failures are included in `realworld_quality_report.json`.
+
+WebRTC UDP leakage is not certified by the headless curl runner. It must be tested in an actual browser/client; the report explicitly marks this as untested. The resolver-echo comparison is a path check for the tested runner, not a full browser DNS/WebRTC leak certification.
 
 
 ## Scheduling and failure retention
