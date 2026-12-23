@@ -1028,6 +1028,12 @@ def probe_candidate(candidate, mihomo, port, dns_port, timeout, deadline=None):
                         pass
                     time_left = wait_deadline - time.monotonic()
                     if time_left <= 0.5:
+                        # Do not start a curl probe when less than its minimum
+                        # useful window remains. If the shared/per-node deadline
+                        # is the limiting wait, this is budget exhaustion rather
+                        # than an ordinary tunnel failure.
+                        if wait_deadline == deadline:
+                            result["budget_exhausted"] = True
                         break
                     remaining = max(0.5, min(float(timeout), time_left))
                     probe = curl(local_proxy, BOOTSTRAP_URL, remaining)
