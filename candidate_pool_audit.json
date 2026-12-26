@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "candidate_pool_lines": 150,
+  "candidates_audited": 150,
+  "protocols": {
+    "vless": 150
+  },
+  "transports": {
+    "ws": 139,
+    "tcp": 2,
+    "grpc": 8,
+    "xhttp": 1
+  },
+  "security": {
+    "none": 16,
+    "tls": 134
+  },
+  "unique_endpoint_count": 150,
+  "duplicate_endpoint_groups": 0,
+  "duplicate_extra_count": 0,
+  "parse_errors": 0
+}

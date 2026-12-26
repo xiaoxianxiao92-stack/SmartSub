@@ -73,6 +73,19 @@ class AzureExitExecutorTests(unittest.TestCase):
         self.assertEqual(summary["category"]["mihomo_probe_http_error"], 2)
         self.assertEqual(summary["upstream_error"]["upstream_tls_handshake_failure"], 1)
 
+    def test_http_and_websocket_failures_are_not_attributed_without_stage_evidence(self):
+        cases = (
+            ({"category": "mihomo_probe_http_error", "upstream_error": "upstream_connect_http_403"}, "upstream_http_403_unattributed"),
+            ({"category": "mihomo_probe_http_error", "upstream_error": "upstream_connect_http_500"}, "upstream_http_500_unattributed"),
+            ({"category": "mihomo_probe_http_error", "upstream_error": "upstream_connect_http_530"}, "upstream_http_530_unattributed"),
+            ({"category": "mihomo_probe_http_error", "upstream_error": "websocket_handshake_http_409"}, "websocket_handshake_rejected"),
+            ({"category": "mihomo_probe_http_error", "error_category": "timeout"}, "timeout_unattributed"),
+            ({"category": "mihomo_proxy_port_not_ready"}, "local_mihomo_listener_not_ready"),
+        )
+        for failure, expected in cases:
+            with self.subTest(expected=expected):
+                self.assertEqual(azure.classify_http_and_tunnel(failure), expected)
+
     def test_baseline_failure_is_unknown_not_candidate_evidence(self):
         with patch.object(azure, "utc_now", return_value="2026-12-26T00:00:00Z"), \
              patch("urllib.request.urlopen", side_effect=OSError("offline")):

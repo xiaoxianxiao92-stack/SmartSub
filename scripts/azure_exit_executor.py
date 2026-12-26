@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from identity import node_id, endpoint_id
+from candidate_diagnostics import classify_http_and_tunnel, summarize_diagnostics
 from realworld_quality import (
     APP_PROBES,
     PortAllocator,
@@ -64,6 +65,7 @@ def summarize_exit(row: dict) -> dict:
         "node_id": row.get("node_id"),
         "endpoint_id": row.get("endpoint_id"),
         "protocol": row.get("protocol"),
+        "transport": row.get("transport") or "unknown",
         "executor": "azure-proxy-id-01",
         "observed_at": utc_now(),
         "category": row.get("category"),
@@ -90,6 +92,7 @@ def summarize_exit(row: dict) -> dict:
             "error_category": failure.get("error_category"),
             "upstream_error": failure.get("upstream_error"),
             "return_code": failure.get("return_code"),
+            "diagnostic_class": classify_http_and_tunnel(failure),
         },
         "process_cleanup": (row.get("tunnel") or {}).get("process_cleanup") or {},
     }
@@ -145,6 +148,9 @@ def main(argv=None) -> int:
                                         total_budget=args.total_budget, timeout=args.timeout,
                                         mihomo=mihomo, port_allocator=allocator,
                                         node_budget=args.node_budget)
+    for candidate, row in zip(candidates, details):
+        row["protocol"] = candidate["protocol"]
+        row["transport"] = (candidate.get("proxy") or {}).get("network") or "tcp"
     evidence = [summarize_exit(row) for row in details]
     report = {
         "schema_version": 1,
@@ -161,6 +167,7 @@ def main(argv=None) -> int:
             "parse_errors": len(parse_errors),
         },
         "failure_summary": summarize_failures(evidence),
+        "diagnostic_summary": summarize_diagnostics(evidence),
         "results": evidence,
         "parse_errors": [safe_text(str(item), 240) for item in parse_errors[:100]],
     }
