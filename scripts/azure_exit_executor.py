@@ -59,9 +59,11 @@ def summarize_exit(row: dict) -> dict:
     stability = exit_identity.get("stability") or {}
     dns = row.get("dns") or {}
     apps = row.get("apps") or {}
+    failure = row.get("failure") or {}
     return {
         "node_id": row.get("node_id"),
         "endpoint_id": row.get("endpoint_id"),
+        "protocol": row.get("protocol"),
         "executor": "azure-proxy-id-01",
         "observed_at": utc_now(),
         "category": row.get("category"),
@@ -80,8 +82,34 @@ def summarize_exit(row: dict) -> dict:
         },
         "apps": {name: {k: app.get(k) for k in ("ok", "outcome", "status", "via_proxy")}
                  for name, app in apps.items()},
-        "failure": row.get("failure") or {},
+        "failure": {
+            "stage": failure.get("stage"),
+            "reason": failure.get("reason"),
+            "category": failure.get("category"),
+            "subreason": failure.get("subreason"),
+            "error_category": failure.get("error_category"),
+            "upstream_error": failure.get("upstream_error"),
+            "return_code": failure.get("return_code"),
+        },
         "process_cleanup": (row.get("tunnel") or {}).get("process_cleanup") or {},
+    }
+
+
+def summarize_failures(evidence: list[dict]) -> dict:
+    from collections import Counter
+    protocol = Counter(str(row.get("protocol") or "unknown") for row in evidence)
+    stage = Counter(str((row.get("failure") or {}).get("stage") or "unknown") for row in evidence)
+    reason = Counter(str((row.get("failure") or {}).get("reason") or "unknown") for row in evidence)
+    category = Counter(str((row.get("failure") or {}).get("category") or "unknown") for row in evidence)
+    error_category = Counter(str((row.get("failure") or {}).get("error_category") or "unknown") for row in evidence)
+    upstream = Counter(str((row.get("failure") or {}).get("upstream_error") or "unknown") for row in evidence)
+    return {
+        "protocol": dict(sorted(protocol.items(), key=lambda item: (-item[1], item[0]))),
+        "stage": dict(sorted(stage.items(), key=lambda item: (-item[1], item[0]))),
+        "reason": dict(sorted(reason.items(), key=lambda item: (-item[1], item[0]))),
+        "category": dict(sorted(category.items(), key=lambda item: (-item[1], item[0]))),
+        "error_category": dict(sorted(error_category.items(), key=lambda item: (-item[1], item[0]))),
+        "upstream_error": dict(sorted(upstream.items(), key=lambda item: (-item[1], item[0]))),
     }
 
 
@@ -132,6 +160,7 @@ def main(argv=None) -> int:
             "usable": sum(1 for row in evidence if row["usable"]),
             "parse_errors": len(parse_errors),
         },
+        "failure_summary": summarize_failures(evidence),
         "results": evidence,
         "parse_errors": [safe_text(str(item), 240) for item in parse_errors[:100]],
     }

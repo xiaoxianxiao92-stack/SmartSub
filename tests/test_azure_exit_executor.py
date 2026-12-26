@@ -56,6 +56,23 @@ class AzureExitExecutorTests(unittest.TestCase):
         self.assertIn("dns", evidence)
         self.assertIn("apps", evidence)
 
+    def test_failure_summary_preserves_protocol_and_upstream_category(self):
+        evidence = [{
+            "protocol": "vless",
+            "failure": {"stage": "tunnel", "reason": "mihomo_tunnel_egress_failed",
+                        "category": "mihomo_probe_http_error", "error_category": "tls_handshake_failed",
+                        "upstream_error": "upstream_tls_handshake_failure"},
+        }, {
+            "protocol": "trojan",
+            "failure": {"stage": "tunnel", "reason": "mihomo_tunnel_egress_failed",
+                        "category": "mihomo_probe_http_error", "error_category": "timeout",
+                        "upstream_error": "upstream_connect_http_403"},
+        }]
+        summary = azure.summarize_failures(evidence)
+        self.assertEqual(summary["protocol"], {"trojan": 1, "vless": 1})
+        self.assertEqual(summary["category"]["mihomo_probe_http_error"], 2)
+        self.assertEqual(summary["upstream_error"]["upstream_tls_handshake_failure"], 1)
+
     def test_baseline_failure_is_unknown_not_candidate_evidence(self):
         with patch.object(azure, "utc_now", return_value="2026-12-26T00:00:00Z"), \
              patch("urllib.request.urlopen", side_effect=OSError("offline")):
