@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Azure self-hosted executor contract for SmartSub candidate exit verification.
+
+This script is designed to run on the existing proxy-id-01 host. It accepts candidate
+URIs and emits redacted JSON evidence. It never receives or prints GitHub secrets.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import socket
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+import yaml
+
+from scripts.identity import node_id, endpoint_id
+from scripts.realworld_quality import (
+    APP_PROBES,
+    PortAllocator,
+    classify_app_probe,
+    lookup_exit_identity_via_proxy,
+    probe_candidate,
+    read_candidates,
+    run_verification,
+    safe_text,
+)
+
+
+def utc_now() -> str:
+    import datetime as dt
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+
+def direct_baseline(timeout: float = 5.0) -> dict:
+    """Measure Azure host egress only as a baseline, never as candidate egress."""
+    env = {k: v for k, v in os.environ.items() if k.lower() not in ("http_proxy", "https_proxy", "all_proxy", "no_proxy")}
+    try:
+        import urllib.request
+        request = urllib.request.Request("https://api.ipify.org?format=json", headers={"User-Agent": "SmartSub-Azure-Baseline/1.0"})
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            payload = json.loads(response.read().decode("utf-8")[:4096])
+        return {"status": "observed", "exit_ip": payload.get("ip"), "observed_at": utc_now()}
+    except Exception as exc:
+        return {"status": "unknown", "exit_ip": None, "error_category": "baseline_probe_failed",
+                "error_type": type(exc).__name__, "observed_at": utc_now()}
+
+
+def summarize_exit(row: dict) -> dict:
+    exit_identity = row.get("exit_identity") or {}
+    stability = exit_identity.get("stability") or {}
+    dns = row.get("dns") or {}
+    apps = row.get("apps") or {}
+    return {
+        "node_id": row.get("node_id"),
+        "endpoint_id": row.get("endpoint_id"),
+        "executor": "azure-proxy-id-01",
+        "observed_at": utc_now(),
+        "category": row.get("category"),
+        "usable": bool(row.get("usable")),
+        "passed": bool(row.get("passed")),
+        "exit_ip": exit_identity.get("exit_ip"),
+        "exit_country": exit_identity.get("exit_country"),
+        "exit_country_name": exit_identity.get("exit_country_name"),
+        "exit_asn": exit_identity.get("exit_asn"),
+        "exit_type": exit_identity.get("exit_type"),
+        "exit_stability": stability,
+        "dns": {
+            "status": dns.get("status"),
+            "path_ok": dns.get("path_ok"),
+            "leak": (dns.get("leak") or {}).get("status")
+        },
+        "apps": {name: {k: app.get(k) for k in ("ok", "outcome", "status", "via_proxy")}
+                 for name, app in apps.items()},
+        "failure": row.get("failure") or {},
+        "process_cleanup": (row.get("tunnel") or {}).get("process_cleanup") or {},
+    }
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Run SmartSub real-exit verification on Azure proxy-id-01")
+    parser.add_argument("--input", required=True)
+    parser.add_argument("--mihomo", required=True)
+    parser.add_argument("--max-candidates", type=int, default=40)
+    parser.add_argument("--timeout", type=float, default=6.0)
+    parser.add_argument("--concurrency", type=int, default=2)
+    parser.add_argument("--total-budget", type=float, default=1500.0)
+    parser.add_argument("--node-budget", type=float, default=90.0)
+    parser.add_argument("--output-report", default="azure_exit_report.json")
+    args = parser.parse_args(argv)
+
+    if args.concurrency < 1 or args.max_candidates < 1:
+        raise SystemExit("invalid concurrency or max-candidates")
+
+    candidates, parse_errors = read_candidates(args.input, args.max_candidates)
+    if not candidates:
+        raise SystemExit(f"No candidates parsed: {len(parse_errors)}")
+
+    mihomo = Path(args.mihomo).resolve()
+    if not mihomo.is_file():
+        raise SystemExit("Mihomo binary not found")
+
+    allocator = PortAllocator(18890)
+
+    def worker(candidate, port, dns_port, deadline):
+        return probe_candidate(candidate, mihomo, port, dns_port, args.timeout, deadline)
+
+    details, elapsed = run_verification(candidates, worker, concurrency=args.concurrency,
+                                        total_budget=args.total_budget, timeout=args.timeout,
+                                        mihomo=mihomo, port_allocator=allocator,
+                                        node_budget=args.node_budget)
+    evidence = [summarize_exit(row) for row in details]
+    report = {
+        "schema_version": 1,
+        "executor": "azure-proxy-id-01",
+        "generated_at": utc_now(),
+        "elapsed_seconds": elapsed,
+        "baseline": direct_baseline(),
+        "summary": {
+            "candidates_available": len(candidates) + len(parse_errors),
+            "candidates_selected": len(candidates),
+            "candidates_tested": sum(1 for row in details if row.get("attempted", True)),
+            "fully_verified": sum(1 for row in details if row.get("category") == "fully_verified"),
+            "usable": sum(1 for row in evidence if row["usable"]),
+            "parse_errors": len(parse_errors),
+        },
+        "results": evidence,
+        "parse_errors": [safe_text(str(item), 240) for item in parse_errors[:100]],
+    }
+    Path(args.output_report).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"executor": "azure-proxy-id-01", "tested": report["summary"]["candidates_tested"],
+                      "usable": report["summary"]["usable"],
+                      "fully_verified": report["summary"]["fully_verified"]}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

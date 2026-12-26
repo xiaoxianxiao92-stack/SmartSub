@@ -1,0 +1,118 @@
+name: SmartSub Azure Exit Verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_candidates:
+        description: Maximum candidate nodes to verify
+        required: false
+        default: "40"
+        type: choice
+        options: ["20", "40", "100"]
+  schedule:
+    - cron: "27 21 * * *"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: smartsub-azure-exit-publish
+  cancel-in-progress: false
+
+jobs:
+  azure-exit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check Azure SSH secrets
+        env:
+          AZURE_SSH_HOST: ${{ secrets.AZURE_SSH_HOST }}
+          AZURE_SSH_USER: ${{ secrets.AZURE_SSH_USER }}
+          AZURE_SSH_KEY: ${{ secrets.AZURE_SSH_KEY }}
+        run: |
+          test -n "$AZURE_SSH_HOST" || { echo '::error::Missing AZURE_SSH_HOST'; exit 1; }
+          test -n "$AZURE_SSH_USER" || { echo '::error::Missing AZURE_SSH_USER'; exit 1; }
+          test -n "$AZURE_SSH_KEY" || { echo '::error::Missing AZURE_SSH_KEY'; exit 1; }
+
+      - name: Prepare SSH key
+        env:
+          AZURE_SSH_KEY: ${{ secrets.AZURE_SSH_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$AZURE_SSH_KEY" > "$RUNNER_TEMP/azure_ed25519"
+          chmod 600 "$RUNNER_TEMP/azure_ed25519"
+          ssh-keygen -y -f "$RUNNER_TEMP/azure_ed25519" >/dev/null
+
+      - name: Verify host and baseline
+        env:
+          AZURE_SSH_HOST: ${{ secrets.AZURE_SSH_HOST }}
+          AZURE_SSH_USER: ${{ secrets.AZURE_SSH_USER }}
+        run: |
+          ssh-keyscan -T 8 -H "$AZURE_SSH_HOST" >> "$RUNNER_TEMP/known_hosts"
+          ssh -i "$RUNNER_TEMP/azure_ed25519" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" -o ConnectTimeout=12 "$AZURE_SSH_USER@$AZURE_SSH_HOST" \
+            'set -e; test "$(hostname)" = proxy-id-01; python3 --version; test -x /usr/local/bin/mihomo || test -x /opt/mihomo/mihomo || test -x "$HOME/mihomo"'
+
+      - name: Upload executor and candidates
+        env:
+          AZURE_SSH_HOST: ${{ secrets.AZURE_SSH_HOST }}
+          AZURE_SSH_USER: ${{ secrets.AZURE_SSH_USER }}
+        run: |
+          ssh -i "$RUNNER_TEMP/azure_ed25519" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" "$AZURE_SSH_USER@$AZURE_SSH_HOST" 'mkdir -p ~/smartsub-azure-run/scripts ~/smartsub-azure-run/sub'
+          scp -i "$RUNNER_TEMP/azure_ed25519" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" \
+            scripts/azure_exit_executor.py scripts/realworld_quality.py scripts/identity.py \
+            "$AZURE_SSH_USER@$AZURE_SSH_HOST:smartsub-azure-run/scripts/"
+          scp -i "$RUNNER_TEMP/azure_ed25519" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" \
+            sub/high_quality_nodes.txt \
+            "$AZURE_SSH_USER@$AZURE_SSH_HOST:smartsub-azure-run/sub/high_quality_nodes.txt"
+
+      - name: Run Azure exit verification
+        env:
+          AZURE_SSH_HOST: ${{ secrets.AZURE_SSH_HOST }}
+          AZURE_SSH_USER: ${{ secrets.AZURE_SSH_USER }}
+          MAX_CANDIDATES: ${{ inputs.max_candidates || '40' }}
+        run: |
+          ssh -i "$RUNNER_TEMP/azure_ed25519" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" -o ConnectTimeout=20 "$AZURE_SSH_USER@$AZURE_SSH_HOST" \
+            "cd \$HOME/smartsub-azure-run && MIHOMO=\$(test -x /usr/local/bin/mihomo && echo /usr/local/bin/mihomo || test -x /opt/mihomo/mihomo && echo /opt/mihomo/mihomo || echo \$HOME/mihomo); test -x \"\$MIHOMO\" && python3 scripts/azure_exit_executor.py --input sub/high_quality_nodes.txt --mihomo \"\$MIHOMO\" --max-candidates \"$MAX_CANDIDATES\" --timeout 8 --concurrency 2 --total-budget 1500 --node-budget 90 --output-report azure_exit_report.json"
+
+      - name: Download Azure evidence
+        env:
+          AZURE_SSH_HOST: ${{ secrets.AZURE_SSH_HOST }}
+          AZURE_SSH_USER: ${{ secrets.AZURE_SSH_USER }}
+        run: |
+          scp -i "$RUNNER_TEMP/azure_ed25519" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" \
+            "$AZURE_SSH_USER@$AZURE_SSH_HOST:$HOME/smartsub-azure-run/azure_exit_report.json" azure_exit_report.json
+          test -s azure_exit_report.json
+
+      - name: Validate Azure evidence before formal admission
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("azure_exit_report.json").read_text(encoding="utf-8"))
+          if report.get("executor") != "azure-proxy-id-01":
+              raise SystemExit("Azure executor identity mismatch")
+          for result in report.get("results", []):
+              if result.get("exit_ip") == report.get("baseline", {}).get("exit_ip"):
+                  raise SystemExit("Candidate exit IP matches Azure baseline; evidence rejected")
+          print("Azure evidence schema and baseline separation validated")
+          PY
+
+      - name: Upload Azure evidence artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: smartsub-azure-exit-${{ github.run_id }}
+          path: azure_exit_report.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Cleanup remote staging files
+        if: always()
+        env:
+          AZURE_SSH_HOST: ${{ secrets.AZURE_SSH_HOST }}
+          AZURE_SSH_USER: ${{ secrets.AZURE_SSH_USER }}
+        run: |
+          ssh -i "$RUNNER_TEMP/azure_ed25519" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" -o ConnectTimeout=8 "$AZURE_SSH_USER@$AZURE_SSH_HOST" 'rm -rf "$HOME/smartsub-azure-run"' || true
