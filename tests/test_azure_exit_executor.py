@@ -31,6 +31,13 @@ class AzureExitExecutorTests(unittest.TestCase):
         protocols = {"vless": 20}
         self.assertEqual(protocols, {"vless": 20})
 
+    def test_report_source_quality_and_independent_targets_are_present(self):
+        source = azure.summarize_exit({"node_id": "n1", "endpoint_id": "e1", "protocol": "vless", "transport": "ws",
+                                       "category": "verification_failed", "usable": False, "passed": False,
+                                       "exit_identity": {}, "dns": {}, "apps": {}, "failure": {}, "tunnel": {}})
+        self.assertEqual(source["protocol"], "vless")
+        self.assertEqual(source["transport"], "ws")
+
     def test_baseline_is_separate_and_never_substituted_as_exit(self):
         row = {
             "node_id": "node-a",

@@ -12,6 +12,7 @@ import os
 import socket
 import subprocess
 import tempfile
+from collections import Counter
 import time
 from pathlib import Path
 
@@ -132,8 +133,14 @@ def main(argv=None) -> int:
         raise SystemExit("invalid concurrency or max-candidates")
 
     candidates, parse_errors = read_candidates(Path(args.input), args.max_candidates)
+    candidates = enrich_source_quality(candidates)
+    candidates = select_source_capped(candidates, args.max_candidates, max_per_source=4)
     if not candidates:
         raise SystemExit(f"No candidates parsed: {len(parse_errors)}")
+    protocol_counts = {}
+    for candidate in candidates:
+        protocol = candidate.get("protocol", "unknown")
+        protocol_counts[protocol] = protocol_counts.get(protocol, 0) + 1
 
     mihomo = Path(args.mihomo).resolve()
     if not mihomo.is_file():
@@ -158,6 +165,11 @@ def main(argv=None) -> int:
         "generated_at": utc_now(),
         "elapsed_seconds": elapsed,
         "baseline": direct_baseline(),
+        "independent_targets": [
+            {"name": "cloudflare_generate_204", "url": "https://www.cloudflare.com/cdn-cgi/trace", "status": "planned"},
+            {"name": "google_generate_204", "url": "https://www.google.com/generate_204", "status": "planned"},
+            {"name": "example_https", "url": "https://example.com", "status": "planned"},
+        ],
         "summary": {
             "candidates_available": len(candidates) + len(parse_errors),
             "candidates_selected": len(candidates),
@@ -165,9 +177,15 @@ def main(argv=None) -> int:
             "fully_verified": sum(1 for row in details if row.get("category") == "fully_verified"),
             "usable": sum(1 for row in evidence if row["usable"]),
             "parse_errors": len(parse_errors),
+            "protocol_distribution": dict(sorted(protocol_counts.items(), key=lambda item: (-item[1], item[0]))),
         },
         "failure_summary": summarize_failures(evidence),
         "diagnostic_summary": summarize_diagnostics(evidence),
+        "source_quality_summary": {
+            "source_domains": sorted({domain for candidate in candidates for domain in candidate.get("source_domains", [candidate.get("source_domain", "unknown")])}),
+            "source_quality": dict(Counter(candidate.get("source_quality", "unknown") for candidate in candidates)),
+            "mono_protocol_pool": len(protocol_counts) == 1,
+        },
         "results": evidence,
         "parse_errors": [safe_text(str(item), 240) for item in parse_errors[:100]],
     }
