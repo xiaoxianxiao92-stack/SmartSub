@@ -51,7 +51,18 @@ class LegacyCompatibilityTests(unittest.TestCase):
             {"country": "JP", "protocol": "ss", "name": "jp1"},
         ]
         selected = rq.select_diverse(candidates, 3)
-        self.assertEqual([x["country"] for x in selected], ["US", "DE", "JP"])
+        self.assertEqual([x["country"] for x in selected], ["US", "US", "DE"])
+
+    def test_protocol_sampling_round_robins_before_filling_one_protocol(self):
+        candidates = (
+            [{"country": "US", "protocol": "vless", "name": f"v{i}"} for i in range(20)]
+            + [{"country": "US", "protocol": "trojan", "name": f"t{i}"} for i in range(4)]
+        )
+        selected = rq.select_diverse(candidates, 8)
+        protocols = [x["protocol"] for x in selected]
+        self.assertEqual(protocols[:2], ["trojan", "vless"])
+        self.assertLess(protocols.count("vless"), 8)
+        self.assertGreaterEqual(protocols.count("trojan"), 1)
 
     def test_find_ip_nested_summary(self):
         self.assertEqual(rq.find_ip({"data": {"ip": "136.0.7.212"}}), "136.0.7.212")
