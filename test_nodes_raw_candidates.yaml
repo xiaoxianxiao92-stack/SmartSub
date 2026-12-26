@@ -6,90 +6,652 @@ ipv6: false
 proxies:
 - name: 🇺🇸 US Vless 1
   type: vless
-  server: 135.84.64.10
+  server: 146.75.57.111
+  port: 443
+  uuid: 0632a4e7-d55a-4d17-a47b-9958b471be90
+  udp: true
+  encryption: none
+  tls: true
+  servername: cdn.akamai.steamstatic.com
+  skip-cert-verify: false
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  network: xhttp
+- name: 🇺🇸 US Vless 100
+  type: vless
+  server: 104.17.120.151
   port: 80
-  uuid: 59860b15-b2d9-47f9-9b92-81bd1639fcc5
+  uuid: 435bda4c-fe5e-42c9-a3ad-15334943b38a
   udp: true
   encryption: none
   network: ws
   ws-opts:
-    path: /Telegram🇨🇳@@pgkj666/?ed=2560
+    path: /
     headers:
-      Host: 23-lsjfjwiposkfls.hc2021.cfd
-- name: 🇺🇸 US Vless 10
+      Host: us3.rtacg.com
+- name: 🇺🇸 US Vless 101
   type: vless
-  server: 172.67.192.148
+  server: 172.66.47.150
   port: 443
   uuid: 89b3cbba-e6ac-485a-9481-976a0415eab9
   udp: true
   encryption: none
   tls: true
-  servername: ppaL03.KHaLeD-JackIe.WorkERs.DEV
+  servername: MabdI.PAGeS.DEv
   network: ws
   ws-opts:
-    path: /
+    path: /9...
     headers:
-      Host: pPaL03.KHAl...
-- name: 🇺🇸 US Vless 100
+      Host: MABdi.pagEs.Dev
+- name: 🇺🇸 US Vless 106
   type: vless
-  server: 104.26.12.31
-  port: 8080
-  uuid: 3e06b1db-2efb-446e-ba2d-68850dfd2f9d
-  udp: true
-  tls: true
-  servername: bdfba-cool-tree-b580.v8fz4kbv.workers.dev
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: bdfba-cool-tree-b580.v8fz4kbv.workers.dev
-- name: 🇺🇸 US Vless 101
-  type: vless
-  server: 172.66.44.110
+  server: 172.67.166.217
   port: 443
-  uuid: 4e60aba1-5ea1-4b70-a4ad-705ee0a0e598
+  uuid: 45c3ceef-af58-45ba-83e9-6fad74dbb663
   udp: true
   encryption: none
   tls: true
-  servername: BIa-Daily-coNfIGS.pagEs.dEv
+  servername: ivz693ye8o0LMp70Bd7vR407BWM2ib8R.kIciGE4119.woRKERs.dEv
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /NBuFH5KdNl08Dm06
+    headers:
+      Host: ivz693ye8o0LMp70Bd7vR407BWM2ib8R.kIciGE4119.woRKERs.dEv
+- name: 🇺🇸 US Vless 107
+  type: vless
+  server: 69.84.182.109
+  port: 443
+  uuid: 48198295-b7ba-4b5c-8d85-085d55a6c869
+  udp: true
+  encryption: none
+  tls: true
+  servername: xin033.ylks.link
+  network: ws
+  ws-opts:
+    path: /blue
+- name: 🇺🇸 US Vless 109
+  type: vless
+  server: 104.24.196.20
+  port: 8880
+  uuid: 33e40275-fcaf-4d97-a4e6-095fb97c0968
+  udp: true
+  encryption: none
+  network: httpupgrade
+- name: 🇺🇸 US Vless 11
+  type: vless
+  server: 104.18.20.135
+  port: 2053
+  uuid: ff48d680-490f-42f2-8c07-6bf738862bcc
+  udp: true
+  encryption: none
+  tls: true
+  servername: Pages.dev
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /BSFGAkbXJJBj3p83/MTg4LjI0NS4xNDQuMTc4?ed=2560
+    headers:
+      Host: 342647820-000291.pages.dev
+- name: 🇺🇸 US Vless 111
+  type: vless
+  server: 104.16.75.207
+  port: 443
+  uuid: 04d630b3-4b8d-422d-b53c-99addcb13191
+  udp: true
+- name: 🇺🇸 US Vless 112
+  type: vless
+  server: 104.24.13.124
+  port: 2087
+  uuid: d7f943df-d885-4589-93e6-da8b1b2bbde2
+  udp: true
+  encryption: none
+  tls: true
+  servername: hi.univermap.site
+  client-fingerprint: random
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: hi.univermap.site
+- name: 🇺🇸 US Vless 114
+  type: vless
+  server: 172.67.172.214
+  port: 80
+  uuid: 64543a64-0d50-434c-8924-5fc6b3022f79
+  udp: true
+  encryption: none
+  network: ws
+  ws-opts:
+    path: /backup
+    headers:
+      Host: QS8EQM.SPamDEtEcToR.wOrlD
+- name: 🇺🇸 US Vless 115
+  type: vless
+  server: 172.67.212.14
+  port: 443
+  uuid: a90c264d-3853-4eef-9a3d-628b2d02d15e
+  udp: true
+  packet-encoding: xudp
+  tls: true
+  servername: 0-m19.souTH-AFRiCA-oNlInE.Ccwu.cc
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /CjBjB9sn5pCvaSwScc
+    headers:
+      Host: 0-M19.SoUtH-afrICA-ONline.CcWu.CC
+- name: 🇺🇸 US Vless 116
+  type: vless
+  server: 104.18.26.94
+  port: 80
+  uuid: 499ee245-f954-4d41-9943-4e85666b7414
+  udp: true
+  encryption: none
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: esetsecuritylicense.mybdgpd.workers.dev
+- name: 🇺🇸 US Vless 119
+  type: vless
+  server: 104.21.58.226
+  port: 443
+  uuid: 1ea40d23-e223-4be9-a830-036c9740b830
+  udp: true
+  encryption: none
+  tls: true
+  servername: mamadtatardo442.my442vpn442.workers.dev
+  client-fingerprint: randomized
+  network: ws
+  ws-opts:
+    path: /Telegram@V2ray_Alpha/?ed=2048
+    headers:
+      Host: mamadtatardo442.my442vpn442.workers.dev
+- name: 🇺🇸 US Vless 12
+  type: vless
+  server: 172.64.35.192
+  port: 443
+  uuid: 06e4425e-a8cb-4b63-929f-2105604ab0a9
+  udp: true
+  encryption: none
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇺🇸 US Vless 120
+  type: vless
+  server: 104.19.215.97
+  port: 443
+  uuid: 77777777-8a3e-6666-b6d1-a9c5f0e8b3a2
+  udp: true
+  encryption: none
+  packet-encoding: xudp
+  tls: true
+  servername: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
+- name: 🇺🇸 US Vless 121
+  type: vless
+  server: 173.232.182.52
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇺🇸 US Vless 122
+  type: vless
+  server: 104.21.53.134
+  port: 443
+  uuid: 7893b302-3882-4c38-9ab6-6313f1575d1a
+  udp: true
+  encryption: none
+  tls: true
+  servername: cf.udpid.org
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@zyzzzoao
+    headers:
+      Host: cf.udpid.org
+- name: 🇺🇸 US Vless 125
+  type: vless
+  server: 104.20.31.81
+  port: 443
+  uuid: 43f3f527-af58-4fc3-9233-678bcffbd0f7
+  udp: true
+  encryption: none
+  tls: true
+  servername: V2rayNGGhavIV2RayngGHAVIv2rAYngGHAviV2rayNgghAViV2rAyNG.Pages.DeV
+  alpn:
+  - http/1.1
+  client-fingerprint: randomized
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: v2rayngghaviv2rayngghaviv2rayngghaviv2rayngghaviv2rayng.pages.dev
+- name: 🇺🇸 US Vless 126
+  type: vless
+  server: 104.24.212.28
+  port: 443
+  uuid: fd5d3c04-9a43-7702-e70d-a3c53ff216f4
+  udp: true
+  encryption: none
+  tls: true
+  servername: ezpanslll.samankarami0686.workers.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /sync
+    headers:
+      Host: ezpanslll.samankarami0686.workers.dev
+- name: 🇺🇸 US Vless 128
+  type: vless
+  server: 104.21.66.93
+  port: 443
+  uuid: f0f67b84-2770-4413-8b26-cfb302fac247
+  udp: true
+  encryption: none
+  tls: true
+  servername: v2fly.milik-fukada.eu.org
+  network: ws
+  ws-opts:
+    path: Telegram@V2ray_Alpha/?ed=2048
+    headers:
+      Host: v2fly.milik-fukada.eu.org
+- name: 🇺🇸 US Vless 129
+  type: vless
+  server: 104.27.92.217
+  port: 443
+  uuid: 5f4acc06-8cbf-4172-92d2-8f475e51f781
+  udp: true
+  encryption: none
+  packet-encoding: xudp
+  tls: true
+  servername: p9C85CkpnAI98SdLJZhUWwnOlmCmxW88.CdZsqJE4u3mS.WorKeRs.deV
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /vl/qS74oZnpprf6Qgqx
+    headers:
+      Host: p9c85ckpnai98sdljzhuwwnolmcmxw88.cdzsqje4u3ms.workers.dev
+- name: 🇺🇸 US Vless 13
+  type: vless
+  server: 151.101.36.1
+  port: 443
+  uuid: 13bda8f2-02af-000e-a9b6-2dbc7f023ab5
+  udp: true
+  encryption: none
+  tls: true
+  servername: cdn.akamai.steamstatic.com
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  client-fingerprint: ios
+  network: xhttp
+- name: 🇺🇸 US Vless 131
+  type: vless
+  server: 104.16.246.188
+  port: 443
+  uuid: 601e7e24-0697-4fed-9715-f3336ad5094c
+  udp: true
+  encryption: none
+  tls: true
+  servername: aboringdad.dpdns.org
+  client-fingerprint: random
+  network: ws
+  ws-opts:
+    path: /proxyip=proxyip.tp46871.s2.uno.090227.xyz
+    headers:
+      Host: aboringdad.dpdns.org
+- name: 🇺🇸 US Vless 132
+  type: vless
+  server: 172.66.44.200
+  port: 443
+  uuid: 3dc83518-4002-485e-a066-d3bbcaaa2b2e
+  udp: true
+  packet-encoding: xudp
+  tls: true
+  servername: K9-85J.paGEs.Dev
+  network: ws
+  ws-opts:
+    path: /1WWzkWgNslKTcceU
+    headers:
+      Host: k9-85j.pages.dev
+- name: 🇺🇸 US Vless 133
+  type: vless
+  server: 172.67.137.19
+  port: 443
+  uuid: 50414e45-4c5f-5a45-5553-5dd075c8ae9b
+  udp: true
+  encryption: none
+  tls: true
+  servername: web-app-gjn19f.z0zxy6ehuwgs.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: ios
+  network: ws
+  ws-opts:
+    path: /api/ws
+    headers:
+      Host: web-app-gjn19f.z0zxy6ehuwgs.workers.dev
+- name: 🇺🇸 US Vless 134
+  type: vless
+  server: 172.64.147.104
+  port: 443
+  uuid: 77777777-8a3e-6666-b6d1-a9c5f0e8b3a2
+  udp: true
+  encryption: none
+  packet-encoding: xudp
+  tls: true
+  servername: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
+- name: 🇺🇸 US Vless 135
+  type: vless
+  server: 172.64.146.44
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
+  encryption: none
+  tls: true
+  servername: xx.jimobenpao.com
+  skip-cert-verify: false
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸 US Vless 137
+  type: vless
+  server: 104.21.60.109
+  port: 2087
+  uuid: 89b3cbba-e6ac-4850-94af-061316b04020
+  udp: true
+  encryption: none
+  packet-encoding: xudp
+  tls: true
+  servername: LatE-fROst-9Da7.shOamENi5.wOrKERs.dEV
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /vl/E3eI46wtKMBcpTzObh3meVYDVl?ed=2560
+    headers:
+      Host: late-frost-9da7.shoameni5.workers.dev
+- name: 🇺🇸 US Vless 138
+  type: vless
+  server: 104.17.214.22
+  port: 443
+  uuid: 01842c9c-d03c-4765-a950-5da4b096ee74
+  udp: true
+  encryption: none
+  tls: true
+  servername: SAEEd-9j2.pAGEs.dEV
   alpn:
   - h2
   - http/1.1
   client-fingerprint: randomized
   network: ws
   ws-opts:
-    path: /TELEGRAM-Daily_Configs?ed=8080
+    path: /Telegram-@proxy_mtm-Telegram-@proxy_mtm-Telegram-@proxy_mtm?ed=2560
     headers:
-      Host: bia-daily-configs.pages.dev
-- name: 🇺🇸 US Vless 102
+      Host: SaEED-9j2.paGes.deV
+- name: 🇺🇸 US Vless 14
   type: vless
-  server: 104.16.85.3
-  port: 8880
-  uuid: e9979910-79d1-4621-a93c-b2a579c44ba7
-  udp: true
-- name: 🇺🇸 US Vless 103
-  type: vless
-  server: 104.19.144.212
-  port: 443
-  uuid: c98a16e4-0dc5-42f0-b3db-30f04525c123
+  server: 172.67.251.219
+  port: 2083
+  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
   udp: true
   encryption: none
   tls: true
-  servername: 111-aw3.pages.dev
+  servername: hhh-73a.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /movies/live/proxyip=ProxyIP.JP.CMLiussss.net?ed=2560
+    headers:
+      Host: hhh-73a.pages.dev
+- name: 🇺🇸 US Vless 140
+  type: vless
+  server: 209.46.30.55
+  port: 443
+  uuid: 71ed6628-5870-4d19-8a52-f2a3ba3d4898
+  udp: true
+  encryption: none
+  tls: true
+  servername: vs1.ylks2024.us.kg
+  network: ws
+  ws-opts:
+    path: /ylks
+    headers:
+      Host: vs1.ylks2024.us.kg
+- name: 🇺🇸 US Vless 142
+  type: vless
+  server: 104.16.209.88
+  port: 80
+  uuid: e3f62ae3-f4e8-4e3d-913a-5be75f86a126
+  udp: true
+  encryption: none
+  network: ws
+  ws-opts:
+    path: /?ed=2048
+    headers:
+      Host: speedtest.net.xn--mgbql0dza.pinocchio1.ir.
+- name: 🇺🇸 US Vless 144
+  type: vless
+  server: 103.116.7.154
+  port: 80
+  uuid: 2c79b667-b103-4d22-86d0-5ef23f303c06
+  udp: true
+  encryption: none
+  tls: true
+  servername: japan.freenods-8d6.workers.dev
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: 111-aw3.pages.dev
-- name: 🇺🇸 US Vless 105
+      Host: japan.freenods-...
+- name: 🇺🇸 US Vless 145
   type: vless
-  server: 172.67.137.163
+  server: 104.21.73.63
+  port: 443
+  uuid: 89b3cbba-e6ac-485a-9481-976a0415eab9
+  udp: true
+  encryption: none
+  tls: true
+  servername: PpAL03.HEPeHOL671.WoRkers.dev
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: randomized
+  network: ws
+  ws-opts:
+    path: /Jlab9zeowYOxcaOk?ed=2560
+    headers:
+      Host: ppal03.HepehOL671.WorkErs.dev
+- name: 🇺🇸 US Vless 148
+  type: vless
+  server: 172.67.211.84
+  port: 443
+  uuid: 89b3cbba-e6ac-485a-9481-976a0415eab9
+  udp: true
+  encryption: none
+  tls: true
+  servername: PbPgEneRAl1PANeL.FrEEAiRlAIneS.cOm
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: pbpgeneral...
+- name: 🇺🇸 US Vless 16
+  type: vless
+  server: 199.232.1.47
+  port: 443
+  uuid: 621e8a54-2947-4a98-b0e0-f9048a426e34
+  udp: true
+  encryption: none
+  tls: true
+  servername: ELENaV2Ray.My.iD
+  client-fingerprint: edge
+  network: ws
+  ws-opts:
+    path: /VLESS?ed=2560
+    headers:
+      Host: Elenav2ray.my.id
+- name: 🇺🇸 US Vless 17
+  type: vless
+  server: 198.62.62.175
+  port: 8880
+  uuid: e9979910-79d1-4621-a93c-b2a579c44ba7
+  udp: true
+  encryption: none
+  network: ws
+  ws-opts:
+    path: /J5aLQOY1R9ONWYCM?ed=2560
+    headers:
+      Host: vngsupply.ip-ddns.com
+- name: 🇺🇸 US Vless 18
+  type: vless
+  server: 167.82.101.100
+  port: 80
+  uuid: 42f36835-730c-4ecc-9daf-20121ae7ba47
+  udp: true
+  encryption: none
+  network: ws
+  ws-opts:
+    path: /vless-wsfp=chrome
+    headers:
+      Host: edge.validbv3528.ir
+- name: 🇺🇸 US Vless 20
+  type: vless
+  server: 104.21.96.1
+  port: 8443
+  uuid: 591a0afd-924a-4a71-8063-10aac246bb65
+  udp: true
+  encryption: none
+  tls: true
+  servername: user2-P2L.pAgES.dev
+  network: ws
+  ws-opts:
+    path: /s35lt0swufmj96q5?ed=2560
+    headers:
+      Host: user2-P2L.pAgES.dev
+- name: 🇺🇸 US Vless 22
+  type: vless
+  server: 160.79.105.99
+  port: 443
+  uuid: 06e4425e-a8cb-4b63-929f-2105604ab0a9
+  udp: true
+  encryption: none
+  packet-encoding: xudp
+  tls: true
+  servername: il.ylkszy.eu.org
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: il.ylkszy.eu.org
+- name: 🇺🇸 US Vless 23
+  type: vless
+  server: 172.67.247.113
+  port: 443
+  uuid: 9921b176-e013-4b66-adc3-a6bc33c3ab7d
+  udp: true
+  encryption: none
+  tls: true
+  servername: cdn-edge-334a28-gw.build-svc-987d46.workers.dev
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /8a3c663fe6311479
+    headers:
+      Host: cdn-edge-334a28-gw.build-svc-987d46.workers.dev
+- name: 🇺🇸 US Vless 24
+  type: vless
+  server: 104.24.247.189
+  port: 80
+  uuid: a1311ab3-0498-4cfd-b2c9-b5a4ba7d2999
+  udp: true
+  encryption: none
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: rapid-mountain-e6a9-ppal03.rahog30057.workers.dev
+- name: 🇺🇸 US Vless 25
+  type: vless
+  server: 66.235.200.146
+  port: 443
+  uuid: ccff34b1-44fd-478d-bc0e-5111cb11f5be
+  udp: true
+  encryption: none
+  tls: true
+  servername: cr7.medicaldream.ir
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /?ed=2550?/@JOKERRVPN_Join_Bade_Channel@JOKERRVPNflow=-udp443
+    headers:
+      Host: cr7.medicaldream.ir
+- name: 🇺🇸 US Vless 29
+  type: vless
+  server: 108.165.216.71
+  port: 2053
+  uuid: ee2bb495-2632-445b-b1f8-3c476a50b78b
+  udp: true
+  encryption: none
+  tls: true
+  servername: dl1-uk-cdn.easy-upload.org
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: dl1-uk-cdn.easy-upload.org
+- name: 🇺🇸 US Vless 33
+  type: vless
+  server: 52.84.150.59
+  port: 443
+  uuid: cd17e7f3-c47a-4e11-af3b-502ae0ba8e0a
+  udp: true
+  tls: true
+  servername: cfftt.marzex-server.sbs
+  client-fingerprint: chrome
+  network: xhttp
+- name: 🇺🇸 US Vless 34
+  type: vless
+  server: 172.67.187.114
   port: 443
   uuid: 60a8c59e-47ca-43e0-893d-9fa112178a32
   udp: true
   encryption: none
   tls: true
-  servername: M2-0.taiWAn-LINk.ccwu.CC
+  servername: M2-4.PALeStInE-Flow.CCWu.Cc
   alpn:
   - http/1.1
   client-fingerprint: chrome
@@ -97,431 +659,22 @@ proxies:
   ws-opts:
     path: /2MWx7GNDdlaKK2fhtMLay
     headers:
-      Host: m2-0.TaiwaN-link.CcWU.cC
-- name: 🇺🇸 US Vless 108
+      Host: m2-4.pAlESTinE-flow.cCWu.cC
+- name: 🇺🇸 US Vless 36
   type: vless
-  server: 104.17.145.59
+  server: 104.16.58.162
   port: 80
-  uuid: 388a6c57-87e7-420b-afe2-b3eb670fd7da
+  uuid: a2056696-90fc-4e0a-b7c8-e85ce9f96d18
   udp: true
+  encryption: none
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: vip.yaml7.ggff.net
-- name: 🇺🇸 US Vless 110
+      Host: worker-winter-meadow-e881.test55.workers.dev
+- name: 🇺🇸 US Vless 37
   type: vless
-  server: 172.66.44.56
-  port: 443
-  uuid: 3df56fd0-d1b7-4793-b877-acd356d960f3
-  udp: true
-  encryption: none
-  tls: true
-  servername: pages.dev
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: aestingdownloadupload.pages.dev
-- name: 🇺🇸 US Vless 112
-  type: vless
-  server: 104.26.13.54
-  port: 2053
-  uuid: 54502a61-2af6-40e7-8331-2c9fc40e5903
-  udp: true
-  encryption: none
-  packet-encoding: xudp
-  tls: true
-  servername: old-cloud-a96a.rohamsahh90.workers.dev
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  client-fingerprint: ios
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: old-cloud-a96a.rohamsahh90.workers.dev
-- name: 🇺🇸 US Vless 113
-  type: vless
-  server: 172.64.156.76
-  port: 443
-  uuid: 47fcef29-ab4e-4aa6-932b-d95a18f28a4e
-  udp: true
-  tls: true
-  servername: 2ymxf.st3o.5o7.hh.vavava.kdns.fr
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: 2ymxf.st3o.5o7.hh.vavava.kdns.fr
-- name: 🇺🇸 US Vless 114
-  type: vless
-  server: 172.64.34.99
-  port: 443
-  uuid: 39a192ed-7e78-42f4-b956-2f0ea17f677f
-  udp: true
-  encryption: none
-  tls: true
-  servername: 639018301854287215.camry-amsjk.info
-  network: ws
-  ws-opts:
-    path: /rbjisuws
-    headers:
-      Host: 639018301854287215.camry-amsjk.info
-- name: 🇺🇸 US Vless 116
-  type: vless
-  server: 104.25.72.71
-  port: 443
-  uuid: 7a80a8d9-92f9-4f0a-8352-9005a8215ab8
-  udp: true
-  encryption: none
-  tls: true
-  servername: rayan-11.leila.dpdns.org
-  network: ws
-  ws-opts:
-    path: /@rayan_config
-    headers:
-      Host: rayan-11.leila.dpdns.org
-- name: 🇺🇸 US Vless 117
-  type: vless
-  server: 172.64.157.23
-  port: 443
-  uuid: 599798e2-5eed-40f3-a5cf-cbda9a4baad1
-  udp: true
-  encryption: none
-  tls: true
-  servername: v6aa.bashu.dpdns.org
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇺🇸 US Vless 118
-  type: vless
-  server: 172.67.184.43
-  port: 443
-  uuid: 29fb68bb-ff05-4fd4-8393-cc6c05d81a79
-  udp: true
-  encryption: none
-  tls: true
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇺🇸 US Vless 12
-  type: vless
-  server: 104.17.139.12
-  port: 8443
-  uuid: b69cf773-da16-486e-afce-a45b94f998b3
-  udp: true
-  encryption: none
-  tls: true
-  servername: senflarelink-node-m3bfbn.pages.dev
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇺🇸 US Vless 120
-  type: vless
-  server: 172.66.138.99
-  port: 80
-  uuid: 68b48eeb-5770-4eb3-9b77-deeb77a41ccf
-  udp: true
-  encryption: none
-  network: ws
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: varzesh3.varzesh.dpdns.org
-- name: 🇺🇸 US Vless 121
-  type: vless
-  server: 104.19.95.153
-  port: 443
-  uuid: c4edb87e-8544-4fa4-bd1c-b0cda9a34b46
-  udp: true
-  encryption: none
-  tls: true
-  servername: a.cwvps.eu.org
-  skip-cert-verify: false
-  client-fingerprint: unsafe
-  network: ws
-  ws-opts:
-    path: /ws#/?TELEGRAM--MARAMBASHI--MARAMBASHI?ed=512
-    headers:
-      Host: a.cwvps.eu.org
-- name: 🇺🇸 US Vless 122
-  type: vless
-  server: 104.26.13.54
-  port: 443
-  uuid: 99c5b713-dedf-4a10-8070-916ff3f49b0e
-  udp: true
-  encryption: none
-  tls: true
-  servername: fs.qicai99.com
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: fs.qicai99.com
-- name: 🇺🇸 US Vless 125
-  type: vless
-  server: 104.18.0.1
-  port: 443
-  uuid: 3ccba794-1c6d-48a8-acf2-f5caf0e69d86
-  udp: true
-  tls: true
-  servername: all.speedtest03.ccwu.cc
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: all.speedtest03.ccwu.cc
-- name: 🇺🇸 US Vless 126
-  type: vless
-  server: 104.21.69.79
-  port: 2096
-  uuid: 2fb8808b-b94c-42ea-9dd2-cd77d2efcc8d
-  udp: true
-  encryption: none
-  tls: true
-  servername: DiGIkALaA.dpdns.ORG
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /eyJqdW5rIjoidDZLaDRBMWhpIiwicHJvdG9jb2wiOiJ2bCIsIm1vZGUiOiJwcm94eWlwIiwicGFuZWxJUHMiOltdfQ==?ed=2560
-    headers:
-      Host: digikalaa.dpdns.org
-- name: 🇺🇸 US Vless 127
-  type: vless
-  server: 104.17.249.168
-  port: 443
-  uuid: 0f9cc135-9906-4ff2-b521-673796cf36db
-  udp: true
-  tls: true
-  servername: webapp-trexbridge-r2kxx.app-ol30r3.workers.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /api/ws
-    headers:
-      Host: webapp-trexbridge-r2kxx.app-ol30r3.workers.dev
-- name: 🇺🇸 US Vless 128
-  type: vless
-  server: 172.64.52.6
-  port: 2086
-  uuid: 47fcef29-ab4e-4aa6-932b-d95a18f28a4e
-  udp: true
-  packet-encoding: xudp
-  network: ws
-  ws-opts:
-    path: /?ed=2560security=tls
-    headers:
-      Host: 8nj2r.2k8t.f88.hh.vavava.kdns.fr
-- name: 🇺🇸 US Vless 129
-  type: vless
-  server: 104.17.228.60
-  port: 443
-  uuid: 15c2491a-01d2-4d36-b4c4-7095682368cd
-  udp: true
-  encryption: none
-  tls: true
-  servername: sublinkhiddifyc1.makingirangreatagain.com
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /KCoBBKhVhQEtbuL9Nwd
-    headers:
-      Host: sublinkhiddifyc1.makingirangreatagain.com
-- name: 🇺🇸 US Vless 131
-  type: vless
-  server: 104.19.239.120
-  port: 8443
-  uuid: 87dc118f-e4e8-4644-9d37-e23dcad17f89
-  udp: true
-  encryption: none
-  tls: true
-  servername: Join.Bede.VPNCUSTOMIZE.speedtest.net.Naziitness.com
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Telegram,VPNCUSTOMIZE?ed=8080
-    headers:
-      Host: Join.Bede.VPNCUSTOMIZE.speedtest.net.Naziitness.com
-- name: 🇺🇸 US Vless 132
-  type: vless
-  server: 104.21.80.2
-  port: 443
-  uuid: de3f0d17-de7c-442f-bd61-00ad4a874f7c
-  udp: true
-  encryption: none
-  packet-encoding: xudp
-  tls: true
-  servername: apP-coRE-f03304-eDG.TEst-env-6bdCdd.wORkeRS.DEV
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /?proxyip
-    headers:
-      Host: App-COrE-F03304-EDg.TEST-ENV-6BDCdd.WOrKERs.deV
-- name: 🇺🇸 US Vless 133
-  type: vless
-  server: 104.18.27.94
-  port: 80
-  uuid: 572d1cbe-1c26-4765-8865-7ee3ad737c5a
-  udp: true
-  encryption: none
-  network: ws
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: esetsecuritylicense.mikon76654.workers.dev
-- name: 🇺🇸 US Vless 134
-  type: vless
-  server: 104.26.8.117
-  port: 443
-  uuid: 495c7195-85b8-498a-bf20-2ea9ce9175b5
-  udp: true
-  tls: true
-  servername: snip.edgeoneai.cc.cd
-  network: ws
-  ws-opts:
-    path: /fp=chrome
-    headers:
-      Host: snip.edgeoneai.cc.cd
-- name: 🇺🇸 US Vless 135
-  type: vless
-  server: 45.194.53.13
-  port: 2083
-  uuid: fca01448-d84a-436e-9aec-3be1ebdfb350
-  udp: true
-  encryption: none
-  tls: true
-  servername: SB-1U6.PAgeS.dEv
-  network: ws
-  ws-opts:
-    path: /urenftuu3z1kqryb/mtu4lj...
-- name: 🇺🇸 US Vless 136
-  type: vless
-  server: 104.21.48.147
-  port: 80
-  uuid: aaaaaabb-4ddd-4eee-9fff-ffffffffffff
-  udp: true
-  encryption: none
-  network: ws
-  ws-opts:
-    path: /64.181.218.67=443
-    headers:
-      Host: afrcloud22.mmv.kr
-- name: 🇺🇸 US Vless 137
-  type: vless
-  server: 172.64.80.1
-  port: 443
-  uuid: 4ce7cb8a-f9b1-4bfa-a80d-9e168c61a633
-  udp: true
-  encryption: none
-  packet-encoding: xudp
-  tls: true
-  servername: curly-night-6928.ggdhchjk.workers.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /sync
-    headers:
-      Host: curly-night-6928.ggdhchjk.workers.dev
-- name: 🇺🇸 US Vless 138
-  type: vless
-  server: 104.18.1.1
-  port: 8443
-  uuid: 1078d418-b4e0-4668-9018-dc90c2042d61
-  udp: true
-  packet-encoding: xudp
-  tls: true
-  servername: workspace.evan00.dpdns.org
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /-i10VPN-i10VPN-i10VPN-i10VPN-i10VPN-i10VPN-i10VPN-i10VPN-i10VPN-i10VPN-i10VPN-i10VPN-i10VPN-i10VPN-i10VPN
-    headers:
-      Host: workspace.evan00.dpdns.org
-- name: 🇺🇸 US Vless 139
-  type: vless
-  server: 172.67.150.234
-  port: 443
-  uuid: b53d3362-ab03-4bc2-93b7-1d19231ef92d
-  udp: true
-  tls: true
-  servername: 2-M12.4E8ef365-4cb9-4F62-8Aa5-99DFB7a372eE.kDNs.Fr
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /jsuXqAwKiH1z48nidbaS5oX
-    headers:
-      Host: 2-m12.4E8EF365-4cb9-4F62-8Aa5-99dFb7A372ee.kdns.fr
-- name: 🇺🇸 US Vless 14
-  type: vless
-  server: 172.67.144.53
-  port: 443
-  uuid: bc591bd5-3fc9-9f3e-b194-939100000004
-  udp: true
-  tls: true
-  servername: flow-turbo-727.deloy10120.workers.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: '%2Fsync'
-    headers:
-      Host: flow-turbo-727.deloy10120.workers.dev
-- name: 🇺🇸 US Vless 140
-  type: vless
-  server: 172.64.155.209
-  port: 2053
-  uuid: 4240b207-8e05-4c5d-b70e-fe4928ecdd55
-  udp: true
-  tls: true
-  servername: pannelman.pannelman.ir
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-- name: 🇺🇸 US Vless 143
-  type: vless
-  server: 104.18.106.225
-  port: 443
-  uuid: 47fcef29-ab4e-4aa6-932b-d95a18f28a4e
-  udp: true
-  tls: true
-  servername: 2nz68.udxf.ui6.hh.vavava.kdns.fr
-  network: ws
-  ws-opts:
-    path: /?ed=2560fp=chrome
-    headers:
-      Host: 2nz68.udxf.ui6.hh.vavava.kdns.fr
-- name: 🇺🇸 US Vless 145
-  type: vless
-  server: 104.17.69.244
-  port: 443
-  uuid: 04c808e2-0b59-47b0-a54b-32fc7ef1c902
-  udp: true
-  tls: true
-  servername: free.cndyw.ggff.net
-  client-fingerprint: random
-  network: ws
-  ws-opts:
-    path: pyip=bpb.yousef.isegaro.com
-    headers:
-      Host: free.cndyw.ggff.net
-- name: 🇺🇸 US Vless 148
-  type: vless
-  server: 104.21.224.90
+  server: 104.21.224.176
   port: 80
   uuid: d342d11e-d424-4583-b36e-524ab1f0afa4
   udp: true
@@ -531,1136 +684,670 @@ proxies:
     path: /?ed=2048
     headers:
       Host: a.ssll.gay
-- name: 🇺🇸 US Vless 150
-  type: vless
-  server: 104.17.109.176
-  port: 80
-  uuid: 435bda4c-fe5e-42c9-a3ad-15334943b38a
-  udp: true
-  tls: true
-  servername: us3.rtacg.com
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: us3.rtacg.com
-- name: 🇺🇸 US Vless 16
-  type: vless
-  server: 104.17.152.254
-  port: 80
-  uuid: 388a6c57-87e7-420b-afe2-b3eb670fd7da
-  udp: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: vip.yaml7.ggff.net
-- name: 🇺🇸 US Vless 17
-  type: vless
-  server: 104.19.151.7
-  port: 2083
-  uuid: c35db02d-c978-4d50-add3-d546f5a0c5dd
-  udp: true
-  tls: true
-  servername: ez-0b9f28.ezaccess1c317f6.workers.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: ez-0b9f28.ezaccess1c317f6.workers.dev
-- name: 🇺🇸 US Vless 18
-  type: vless
-  server: 104.21.69.203
-  port: 443
-  uuid: 60a8c59e-47ca-43e0-893d-9fa112178a32
-  udp: true
-  encryption: none
-  tls: true
-  servername: m2-0.norwAY-LINK.cCWu.Cc
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /2MWx7GNDdlaKK2fhtMLay
-    headers:
-      Host: m2-0.norWAY-LiNk.ccWu.CC
-- name: 🇺🇸 US Vless 19
-  type: vless
-  server: 104.21.6.101
-  port: 443
-  uuid: 523e85fa-82b2-4ca5-9ff5-a734a4510197
-  udp: true
-  tls: true
-  servername: assets-fi1.mirolit.ru
-  client-fingerprint: chrome
-  network: xhttp
-- name: 🇺🇸 US Vless 2
-  type: vless
-  server: 104.16.72.41
-  port: 443
-  uuid: 4f013568-a58b-4b04-b5dd-4d52bf1c33a4
-  udp: true
-  encryption: none
-  tls: true
-  servername: amoosamiii.net
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /poiuyws
-    headers:
-      Host: amoosamiii.net
-- name: 🇺🇸 US Vless 20
-  type: vless
-  server: 160.153.0.132
-  port: 443
-  uuid: 1e610976-fef5-4ca4-a447-f3530e70603e
-  udp: true
-  tls: true
-  servername: escoffier.changli.ddns-ip.net
-  skip-cert-verify: false
-  alpn:
-  - http/1.1
-  network: ws
-  ws-opts:
-    path: /proxyip=navia.shorekeeper.irfp=chrome
-    headers:
-      Host: escoffier.changli.ddns-ip.net
-- name: 🇺🇸 US Vless 22
-  type: vless
-  server: 188.114.99.243
-  port: 443
-  uuid: 29f8ad12-ea84-431b-bf32-9d3fb5cf2aa2
-  udp: true
-  encryption: none
-  tls: true
-  servername: w1.sylar8.eu.org
-  network: ws
-  ws-opts:
-    path: lockey_vpn
-    headers:
-      Host: w1.sylar8.eu.org
-- name: 🇺🇸 US Vless 23
-  type: vless
-  server: 104.21.13.159
-  port: 2086
-  uuid: d69b66cb-5fe2-40b9-842b-1951982f80ae
-  udp: true
-  tls: true
-  servername: zebelkhan30.quysc64868.workers.dev
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /?ed=2048
-    headers:
-      Host: zebelkhan30.quysc64868.workers.dev
-- name: 🇺🇸 US Vless 24
-  type: vless
-  server: 172.67.121.38
-  port: 8443
-  uuid: 7b402239-08a7-4a5e-91ec-5cf4e36dc5a7
-  udp: true
-  tls: true
-  servername: server18.aibox.tv
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /TG-AiLuMao/
-    headers:
-      Host: server18.aibox.tv
-- name: 🇺🇸 US Vless 25
-  type: vless
-  server: 104.18.40.50
-  port: 443
-  uuid: 47fcef29-ab4e-4aa6-932b-d95a18f28a4e
-  udp: true
-  tls: true
-  servername: m73j8.fssr.jst.hh.vavava.kdns.fr
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: m73j8.fssr.jst.hh.vavava.kdns.fr
-- name: 🇺🇸 US Vless 29
-  type: vless
-  server: 104.16.72.50
-  port: 443
-  uuid: 7968c546-02dc-4f8c-b791-934591a94cb2
-  udp: true
-  encryption: none
-  tls: true
-  servername: hhvl.hhapp.kdns.fr
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /cbasur
-    headers:
-      Host: hhvl.hhapp.kdns.fr
-- name: 🇺🇸 US Vless 31
-  type: vless
-  server: 104.18.4.130
-  port: 443
-  uuid: e765eb5b-8442-40e3-9532-857ba5ececa7
-  udp: true
-  encryption: none
-  tls: true
-  servername: vbox.ping-box.com
-  alpn:
-  - h2
-  - http/1.1
-  network: grpc
-- name: 🇺🇸 US Vless 32
-  type: vless
-  server: 104.18.179.225
-  port: 443
-  uuid: 47fcef29-ab4e-4aa6-932b-d95a18f28a4e
-  udp: true
-  tls: true
-  servername: 1voec.g7vm.fdc.hh.vavava.kdns.fr
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: 1voec.g7vm.fdc.hh.vavava.kdns.fr
-- name: 🇺🇸 US Vless 33
-  type: vless
-  server: 172.64.147.22
-  port: 443
-  uuid: 507753ba-d5f4-4f42-94f1-050b3400410f
-  udp: true
-  encryption: none
-  tls: true
-  servername: god.god-3490e3.workers.dev
-  skip-cert-verify: false
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /?ed=2048
-    headers:
-      Host: god.god-3490e3.workers.dev
-- name: 🇺🇸 US Vless 34
-  type: vless
-  server: 162.159.38.127
-  port: 2082
-  uuid: 47fcef29-ab4e-4aa6-932b-d95a18f28a4e
-  udp: true
-  packet-encoding: xudp
-  network: ws
-  ws-opts:
-    path: /?ed=2560security=tls
-    headers:
-      Host: 8nj2r.2k8t.f88.hh.vavava.kdns.fr
-- name: 🇺🇸 US Vless 36
-  type: vless
-  server: 103.116.7.138
-  port: 2096
-  uuid: 6202b230-417c-4d8e-b624-0f71afa9c75d
-  udp: true
-  encryption: none
-  tls: true
-  servername: sni.111000.indevs.in
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /?ed=2560&Telegram🇨🇳@WangCai2
-    headers:
-      Host: sni.111000.indevs.in
 - name: 🇺🇸 US Vless 38
   type: vless
-  server: 108.165.216.198
-  port: 2053
-  uuid: ee2bb495-2632-445b-b1f8-3c476a50b78b
-  udp: true
-  encryption: none
-  tls: true
-  servername: dl1-pl-cdn.easy-upload.org
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: random
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: dl1-pl-cdn.easy-upload.org
-- name: 🇺🇸 US Vless 39
-  type: vless
-  server: 104.18.141.67
+  server: 172.66.46.252
   port: 443
-  uuid: 0280c276-641b-49af-b699-4931c30ac137
-  udp: true
-  tls: true
-  servername: norway.xn--nlqaa425dbaab446bbabd698meae.online.
-  client-fingerprint: chrome
-  network: xhttp
-- name: 🇺🇸 US Vless 4
-  type: vless
-  server: 172.67.73.251
-  port: 443
-  uuid: d164a739-da87-449d-addd-3d165c42fbf2
-  udp: true
-  encryption: none
-  tls: true
-  servername: JOiN-ELiV2RaY-JOiN-ELiV2rAY.pagEs.dEv
-  client-fingerprint: randomized
-  network: ws
-  ws-opts:
-    path: /ELENA
-    headers:
-      Host: join-eliv2ray-join-eliv2ray.pages.dev
-- name: 🇺🇸 US Vless 40
-  type: vless
-  server: 104.17.165.183
-  port: 443
-  uuid: 0137ab09-0728-4c44-8dc4-f2ac1847bffd
-  udp: true
-  tls: true
-  servername: cfoo-n0d.pages.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /proxyip=159.60.146.82,159.60.146.81
-    headers:
-      Host: cfoo-n0d.pages.dev
-- name: 🇺🇸 US Vless 42
-  type: vless
-  server: 104.31.16.37
-  port: 80
-  uuid: ddb133fc-d277-4c27-d518-0966796c35dc
-  udp: true
-  encryption: none
-  network: ws
-  ws-opts:
-    path: nameless-wave-c0e0-work-new.helloworldperianscript.workers.dev
-    headers:
-      Host: cEnTer.kaSHTI.woRld
-- name: 🇺🇸 US Vless 43
-  type: vless
-  server: 104.21.67.12
-  port: 443
-  uuid: 30f2d443-af46-4dd6-83c9-b5e17299ebd2
-  udp: true
-  encryption: none
-  tls: true
-  servername: carlotta.shoorekeeper.cloudns.org
-  client-fingerprint: random
-  network: ws
-  ws-opts:
-    path: /proxyip=zani.yaemiko.ggff.net
-    headers:
-      Host: carlotta.shoorekeeper.cloudns.org
-- name: 🇺🇸 US Vless 44
-  type: vless
-  server: 104.17.29.162
-  port: 443
-  uuid: 495c7195-85b8-498a-bf20-2ea9ce9175b5
-  udp: true
-  encryption: none
-  tls: true
-  servername: snip.edgeoneai.cc.cd
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /fdip=sstp://vpn:vpn@public-vpn-200.opengw.net:443?ed=2560fp=chromefp=chrome
-    headers:
-      Host: snip.edgeoneai.cc.cd
-- name: 🇺🇸 US Vless 45
-  type: vless
-  server: 104.21.23.105
-  port: 443
-  uuid: 3a3bb450-42fe-4382-8153-6b2c5471d3ba
-  udp: true
-  tls: true
-  servername: wild-king-4e9c.cdzsqje4u3ms.workers.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: wild-king-4e9c.cdzsqje4u3ms.workers.dev
-- name: 🇺🇸 US Vless 46
-  type: vless
-  server: 172.67.128.253
-  port: 443
-  uuid: d342d11e-d424-4583-b36e-524ab1f0afa4
-  udp: true
-  encryption: none
-  tls: true
-  servername: worker-little-frost-1b1c.cataben844.workers.Dev
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: worker-little-frost-1b1c.cataben844.workers.Dev
-- name: 🇺🇸 US Vless 47
-  type: vless
-  server: 104.20.1.252
-  port: 443
-  uuid: aaaaaabb-4ddd-4eee-9fff-ffffffffffff
-  udp: true
-  encryption: none
-  tls: true
-  servername: afrcloud22.mmv.kr
-  network: ws
-  ws-opts:
-    path: /156.244.1.250=8443
-    headers:
-      Host: afrcloud22.mmv.kr
-- name: 🇺🇸 US Vless 48
-  type: vless
-  server: 104.25.51.62
-  port: 2083
-  uuid: bfd6afff-b00a-4f3e-842e-97b9c8d30442
-  udp: true
-  packet-encoding: xudp
-  tls: true
-  servername: royal-math-853a.alipapy-1378-78.workers.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: royal-math-853a.alipapy-1378-78.workers.dev
-- name: 🇺🇸 US Vless 49
-  type: vless
-  server: 104.16.105.66
-  port: 80
   uuid: 89b3cbba-e6ac-485a-9481-976a0415eab9
   udp: true
   encryption: none
+  tls: true
+  servername: 94391e80.uvPN-OrG.PAGes.Dev
   network: ws
   ws-opts:
-    path: /@ShadowProxy66.US.fxxk.dedyn.io
+    path: /
     headers:
-      Host: plain-thunder-a1d0-ppal03.dakox63637.workers.dev
-- name: 🇺🇸 US Vless 5
+      Host: 94391e80.uvPN-OrG...
+- name: 🇺🇸 US Vless 39
   type: vless
-  server: 104.16.114.221
+  server: 104.16.201.94
   port: 443
-  uuid: 90d7db9b-972b-4073-8738-12cf42124260
+  uuid: bacf59bb-901a-4050-b239-f392e6f00310
   udp: true
   encryption: none
   tls: true
-  servername: kawaiifreevpn.pages.dev
+  servername: hiddifyreplace1.freeairlaines.com
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: hiddifyrepl...
+- name: 🇺🇸 US Vless 4
+  type: vless
+  server: 199.232.237.79
+  port: 443
+  uuid: 60a2998c-cd85-562e-a3fd-396e4925dd3a
+  udp: true
+  encryption: none
+  tls: true
+  servername: turboo-server.com
+  skip-cert-verify: false
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: turboo-server.com
+- name: 🇺🇸 US Vless 40
+  type: vless
+  server: 172.66.46.246
+  port: 443
+  uuid: 11777202-1fb3-4f79-8c81-3cc88c728c9f
+  udp: true
+  encryption: none
+  tls: true
+  servername: elena.elena.ddns-ip.net
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ELiV2-RAY----ELiV2-RAY----ELiV2-RAY----ELiV2-RAY----ELiV2-RAY----ELiV2-RAY?ed=2560
+    headers:
+      Host: elena.elena.ddns-ip.net
+- name: 🇺🇸 US Vless 43
+  type: vless
+  server: 104.27.207.122
+  port: 443
+  uuid: 66969b2e-5e49-4750-9419-167d4bb64c07
+  udp: true
+  encryption: none
+  tls: true
+  servername: wallweb11.wallwebc992h7.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: wallweb11.wallwebc992h7.workers.dev
+- name: 🇺🇸 US Vless 45
+  type: vless
+  server: 104.19.173.68
+  port: 443
+  uuid: e97a0128-4785-4323-a2a5-dd01ce49d359
+  udp: true
+  encryption: none
+  tls: true
+  servername: rayan-fg-7.mohammad-janam.filegear-sg.me
   client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /?ed=2560
     headers:
-      Host: kawaiifreevpn.pages.dev
-- name: 🇺🇸 US Vless 50
+      Host: rayan-fg-7.mohammad-janam.filegear-sg.me
+- name: 🇺🇸 US Vless 46
   type: vless
-  server: 172.66.47.105
+  server: 172.67.178.12
   port: 443
-  uuid: 2a943112-138b-432d-a3a5-277ea2fd8a2e
+  uuid: 6cffb34f-2197-4037-8bbe-54cd90410922
   udp: true
   encryption: none
   tls: true
-  servername: Tp810P28gI.aNa-SoFt.Ir
-  network: grpc
+  servername: jorum.toptechnonews.com
+  network: ws
+  ws-opts:
+    path: /nimws
+    headers:
+      Host: jorum.toptechnonews.com
+- name: 🇺🇸 US Vless 49
+  type: vless
+  server: 104.19.248.199
+  port: 8443
+  uuid: 9443badf-414f-4b12-b19a-7cc2c7431163
+  udp: true
+  encryption: none
+  tls: true
+  servername: moz.ar-marz.fun
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /man
+    headers:
+      Host: moz.ar-marz.fun
+- name: 🇺🇸 US Vless 5
+  type: vless
+  server: 199.232.8.52
+  port: 443
+  uuid: b2e07c41-c240-5bf3-b904-dc40852c780e
+  udp: true
+  encryption: none
+  tls: true
+  servername: JOinBede-ELiv2RaY.Ai
+  client-fingerprint: randomized
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: joinbede-eliv2ray.ai
 - name: 🇺🇸 US Vless 51
   type: vless
-  server: 172.67.232.109
+  server: 172.67.75.52
   port: 443
-  uuid: 50c8d28c-bf5b-4c25-ae75-27cd4b40a92c
+  uuid: 59860b15-b2d9-47f9-9b92-81bd1639fcc5
   udp: true
   encryption: none
   tls: true
-  servername: cfapex-tvbs747.pages.dev
-  client-fingerprint: chrome
+  servername: 5-55sfjslf.ifenxiang.cfd
+  client-fingerprint: randomized
   network: ws
   ws-opts:
-    path: /
+    path: /DRAGON?ed
     headers:
-      Host: cfapex-tvbs747.pages.dev
+      Host: 5-55sfjslf.ifenxiang.cfd
 - name: 🇺🇸 US Vless 52
   type: vless
-  server: 172.66.47.61
-  port: 2053
-  uuid: a396b860-11b7-4af3-9950-146caf79735e
-  udp: true
-  encryption: none
-  tls: true
-  servername: gGHDFa.pAgeS.Dev
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: randomized
-  network: ws
-  ws-opts:
-    path: /8WuhXm4QjK0L68Uf?ed=2560
-    headers:
-      Host: gghdfa.pages.dev
-- name: 🇺🇸 US Vless 53
-  type: vless
-  server: 172.67.200.156
+  server: 104.18.24.194
   port: 443
-  uuid: 7a80a8d9-92f9-4f0a-8352-9005a8215ab8
+  uuid: 7893b302-3882-4c38-9ab6-6313f1575d1a
   udp: true
   encryption: none
   tls: true
-  servername: rayan-07.leila.dpdns.org
+  servername: cf.udpid.org
+  skip-cert-verify: false
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /@Rayan_Config
+    path: /@zyzzzoao
     headers:
-      Host: rayan-07.leila.dpdns.org
-- name: 🇺🇸 US Vless 54
+      Host: cf.udpid.org
+- name: 🇺🇸 US Vless 53
   type: vless
-  server: 172.64.144.45
+  server: 104.18.83.92
   port: 443
-  uuid: 9f9b49da-15e3-4929-8889-2ab76d81df19
+  uuid: 794f9f41-92c9-4a78-8ffc-1f82cb48a4e2
   udp: true
   encryption: none
   tls: true
-  servername: freevls.as13335.dpdns.org
-  client-fingerprint: randomized
-  network: ws
-  ws-opts:
-    path: /socks5://@Enkelte_notif:@Notif_Chat@205.198.66.189:2470
-    headers:
-      Host: freevls.as13335.dpdns.org
-- name: 🇺🇸 US Vless 55
-  type: vless
-  server: 172.64.68.152
-  port: 8443
-  uuid: 9dca0400-cb85-4328-88f3-6e765c9a2e82
-  udp: true
-  encryption: none
+  servername: 0229.patterdeng.pp.ua
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: iiiiiii-d4h.pages.dev
+      Host: 0229.patterdeng.pp.ua
+- name: 🇺🇸 US Vless 55
+  type: vless
+  server: 104.18.15.19
+  port: 8443
+  uuid: 0665cf1e-0df8-4981-a8de-a366e37c0866
+  udp: true
+  encryption: none
+  tls: true
+  servername: xdol7mayq6wu5kil7wjyrni7o8tnydsafcmhfhn7g6rimbw5o2g6mlm.zjde5.de5.net
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /?ed=2560
 - name: 🇺🇸 US Vless 56
   type: vless
-  server: 104.16.158.208
+  server: 172.66.44.87
   port: 443
-  uuid: fd5d3c04-9a43-7702-e70d-a3c53ff216f4
+  uuid: 0ac0df1b-cfce-47b1-a286-91a0ec2fc7ef
   udp: true
+  encryption: none
   tls: true
-  servername: ezpanslll.samankarami0686.workers.dev
-  client-fingerprint: chrome
+  servername: pardazeshvpn-tg7.pages.dev
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: pardazeshvpn-tg7.pa...
+- name: 🇺🇸 US Vless 57
+  type: vless
+  server: 104.16.72.101
+  port: 80
+  uuid: d5598622-46b8-b017-3af3-232500000001
+  udp: true
+  packet-encoding: xudp
+  tls: true
+  servername: nahan-core.netizo09.workers.dev
   network: ws
   ws-opts:
     path: /sync
     headers:
-      Host: ezpanslll.samankarami0686.workers.dev
-- name: 🇺🇸 US Vless 57
-  type: vless
-  server: 8.39.125.207
-  port: 2053
-  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
-  udp: true
-  tls: true
-  servername: f2vgbo9r0alvijz562r7q7squz57xutf.pages.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: f2vgbo9r0alvijz562r7q7squz57xutf.pages.dev
-- name: 🇺🇸 US Vless 58
-  type: vless
-  server: 104.21.38.63
-  port: 443
-  uuid: 33f4a842-c3ae-4a53-9e64-368efa826518
-  udp: true
-  encryption: none
-  tls: true
-  servername: 10.huANgSHanG.BOnd
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /trPpHaP4V3AWsSIDIeS85QbrKOd
-    headers:
-      Host: 10.HUAnGSHANG.BonD
+      Host: nahan-core.netizo09.workers.dev
 - name: 🇺🇸 US Vless 59
   type: vless
-  server: 104.26.7.214
+  server: 94.247.142.1
   port: 443
-  uuid: 56497add-68ca-4500-b8e2-9f7003382bbe
+  uuid: 0a5df297-511f-411f-91a4-b7c86caec831
   udp: true
   encryption: none
   tls: true
-  servername: rayan-fg-5.medicalhistory.filegear-sg.me
+  servername: 1fckussrnb.2eudh6nc7l.workers.dev
+  skip-cert-verify: false
+  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /?ed=2560
+    path: /
     headers:
-      Host: rayan-fg-5.medicalhistory.filegear-sg.me
+      Host: 1fckussrnb.2eudh6nc7l.workers.dev
 - name: 🇺🇸 US Vless 60
   type: vless
-  server: 104.17.176.225
-  port: 443
-  uuid: 47fcef29-ab4e-4aa6-932b-d95a18f28a4e
+  server: 66.235.200.129
+  port: 8443
+  uuid: 39c11d14-4419-4735-a605-d41f50d5120f
   udp: true
+  encryption: none
   tls: true
-  servername: cq2q3.7l5h.2m1.hh.vavava.kdns.fr
+  servername: vmessorg.xn--54qv00ez5ar77g.co
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /?ed=2560
+    path: /
     headers:
-      Host: cq2q3.7l5h.2m1.hh.vavava.kdns.fr
+      Host: vmessorg.xn--54qv00ez5ar77g.co
+- name: 🇺🇸 US Vless 61
+  type: vless
+  server: 104.24.9.103
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  udp: true
+  encryption: none
+  tls: true
+  servername: site.check-looks.space
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
 - name: 🇺🇸 US Vless 62
   type: vless
-  server: 104.24.137.130
-  port: 443
-  uuid: 38be79c0-e3c8-40f1-806a-9fc0f4ad4538
-  udp: true
-  encryption: none
-  tls: true
-  servername: xxx.66500-280b-471c-b2b8-d68b7f9960006.workers.dev
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇺🇸 US Vless 63
-  type: vless
-  server: 63.141.128.51
-  port: 443
-  uuid: 071435dc-6ab9-4502-8441-ed4a4b609092
-  udp: true
-  encryption: none
-  tls: true
-  servername: n1.n1server.org
-  alpn:
-  - h2
-  - http/1.1
-  network: grpc
-- name: 🇺🇸 US Vless 65
-  type: vless
-  server: 104.21.23.140
-  port: 443
-  uuid: 89b3cbba-e6ac-485a-9481-976a0415eab9
-  udp: true
-  encryption: none
-  tls: true
-  servername: PbPgEneRAl1PANeL.FrEEAiRlAIneS.cOm
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: pbpgeneral1panel.freeairlaines.com
-- name: 🇺🇸 US Vless 66
-  type: vless
-  server: 172.67.79.235
-  port: 443
-  uuid: 5a2c16f9-e365-4080-8d38-6924c3835586
-  udp: true
-  tls: true
-  servername: snippets.kkii.eu.org
-  network: ws
-  ws-opts:
-    path: '%2F'
-    headers:
-      Host: snippets.kkii.eu.org
-- name: 🇺🇸 US Vless 67
-  type: vless
-  server: 104.25.248.101
+  server: 172.67.65.53
   port: 2087
-  uuid: 77777777-8a3e-6666-b6d1-a9c5f0e8b3a2
+  uuid: 73bcd72f-9545-4cb8-8daf-7d004501880d
   udp: true
+  packet-encoding: xudp
   tls: true
-  servername: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
+  servername: shanxp.dpdns.org
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 🇺🇸 US Vless 68
-  type: vless
-  server: 172.67.147.175
-  port: 443
-  uuid: bf710ad2-4a43-4379-aa73-e684f00b6240
-  udp: true
-  tls: true
-  servername: broad-sky-9360.k7uztejf9ief.workers.dev
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: broad-sky-9360.k7uztejf9ief.workers.dev
-- name: 🇺🇸 US Vless 69
-  type: vless
-  server: 104.17.121.110
-  port: 8880
-  uuid: bf58f3cd-7c8c-4650-bd7a-028df18b3ba0
-  udp: true
-  encryption: none
-  network: httpupgrade
-- name: 🇺🇸 US Vless 7
-  type: vless
-  server: 104.18.42.162
-  port: 443
-  uuid: 495c7195-85b8-498a-bf20-2ea9ce9175b5
-  udp: true
-  tls: true
-  servername: snip.edgeoneai.cc.cd
   network: ws
   ws-opts:
     path: /fp=chrome
     headers:
-      Host: snip.edgeoneai.cc.cd
-- name: 🇺🇸 US Vless 70
+      Host: shanxp.dpdns.org
+- name: 🇺🇸 US Vless 63
   type: vless
-  server: 104.21.42.200
-  port: 443
-  uuid: 62e499fe-458e-47da-a0c8-cae69144ebe9
+  server: 141.193.213.21
+  port: 2083
+  uuid: 36592d47-b9f5-4e8f-949e-45ac05472aab
   udp: true
   encryption: none
   tls: true
-  servername: RRR.i0-0.De5.nEt
-  alpn:
-  - http/1.1
+  servername: site.check-looks.space
+  skip-cert-verify: false
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /FbLtzaav4GSW7GPL6LUGsEkZ
-    headers:
-      Host: RRr.I0-0.DE5.net
-- name: 🇺🇸 US Vless 73
-  type: vless
-  server: 104.21.5.75
-  port: 2096
-  uuid: af19ce98-b58b-43ef-9f0d-2ae6343e28fe
-  udp: true
-  tls: true
-  servername: blue-disk-1124.sawmansafi.workers.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /eyJqdW5rIjoiS2FGSWxzNmpiUSIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJlZml4IiwicGFuZWxJUHMiOlsiWzI2MDI6ZmM1OToxMTo2NDo6XSJdfQ
-    headers:
-      Host: blue-disk-1124.sawmansafi.workers.dev
-- name: 🇺🇸 US Vless 74
-  type: vless
-  server: 172.67.181.179
-  port: 443
-  uuid: 9d655d30-cfad-4cda-82d6-9028ab41907d
-  udp: true
-  encryption: none
-  tls: true
-  servername: tla.mmzhk.website
   network: ws
   ws-opts:
     path: /
-- name: 🇺🇸 US Vless 75
+    headers:
+      Host: site.check-looks.space
+- name: 🇺🇸 US Vless 65
   type: vless
-  server: 45.194.53.13
-  port: 2053
+  server: 199.34.228.186
+  port: 2087
   uuid: fca01448-d84a-436e-9aec-3be1ebdfb350
   udp: true
   encryption: none
   tls: true
-  servername: SB-1U6.PAgEs.dev
+  servername: Sb-1u6.paGEs.dEv
   network: ws
   ws-opts:
-    path: /fLtcXoO6GRqVAT6V/MTU4Lj...
-- name: 🇺🇸 US Vless 76
+    path: /pc0cypuups4meoks/mtu4ljewms4ymdmumti3?ed=2560
+- name: 🇺🇸 US Vless 69
   type: vless
-  server: 104.16.255.182
-  port: 2083
-  uuid: 4e149f53-ba5b-451b-8699-b920569a25de
+  server: 104.19.221.169
+  port: 443
+  uuid: d9eb0df3-3190-4447-86b6-656fe5ff1119
   udp: true
-  packet-encoding: xudp
   tls: true
-  servername: nova-sunny-garden-522f.hojatnamat67.workers.dev
+  servername: mmdv2.pages.dev
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: mmdv2.pages.dev
+- name: 🇺🇸 US Vless 70
+  type: vless
+  server: 198.62.62.50
+  port: 2052
+  uuid: e322546b-a188-40e3-874c-0e61e642a494
+  udp: true
+  encryption: none
+  network: httpupgrade
+- name: 🇺🇸 US Vless 71
+  type: vless
+  server: 199.232.130.212
+  port: 443
+  uuid: a7507060-5979-4819-9fa3-5d21292ac231
+  udp: true
+  encryption: none
+  tls: true
+  servername: fast2.turbooserver01.ir
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /fast2.turbooserver01.ir/emamkhomeini.ir?ed=443
+    headers:
+      Host: emamkhomeini.ir
+- name: 🇺🇸 US Vless 72
+  type: vless
+  server: 104.21.83.95
+  port: 443
+  uuid: d425abd7-d3f3-49f7-a0da-7d6008c3256a
+  udp: true
+  tls: true
+  servername: api8.htve.ir
+  alpn:
+  - h3
+  - h2
+  - http/1.1
   client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: nova-sunny-garden-522f.hojatnamat67.workers.dev
-- name: 🇺🇸 US Vless 79
+      Host: api8.htve.ir
+- name: 🇺🇸 US Vless 75
   type: vless
-  server: 104.17.104.204
-  port: 443
-  uuid: fd5d3c04-9a43-7702-e70d-a3c53ff216f4
+  server: 104.16.53.11
+  port: 8443
+  uuid: 7c9e3c1d-a360-4429-9189-e45a98de7fde
   udp: true
+  encryption: none
   tls: true
-  servername: ezpanslll.samankarami0686.workers.dev
+- name: 🇺🇸 US Vless 78
+  type: vless
+  server: 172.67.214.106
+  port: 443
+  uuid: a8890c1b-3622-3106-c4be-d8671be32d2b
+  udp: true
+  encryption: none
+  packet-encoding: xudp
+  tls: true
+  servername: summer-meadow-af5b.woowoorrrkk.workers.dev
   client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /sync
     headers:
-      Host: ezpanslll.samankarami0686.workers.dev
+      Host: summer-meadow-af5b.woowoorrrkk.workers.dev
 - name: 🇺🇸 US Vless 8
   type: vless
-  server: 104.31.16.162
-  port: 2087
-  uuid: 2ca42987-551b-4494-a854-da2d9178f4cd
+  server: 146.75.57.238
+  port: 443
+  uuid: 5545d204-13f5-4e3e-af5c-4ded2b945743
   udp: true
   encryption: none
   tls: true
-  servername: IxHiWwAs22.zImBa-zUlA.OrG
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  network: grpc
-- name: 🇺🇸 US Vless 80
-  type: vless
-  server: 104.18.33.45
-  port: 2083
-  uuid: 1a67126c-b9c4-4e78-b96e-eabd4002ab0c
-  udp: true
-  tls: true
-  servername: uycneynsieuocxniseunciusecmsepiockjuyh.novexgroup.ir
-  client-fingerprint: chrome
-  network: xhttp
+  servername: firefox.com
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: polandboijji.global.ssl.fastly.net
 - name: 🇺🇸 US Vless 82
   type: vless
-  server: 104.16.132.233
+  server: 104.16.250.250
   port: 8443
-  uuid: 9ac3b4a2-1759-476e-be92-44c433baebf2
+  uuid: 531f2275-df96-46a1-be70-e654f0ed402f
   udp: true
-  encryption: mlkem768x25519plus.native.0rtt.ZjvSO1hL9lnNCr1XjMz3hWVDUGiPfa00p9OFQy8pRxc
   packet-encoding: xudp
   tls: true
-  servername: vip.moonservershop.site
+  servername: worker3.hemip3575.workers.dev
   client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: vip.moonservershop.site
-- name: 🇺🇸 US Vless 84
+      Host: worker3.hemip3575.workers.dev
+- name: 🇺🇸 US Vless 83
   type: vless
-  server: 8.6.112.0
-  port: 2087
-  uuid: '@natvpn_bot'
+  server: 104.17.160.233
+  port: 2096
+  uuid: 7b102311-43fd-4e8f-877e-8090623c101d
   udp: true
   encryption: none
   tls: true
-  servername: chfree.mchmodiso.shop
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Ws
-    headers:
-      Host: chfree.mchmodiso.shop
-- name: 🇺🇸 US Vless 86
-  type: vless
-  server: 172.66.41.21
-  port: 443
-  uuid: 5d10fc2f-9183-42d0-b2f0-48f5a225fd13
-  udp: true
-  encryption: none
-  tls: true
-  servername: xxx.66500-280b-471c-b2b8-d68b7f9960001.workers.dev
-  alpn:
-  - h3
-  - h2
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /?ed=2048
-    headers:
-      Host: xxx.66500-280b-471c-b2b8-d68b7f9960001.workers.dev
-- name: 🇺🇸 US Vless 87
-  type: vless
-  server: 172.67.156.222
-  port: 443
-  uuid: ef5c5d5c-08c6-4549-b05e-d1ff29ecc8ba
-  udp: true
-  tls: true
-  servername: 3-m16.ChIAn-mAI-6.kDnS.Fr
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /JRr6VGcSLFc034DC6sDbwyWJLbB
-    headers:
-      Host: 3-m16.ChIAn-Mai-6.kdNs.Fr
-- name: 🇺🇸 US Vless 88
-  type: vless
-  server: 172.67.170.22
-  port: 443
-  uuid: d73f779e-ff9d-4b8d-93ff-78d501d5e96d
-  udp: true
-  tls: true
-  servername: LOg-SvC-1fc77c.t2579389.WORKErS.deV
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /vl/EyWEJ0W13neGct4sPVMrh5?ed=2560
-    headers:
-      Host: LOg-SvC-1fc77c.t2579389.WORKErS.deV
-- name: 🇺🇸 US Vless 89
-  type: vless
-  server: 104.17.252.217
-  port: 443
-  uuid: 103104c5-a3f5-4c48-8d8f-a72a56959799
-  udp: true
-  encryption: none
-  tls: true
-  servername: ZYzzZoAO.putata.eU.Org
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: randomized
-  network: ws
-  ws-opts:
-    path: /aLeWKcOOsNmDaotw?ed=2560
-    headers:
-      Host: zyzzzoao.putata.eu.org
-- name: 🇺🇸 US Vless 9
-  type: vless
-  server: 104.17.190.242
-  port: 2053
-  uuid: b940be1b-3998-45d2-bf7b-06e7b6c4987a
-  udp: true
-  encryption: none
-  tls: true
-  servername: kkkk-xcd.pages.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: kkkk-xcd.pages.dev
-- name: 🇺🇸 US Vless 91
-  type: vless
-  server: 104.17.174.194
-  port: 80
-  uuid: 435bda4c-fe5e-42c9-a3ad-15334943b38a
-  udp: true
-  encryption: none
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: us3.rtacg.com
-- name: 🇺🇸 US Vless 92
-  type: vless
-  server: 172.67.74.177
-  port: 443
-  uuid: 495c7195-85b8-498a-bf20-2ea9ce9175b5
-  udp: true
-  tls: true
-  servername: snip.edgeoneai.cc.cd
+  servername: 'vp26.cc.cd '
   network: ws
   ws-opts:
     path: /fp=chrome
     headers:
-      Host: snip.edgeoneai.cc.cd
-- name: 🇺🇸 US Vless 93
+      Host: vp26.cc.cd
+- name: 🇺🇸 US Vless 84
   type: vless
-  server: 172.67.179.82
+  server: 172.64.152.52
   port: 443
-  uuid: 7e26fd8f-d75a-473d-84ba-9f4e3f47d086
-  udp: true
-  tls: true
-  servername: 1-m20.be434a1f-0c04-40c9-a43a-87cc7d7da502.kdns.fr
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /8qMLgNapWf6SBxo8fhQlVPYO
-    headers:
-      Host: 1-m20.be434a1f-0c04-40c9-a43a-87cc7d7da502.kdns.fr
-- name: 🇺🇸 US Vless 94
-  type: vless
-  server: 104.21.84.194
-  port: 443
-  uuid: 7a657573-f4e2-dcf2-f547-e0bba8367b34
+  uuid: 2d4b819d-6fa6-4db2-8434-61e7db0fe93c
   udp: true
   encryption: none
   tls: true
-  servername: xvznigefuits.alikiani031.workers.dev
+  servername: cf.zhahui.de5.net
   skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/e0bba8367b34/loc-2
-    headers:
-      Host: xvznigefuits.alikiani031.workers.dev
-- name: 🇺🇸 US Vless 95
-  type: vless
-  server: 104.21.13.178
-  port: 443
-  uuid: ef5c5d5c-08c6-4549-b05e-d1ff29ecc8ba
-  udp: true
-  tls: true
-  servername: 9-m16.ChiAN-Mai-6.KdNS.Fr
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /JRr6VGcSLFc034DC6sDbwyWJLbB
-    headers:
-      Host: 9-m16.ChIaN-mAI-6.kDnS.fR
-- name: 🇺🇸 US Vless 96
-  type: vless
-  server: 172.64.150.130
-  port: 443
-  uuid: eeb6823c-b926-4ea2-866a-5542edd26e59
-  udp: true
-  encryption: none
-  tls: true
-  servername: t1s1.rittbo.kdns.fr
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: t1s1.rittbo.kdns.fr
-- name: 🇺🇸 US Vless 97
+      Host: cf.zhahui.de5.net
+- name: 🇺🇸 US Vless 85
   type: vless
-  server: 104.26.4.90
-  port: 443
-  uuid: 04c808e2-0b59-47b0-a54b-32fc7ef1c902
+  server: 104.16.68.226
+  port: 80
+  uuid: eaff2a70-d992-448a-adf4-524cb8f13137
   udp: true
-  tls: true
-  servername: free.cndyw.ggff.net
-  client-fingerprint: random
+  encryption: none
   network: ws
   ws-opts:
-    path: pyip=bpb.yousef.isegaro.com
+    path: /
     headers:
-      Host: free.cndyw.ggff.net
-- name: 🇺🇸 US Vless 98
+      Host: restless-dust-d9c3.nazijoon1378s.workers.dev
+- name: 🇺🇸 US Vless 86
   type: vless
-  server: 104.18.9.132
-  port: 2087
-  uuid: 25c5cbda-39e5-47ed-b36c-b87ffef2378d
-  udp: true
-  encryption: none
-  tls: true
-  servername: worker-fancy-base-7d08.yajici1215.workers.DEV
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇺🇸 US Vless 99
-  type: vless
-  server: 104.21.79.221
-  port: 2096
-  uuid: 2b619c86-0173-4779-b1db-91bd18e3a618
-  udp: true
-  encryption: none
-  tls: true
-  servername: phantom.persia.my
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: randomized
-  network: ws
-  ws-opts:
-    path: /
-- name: 🌐 BG Vless 81
-  type: vless
-  server: 147.78.140.242
-  port: 2053
+  server: 104.24.236.112
+  port: 443
   uuid: ee2bb495-2632-445b-b1f8-3c476a50b78b
   udp: true
   encryption: none
   tls: true
-  servername: dl1-fr-cdn.easy-upload.org
+  servername: dl1-de-cdn.easy-upload.org
   network: ws
   ws-opts:
     path: /
-    headers:
-      Host: dl1-fr-cdn.easy-upload.org
-- name: 🇩🇪 DE Vless 109
+- name: 🇺🇸 US Vless 87
   type: vless
-  server: 89.116.46.8
+  server: 139.64.235.225
   port: 443
-  uuid: fc965ad9-bdd7-4815-ad71-b39ec5972dc1
-  udp: true
-  encryption: none
-  tls: true
-  servername: octopusss4.com
-  network: ws
-  ws-opts:
-    path: /tsghdws
-    headers:
-      Host: octopusss4.com
-- name: 🇩🇪 DE Vless 64
-  type: vless
-  server: 155.212.240.147
-  port: 2087
-  uuid: probabblynot-ch
-  udp: true
-  encryption: none
-  tls: true
-  servername: probabblynot.fazelextremeisreal.com
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /@probabblynot
-    headers:
-      Host: probabblynot.fazelextremeisreal.com
-- name: 🌐 FI Vless 35
-  type: vless
-  server: 212.104.128.68
-  port: 443
-  uuid: b2593749-691c-428c-9481-14979cba3446
+  uuid: b09dfed1-90fa-4353-8bdf-de1edb2e2d79
   udp: true
   packet-encoding: xudp
   tls: true
-  servername: xi.tbv.ccwu.cc
+  servername: nb.lovecf.ggff.net
   client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /proxyip=us.xiabibi.cf
     headers:
-      Host: xi.tbv.ccwu.cc
-- name: 🇬🇧 GB Vless 106
+      Host: nb.lovecf.ggff.net
+- name: 🇺🇸 US Vless 88
   type: vless
-  server: 5.10.214.123
-  port: 8080
-  uuid: 508d96e8-953f-4a67-bc7d-8aba5878f38a
+  server: 104.21.78.206
+  port: 2096
+  uuid: ec7a6b6d-94b6-45df-9d62-491f53a508be
   udp: true
   encryption: none
-  network: xhttp
-- name: 🇬🇧 GB Vless 123
+  tls: true
+  servername: FReedOM.pANoToSu.StorE
+  alpn:
+  - http/1.1
+  client-fingerprint: randomized
+  network: ws
+  ws-opts:
+    path: /vRpve4WyyyBMiVSu/c2hpcmVuLnlhZW1pa28uZ2dmZi5uZXQ=?ed=2560
+    headers:
+      Host: freedom.panotosu.store
+- name: 🇺🇸 US Vless 90
   type: vless
-  server: 5.10.214.56
-  port: 8880
-  uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
+  server: 104.21.44.185
+  port: 443
+  uuid: 95342990-2fa1-4100-a559-c3f5e25f450d
+  udp: true
+  encryption: none
+  tls: true
+  servername: Freedomisnear.onetwothree123.ir
+  alpn:
+  - http/1.1
+  client-fingerprint: random
+  network: grpc
+  grpc-opts:
+    grpc-service-name: /52933/mehdi
+- name: 🇺🇸 US Vless 91
+  type: vless
+  server: 172.64.149.54
+  port: 443
+  uuid: 7d12caa2-43e0-45d2-8636-08b342615c7b
+  udp: true
+  encryption: none
+  tls: true
+  servername: clod.pedramhost.shop
+  skip-cert-verify: false
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇺🇸 US Vless 95
+  type: vless
+  server: 104.18.40.206
+  port: 443
+  uuid: d342d11e-d424-4583-b36e-524ab1f0afa4
   udp: true
   encryption: none
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: reedfree8mahsang2.redorg.ir
-- name: 🇬🇧 GB Vless 149
+      Host: a.xn--i-sx6a60i.us.k...
+- name: 🇺🇸 US Vless 96
   type: vless
-  server: 185.162.229.177
+  server: 104.21.0.236
+  port: 443
+  uuid: 7d56223f-523c-4c4b-91e3-bae5818910fb
+  udp: true
+  encryption: none
+  tls: true
+  servername: L3.neTHeRlandS.dPdns.oRG
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /3C5ReMkVVmcJTwYGrrg
+    headers:
+      Host: L3.NETHERlAnds.dpdNs.ORg
+- name: 🇺🇸 US Vless 97
+  type: vless
+  server: 104.19.197.130
+  port: 443
+  uuid: 8041c6d9-8359-4e57-a55d-8f14e99bb9bc
+  udp: true
+  encryption: none
+  tls: true
+  servername: lv.ylks01.eu.org
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: lv.ylks01.eu.org
+- name: 🇺🇸 US Vless 98
+  type: vless
+  server: 104.21.16.1
+  port: 2083
+  uuid: d93eed7f-64ae-4321-bbd2-dbc8fa45ce07
+  udp: true
+  encryption: none
+  tls: true
+  servername: bia-to-selinc--selinc--selinc--selinc.zdhejhkp.workers.dev
+  alpn:
+  - http/1.1
+  client-fingerprint: android
+  network: ws
+  ws-opts:
+    path: vless-ws/?ed=2048
+    headers:
+      Host: bia-to-selinc--selinc--selinc--selinc.zdhejhkp.workers.dev
+- name: 🌐 AT Vless 93
+  type: vless
+  server: 212.183.88.153
+  port: 443
+  uuid: 48198295-b7ba-4b5c-8d85-085d55a6c869
+  udp: true
+  tls: true
+  servername: xin626.ylks.link
+  network: ws
+  ws-opts:
+    path: /blue
+- name: 🇩🇪 DE Vless 149
+  type: vless
+  server: 188.244.122.202
+  port: 443
+  uuid: c82f8880-bdd8-4a35-b8e7-ad5aa880f7d0
+  udp: true
+  encryption: none
+  tls: true
+  servername: v033.ylkszy.eu.org
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+- name: 🇫🇷 FR Vless 103
+  type: vless
+  server: 185.16.110.62
+  port: 443
+  uuid: b538377e-c372-414d-bd02-becfed21852f
+  udp: true
+  encryption: none
+  tls: true
+  servername: shazam.wbciran.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /usiHjIz
+- name: 🇬🇧 GB Vless 3
+  type: vless
+  server: 199.232.53.135
   port: 80
+  uuid: ef719a25-896a-4a1c-b298-07ec3287e86a
+  udp: true
+  encryption: none
+  network: xhttp
+- name: 🇬🇧 GB Vless 31
+  type: vless
+  server: 5.10.214.138
+  port: 8880
   uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
   udp: true
   encryption: none
   network: ws
   ws-opts:
-    path: '/Channel id: @ShadowProxy66/?ed=2560'
+    path: Telegram🇨🇳 @WangCai2 /?ed=2560
     headers:
       Host: reedfree8mahsang2.redorg.ir
-- name: 🇳🇱 NL Vless 90
+- name: 🇬🇧 GB Vless 50
   type: vless
-  server: 188.42.89.57
+  server: 185.162.229.253
   port: 2053
   uuid: ee2bb495-2632-445b-b1f8-3c476a50b78b
   udp: true
@@ -1672,89 +1359,56 @@ proxies:
     path: /
     headers:
       Host: dl1-tr-cdn.easy-upload.org
-- name: 🌐 SE Vless 119
+- name: 🇬🇧 GB Vless 77
   type: vless
-  server: 185.146.173.149
-  port: 2083
-  uuid: 9a4bc15d-a7d4-4181-9485-405629c36894
+  server: 141.101.121.225
+  port: 8443
+  uuid: d342d11e-d424-4583-b36e-524ab1f0afa4
   udp: true
   encryption: none
   tls: true
-  servername: king-ae1.pages.dev
+  servername: 1750926573911.wk.by.ktff.ssl.com.kokk.cn.cdnktff.pp.ua
+  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /@AZARBAYJAB1@AZARBAYJAB1@AZARBAYJAB1@AZARBAYJAB1@AZARBAYJAB1@AZARBAYJAB1?ed=2560
+    path: /
     headers:
-      Host: king-ae1.pages.dev
-- name: 🌐 SE Vless 130
+      Host: 1750926573911.wk.by.ktff.ssl.com.kokk.cn.cdnktff.pp.ua
+- name: 🌐 HU Vless 58
   type: vless
-  server: 185.146.173.90
-  port: 2053
-  uuid: e0c18fb5-9de5-4180-8ffe-444b2601a5c7
-  udp: true
-  encryption: none
-  tls: true
-  servername: connectingno.technewspaper.store
-  alpn:
-  - h2
-  - http/1.1
-  network: grpc
-- name: 🌐 SE Vless 15
-  type: vless
-  server: 185.146.173.63
-  port: 8443
-  uuid: 578ade22-1e58-4c37-ce01-bfad51a72c62
-  udp: true
-  encryption: none
-  tls: true
-  servername: 1i3.diginoshops10.ir
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  network: grpc
-- name: 🇭🇰 HK Vless 72
-  type: vless
-  server: 27.50.49.200
+  server: 141.11.203.4
   port: 443
   uuid: cc6b985d-0362-4129-8763-38564174fb3e
   udp: true
   encryption: none
   tls: true
   servername: iryiccyne.wwtraveler.com
+  alpn:
+  - http/1.1
+  - h2
+  client-fingerprint: chrome
   network: grpc
   grpc-opts:
     grpc-service-name: michi
-- name: 🌐 BZ Vless 107
+- name: 🇳🇱 NL Vless 130
   type: vless
-  server: 45.131.7.64
-  port: 80
-  uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
-  udp: true
-  encryption: none
-  network: ws
-  ws-opts:
-    path: '/Channel id: @ShadowProxy66/?ed=2560'
-    headers:
-      Host: reedfree8mahsang2.redorg.ir
-- name: 🌐 BZ Vless 141
-  type: vless
-  server: 45.131.211.136
+  server: 199.212.90.87
   port: 443
-  uuid: 14b59caf-a196-4ec2-8c70-c7b388062f5b
+  uuid: 11cf1fa6-a471-4025-8b60-ada97098eea8
   udp: true
   encryption: none
   tls: true
-  servername: vangoghhh.info
-  skip-cert-verify: false
+  servername: 6177.aespa.dynv6.net
+  alpn:
+  - http/1.1
   network: ws
   ws-opts:
-    path: /rdfgtws
+    path: /?ed=2560fp=random
     headers:
-      Host: vangoghhh.info
-- name: 🌐 BZ Vless 146
+      Host: 6177.aespa.dynv6.net
+- name: 🇳🇱 NL Vless 146
   type: vless
-  server: 45.131.209.233
+  server: 185.148.107.23
   port: 2053
   uuid: ee2bb495-2632-445b-b1f8-3c476a50b78b
   udp: true
@@ -1766,143 +1420,178 @@ proxies:
     path: /
     headers:
       Host: dl1-fr-cdn.easy-upload.org
-- name: 🌐 BZ Vless 21
+- name: 🇳🇱 NL Vless 26
   type: vless
-  server: 45.131.7.53
+  server: 45.149.12.119
+  port: 8443
+  uuid: f988794c-cdb2-4842-b604-06e65cf6d040
+  udp: true
+  encryption: none
+  tls: true
+  servername: societshaia7rysv.aminho3ien.ir
+  network: grpc
+  grpc-opts:
+    grpc-service-name: '@iMrV2ray'
+- name: 🇳🇱 NL Vless 74
+  type: vless
+  server: 188.164.248.72
+  port: 443
+  uuid: 9f534ac4-3c58-4a16-8b74-13dff09a0cf1
+  udp: true
+  tls: true
+  servername: d39333476.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /code/cp/classify
+    headers:
+      Host: d39333476.pages.dev
+- name: 🌐 SE Vless 19
+  type: vless
+  server: 185.146.173.117
+  port: 2095
+  uuid: 9aeec840-1c63-4836-b085-f5480a51d858
+  udp: true
+  encryption: none
+  network: httpupgrade
+- name: 🌐 SE Vless 67
+  type: vless
+  server: 185.146.173.39
+  port: 80
+  uuid: e73f6908-d248-4c22-86f3-2a299db04ea8
+  udp: true
+  encryption: none
+  network: httpupgrade
+- name: 🇭🇰 HK Vless 32
+  type: vless
+  server: 45.192.223.123
+  port: 443
+  uuid: 1d16c6e0-1bbe-435b-b661-90043fee999c
+  udp: true
+  encryption: none
+  tls: true
+  servername: notls.lukongtou.eu.org
+  network: ws
+  ws-opts:
+    path: telegram-wangcai2🇨🇳
+    headers:
+      Host: notls.lukongtou.eu.org
+- name: 🇸🇬 SG Vless 123
+  type: vless
+  server: 206.238.236.84
+  port: 443
+  uuid: 89b3cbba-e6ac-485a-9481-976a0415eab9
+  udp: true
+  tls: true
+  servername: vi.ylks.link
+  network: ws
+  ws-opts:
+    path: /
+- name: 🇸🇬 SG Vless 80
+  type: vless
+  server: 206.238.236.213
+  port: 80
+  uuid: f0d584bc-342f-4443-ba24-79e4d0e504b1
+  udp: true
+  encryption: none
+  network: ws
+  ws-opts:
+    path: /Telegram@Linkvws?ed=2560
+    headers:
+      Host: late-tooth.granzinhannah.workers.dev
+- name: 🌐 BZ Vless 113
+  type: vless
+  server: 45.131.6.112
   port: 2053
   uuid: ee2bb495-2632-445b-b1f8-3c476a50b78b
   udp: true
   encryption: none
   tls: true
-  servername: dl1-pl-cdn.easy-upload.org
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: random
+  servername: dl1-fr-cdn.easy-upload.org
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: dl1-pl-cdn.easy-upload.org
-- name: 🌐 BZ Vless 30
+      Host: dl1-fr-cdn.easy-upload.org
+- name: 🌐 BZ Vless 44
   type: vless
-  server: 45.131.211.153
-  port: 2083
-  uuid: 89b3cbba-e6ac-485a-9481-976a0415eab9
+  server: 45.131.209.126
+  port: 2053
+  uuid: ee2bb495-2632-445b-b1f8-3c476a50b78b
   udp: true
   encryption: none
   tls: true
-  servername: PPal03.YoSIf-jAhriEl.wOrkERS.dev
+  servername: dl1-fr-cdn.easy-upload.org
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: PPAl03.yos...
+      Host: dl1-fr-cdn.easy-upload.org
+- name: 🌐 BZ Vless 94
+  type: vless
+  server: 45.131.7.72
+  port: 2053
+  uuid: ee2bb495-2632-445b-b1f8-3c476a50b78b
+  udp: true
+  encryption: none
+  tls: true
+  servername: dl1-uk-cdn.easy-upload.org
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: dl1-uk-cdn.easy-upload.org
+- name: 🇨🇦 CA Vless 10
+  type: vless
+  server: 108.162.194.165
+  port: 2086
+  uuid: a0fe052d-6ca1-4a9c-b626-7ecf78f386cb
+  udp: true
+  encryption: none
+  network: httpupgrade
+- name: 🇨🇦 CA Vless 102
+  type: vless
+  server: 162.159.16.154
+  port: 443
+  uuid: eeb6823c-b926-4ea2-866a-5542edd26e59
+  udp: true
+  encryption: none
+  tls: true
+  servername: t1s1.rittbo.kdns.fr
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: t1s1.rittbo.kdns.fr
 - name: 🇨🇦 CA Vless 104
   type: vless
-  server: 108.162.195.168
-  port: 443
-  uuid: ca06ac35-c4dd-476b-8c5f-ff92abc37799
+  server: 188.114.96.11
+  port: 2087
+  uuid: b9b8cf4c-29a3-4288-9c6c-8811dc37beec
   udp: true
   encryption: none
   tls: true
-  servername: vless.pages.us.kg
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: vless.pages.us.kg
-- name: 🇨🇦 CA Vless 11
-  type: vless
-  server: 108.162.196.192
-  port: 443
-  uuid: a13df940-020c-465f-bc89-ee5279b5cd6a
-  udp: true
-  encryption: none
-  tls: true
-  servername: lj.kpcloud.eu.org
-  network: ws
-  ws-opts:
-    path: /?ed=2048
-    headers:
-      Host: lj.kpcloud.eu.org
-- name: 🇨🇦 CA Vless 111
-  type: vless
-  server: 162.159.43.187
-  port: 8880
-  uuid: 47fcef29-ab4e-4aa6-932b-d95a18f28a4e
-  udp: true
-  network: ws
-  ws-opts:
-    path: /?ed=2560security=tls
-    headers:
-      Host: 8nj2r.2k8t.f88.hh.vavava.kdns.fr
-- name: 🇨🇦 CA Vless 115
-  type: vless
-  server: 162.159.12.151
-  port: 443
-  uuid: 6202b230-417c-4d8e-b624-0f71afa9c75d
-  udp: true
-  encryption: none
-  tls: true
-  servername: sni.111000.indevs.in
+  servername: xLZ767v2Ray.PAgEs.dev
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /
+    path: /5z5wdmesbon0p3kk?ed=2560
     headers:
-      Host: sni.111000.indevs.in
+      Host: xLZ767v2Ray.PAgEs.dev
+- name: 🇨🇦 CA Vless 105
+  type: vless
+  server: 92.53.190.149
+  port: 443
+  uuid: cc3a15eb-0a63-486c-8e12-c7be717ebcd4
+  udp: true
+  encryption: none
+  tls: true
+  servername: bpB005.paGeS.DEv
+  network: ws
+  ws-opts:
+    path: /1bD7yey9071NU9bu/MTUyLjY3LjIzNC40OQ==?ed=2560
 - name: 🇨🇦 CA Vless 124
-  type: vless
-  server: 92.53.188.141
-  port: 443
-  uuid: 50414e45-4c5f-5a45-5553-434c6579f1c8
-  udp: true
-  tls: true
-  servername: kczb1ve1uaws.pages.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/434c6579f1c8/loc-0
-    headers:
-      Host: kczb1ve1uaws.pages.dev
-- name: 🇨🇦 CA Vless 142
-  type: vless
-  server: 108.162.195.45
-  port: 2096
-  uuid: 3f0f36f5-f091-45c5-88c9-4bcc545b922c
-  udp: true
-  encryption: none
-  tls: true
-  servername: hetz.x-smm.com
-  network: ws
-  ws-opts:
-    path: /45.76.183.217=49292
-    headers:
-      Host: hetz.x-smm.com
-- name: 🇨🇦 CA Vless 144
-  type: vless
-  server: 92.53.188.36
-  port: 443
-  uuid: 401374e6-df77-41fb-f638-dad8184f175b
-  udp: true
-  encryption: none
-  tls: true
-  servername: pqh23v4.hiddendom.shop
-  network: grpc
-- name: 🇨🇦 CA Vless 28
-  type: vless
-  server: 188.114.97.160
-  port: 443
-  uuid: 6324e2ab-9801-4768-8d6c-cb9e657807eb
-  udp: true
-  encryption: none
-  tls: true
-  servername: SaRA-pANEl.pAGEs.DEv
-  network: ws
-  ws-opts:
-    path: /qfl5QCrM5372YQ4H?ed=2560
-- name: 🇨🇦 CA Vless 3
   type: vless
   server: 188.114.96.173
   port: 443
@@ -1914,310 +1603,685 @@ proxies:
   network: ws
   ws-opts:
     path: /?ed=2048
-- name: 🇨🇦 CA Vless 37
+- name: 🇨🇦 CA Vless 127
   type: vless
-  server: 162.159.129.60
-  port: 80
-  uuid: 7d2dfb7a-2ecc-4448-bcbe-245a2092fe85
+  server: 188.114.96.3
+  port: 8443
+  uuid: 88d05a33-ff36-415d-9d2c-7e1e8468e7e8
   udp: true
   encryption: none
-  network: w...
+  tls: true
+  servername: w325.pAges.Dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /6WKNgcKo7LMqOzhb?ed=2560
+    headers:
+      Host: w325.pages.dev
+- name: 🇨🇦 CA Vless 136
+  type: vless
+  server: 108.162.193.81
+  port: 443
+  uuid: de451857-771d-4dd2-82a8-4b9688865948
+  udp: true
+  encryption: none
+  tls: true
+  servername: 4zhhk8.moreapps.online
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /wss
+    headers:
+      Host: 4zhhk8.moreapps.online
+- name: 🇨🇦 CA Vless 141
+  type: vless
+  server: 173.245.58.85
+  port: 443
+  uuid: 95140148-1373-4eb2-8c6c-936ffb56a2ec
+  udp: true
+  encryption: none
+- name: 🇨🇦 CA Vless 143
+  type: vless
+  server: 198.41.216.58
+  port: 443
+  uuid: a13df940-020c-465f-bc89-ee5279b5cd6a
+  udp: true
+  encryption: none
+  tls: true
+  servername: lj.kpcloud.eu.org
+  network: ws
+  ws-opts:
+    path: /?ed=2048
+    headers:
+      Host: lj.kpcloud.eu.org
+- name: 🇨🇦 CA Vless 147
+  type: vless
+  server: 162.159.192.149
+  port: 443
+  uuid: 4f9219f6-ba56-4e5a-a676-0978d8b613e4
+  udp: true
+  encryption: none
+  tls: true
+  servername: Noshteri.hooplnqpb.ir
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Telegram-------@PROXY_MTM-_-_-_-Telegram-------@PROXY_MTM-@PROXY_MTM-@PROXY_MTM-PROXY_MTM/?ed=2048
+    headers:
+      Host: Noshteri.hooplnqpb.ir
+- name: 🇨🇦 CA Vless 15
+  type: vless
+  server: 162.159.140.160
+  port: 443
+  uuid: 5dee9993-3b77-4f0a-8f90-6acbd58d2806
+  udp: true
+  encryption: none
+  tls: true
+  servername: Birdxraytunneled.pages.dev
+  client-fingerprint: randomized
+  network: ws
+  ws-opts:
+    path: /uhTbsponEnSNnlWU?ed=2560
+    headers:
+      Host: birdxraytunneled.pages.dev
+- name: 🇨🇦 CA Vless 150
+  type: vless
+  server: 188.114.98.94
+  port: 8880
+  uuid: 89780139-39db-4ae9-adc5-00d9da4bb8b3
+  udp: true
+  encryption: none
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: server123.amirjacksonpp.workers.dev
+- name: 🇨🇦 CA Vless 2
+  type: vless
+  server: 151.101.1.91
+  port: 80
+  uuid: 9b7645aa-91f4-4f6d-98d9-c22f4ce8784f
+  udp: true
+  encryption: none
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: trickshow.silaber.net
+- name: 🇨🇦 CA Vless 21
+  type: vless
+  server: 173.245.58.153
+  port: 2053
+  uuid: eeb6823c-b926-4ea2-866a-5542edd26e59
+  udp: true
+  encryption: none
+  tls: true
+  servername: t1s1.rittbo.kdns.fr
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: t1s1.rittbo.kdns.fr
+- name: 🇨🇦 CA Vless 28
+  type: vless
+  server: 151.101.192.84
+  port: 443
+  uuid: 47b65c00-d158-4ba4-897f-689f0e59f09d
+  udp: true
+  encryption: none
+  tls: true
+  servername: www.pinterest.com
+  alpn:
+  - h2
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /?ed=1024
+    headers:
+      Host: shopcpir.ir
+- name: 🇨🇦 CA Vless 30
+  type: vless
+  server: 162.159.130.234
+  port: 2087
+  uuid: 4ef499ca-f784-4fef-8c76-afa530495644
+  udp: true
+  encryption: none
+  tls: true
+  servername: ShhProxyV2ray.digitalciity.Tech
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: ShhProxyV2ray.digitalciity.Tech
 - name: 🇨🇦 CA Vless 41
   type: vless
-  server: 188.114.96.66
-  port: 2082
-  uuid: 55e9e2fe-c3d5-464e-86ba-846b3538f828
+  server: 162.159.129.67
+  port: 8443
+  uuid: 06e4425e-a8cb-4b63-929f-2105604ab0a9
   udp: true
+  encryption: none
   tls: true
-  servername: war.does.not.determine.who.is.right_only.who.is.left.2.0.2.6.cEphAlon.BeauTy
+  servername: jk.ylka.dpdns.org
   network: ws
   ws-opts:
-    path: /
+    path: /?ed=2560&prot_type=vless
     headers:
-      Host: war.does.not.determine.who.is.right_only.who.is.left.2.0.2.6.cEphAlon.BeauTy
+      Host: jk.ylka.dpdns.org
+- name: 🇨🇦 CA Vless 42
+  type: vless
+  server: 151.101.2.165
+  port: 80
+  uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
+  udp: true
+  encryption: none
+  network: ws
+  ws-opts:
+    path: /Tele...
+    headers:
+      Host: Join--VPNCUSTOMIZE---VPNCUSTOMIZE.IR
+- name: 🇨🇦 CA Vless 47
+  type: vless
+  server: 188.114.96.105
+  port: 443
+  uuid: 8041c6d9-8359-4e57-a55d-8f14e99bb9bc
+  udp: true
+  encryption: none
+  packet-encoding: xudp
+  tls: true
+  servername: lv.ylks01.eu.org
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: lv.ylks01.eu.org
+- name: 🇨🇦 CA Vless 48
+  type: vless
+  server: 188.114.96.4
+  port: 443
+  uuid: 0b973691-d6a1-4829-aa24-25a1f40c10e8
+  udp: true
+  encryption: none
+  tls: true
+  servername: PpAL03.YIcAMo8969.wOrkERs.dEv
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /kkuSkxJRaP6MzLKq?ed=2560
+    headers:
+      Host: pPaL03.yiCaMO8969.WORkeRS.Dev
+- name: 🇨🇦 CA Vless 54
+  type: vless
+  server: 188.114.96.190
+  port: 443
+  uuid: 8041c6d9-8359-4e57-a55d-8f14e99bb9bc
+  udp: true
+  encryption: none
+  tls: true
+  servername: lv.ylks01.eu.org
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: lv.ylks01.eu.org
 - name: 🇨🇦 CA Vless 6
   type: vless
-  server: 162.159.152.114
-  port: 8443
-  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
-  udp: true
-  tls: true
-  servername: iok990.pages.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: '%2Ffp%3Dchrome'
-    headers:
-      Host: iok990.pages.dev
-- name: 🇨🇦 CA Vless 61
-  type: vless
-  server: 162.159.20.34
-  port: 2095
-  uuid: 59860b15-b2d9-47f9-9b92-81bd1639fcc5
+  server: 151.101.65.122
+  port: 443
+  uuid: 89b3cbba-e6ac-485a-9481-976a0415eab9
   udp: true
   encryption: none
+  tls: true
+  servername: metrix.ir
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /
     headers:
-      Host: 5-55sfjslf.ifenxiang.cfd
-- name: 🇨🇦 CA Vless 71
+      Host: metrix.ir
+- name: 🇨🇦 CA Vless 64
+  type: vless
+  server: 188.114.98.239
+  port: 443
+  uuid: 8041c6d9-8359-4e57-a55d-8f14e99bb9bc
+  udp: true
+  encryption: none
+  tls: true
+  servername: lv.ylks01.eu.org
+  network: ws
+  ws-opts:
+    path: '%...'
+    headers:
+      Host: lv.ylks01.eu.org
+- name: 🇨🇦 CA Vless 66
+  type: vless
+  server: 173.245.59.212
+  port: 8443
+  uuid: 76c1cf10-8cef-47ce-ba03-076ada44d4c4
+  udp: true
+  encryption: none
+  tls: true
+  servername: join.bede.VPNCUSTOMIZE.www.speedtest.net.nl.Powerfullserver.de
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /Telegram,VPNCUSTOMIZE?ed=8080
+    headers:
+      Host: join.bede.VPNCUSTOMIZE.www.speedtest.net.nl.Powerfullserver.de
+- name: 🇨🇦 CA Vless 68
+  type: vless
+  server: 198.41.203.245
+  port: 443
+  uuid: a13df940-020c-465f-bc89-ee5279b5cd6a
+  udp: true
+  encryption: none
+  tls: true
+  servername: lw.kpcloud.eu.org
+  network: ws
+  ws-opts:
+    path: /?ed=2048
+- name: 🇨🇦 CA Vless 7
+  type: vless
+  server: 151.101.194.228
+  port: 443
+  uuid: c871c98b-bf0a-4b67-9c5d-a52c3462101b
+  udp: true
+  encryption: none
+  tls: true
+  servername: FISHLAB.UCDAVIS.EDU
+  network: ws
+  ws-opts:
+    path: /Teleg...
+    headers:
+      Host: J.DEV
+- name: 🇨🇦 CA Vless 76
   type: vless
   server: 188.114.97.1
-  port: 8080
-  uuid: 0fbe0c5e-b479-4d91-8b42-f194f781b6bb
-  udp: true
-  tls: true
-  servername: z0ndd1onnp04unxjemim9lf8.abaravi51.workers.dev
-  network: ws
-  ws-opts:
-    path: /vl/3geiGLehsIICudSdAJaTjji742k?ed=2560
-    headers:
-      Host: z0ndd1onnp04unxjemim9lf8.abaravi51.workers.dev
-- name: 🇨🇦 CA Vless 77
-  type: vless
-  server: 162.159.0.4
   port: 2087
-  uuid: e258977b-e413-4718-a3af-02d75492c349
+  uuid: 9686c671-2b7b-55a0-a613-4355659df1e1
   udp: true
+  encryption: none
   tls: true
-  servername: www.xaniusg1.qzz.io
+  servername: sholiii.hossein-f.wOrkERs.dev
+  alpn:
+  - http/1.1
   network: ws
   ws-opts:
-    path: '%2F%3Fed%3D2560'
+    path: vless-ws/?ed=2048
     headers:
-      Host: www.xaniusg1.qzz.io
-- name: 🇨🇦 CA Vless 83
+      Host: sholiii.hossein-f.wOrkERs.dev
+- name: 🇨🇦 CA Vless 79
   type: vless
-  server: 173.245.58.73
-  port: 2095
-  uuid: 157b59b8-0dce-442b-ba9a-751d4cc2e8ab
-  udp: true
-  encryption: none
-  network: httpupgrade
-- name: 🇨🇦 CA Vless 85
-  type: vless
-  server: 162.159.153.240
-  port: 443
-  uuid: 71ed6628-5870-4d19-8a52-f2a3ba3d4898
+  server: 198.41.196.109
+  port: 2096
+  uuid: 7585f059-2c89-4a02-9dff-394bb7913ef5
   udp: true
   encryption: none
   tls: true
-  servername: aaa.zhuk.us.kg
-  network: ws
-  ws-opts:
-    path: /youlingkaishi
-    headers:
-      Host: aaa.zhuk.us.kg
-- name: 🌐 CR Vless 26
-  type: vless
-  server: 190.93.244.170
-  port: 2082
-  uuid: ad523240-c254-41da-b624-07356ffc38eb
-  udp: true
-  encryption: none
-  network: httpupgrade
-- name: 🌐 KZ Vless 147
-  type: vless
-  server: 185.176.26.214
-  port: 443
-  uuid: f74514f6-6e00-4952-8e31-b6a619f1900f
-  udp: true
-  tls: true
-  servername: 145.baklajann.ru
+  servername: wwwspeedtestnetwhiteberinsistomd6625996s09.gatesriver.ir
   client-fingerprint: chrome
-- name: 🌐 KZ Vless 27
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: wwwspeedtestnetwhiteberinsistomd6625996s09.gatesriver.ir
+- name: 🇨🇦 CA Vless 81
   type: vless
-  server: 185.176.26.159
+  server: 188.114.97.1
+  port: 8443
+  uuid: 578c17fe-435c-404c-b3eb-7a1e49f567a6
+  udp: true
+  tls: true
+  servername: sabirex-shield-cbe669.sahebkarami.ir
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /cdn/310a7084-9cc1-423a-9876-0a7635b64794?ed=2560
+    headers:
+      Host: sabirex-shield-cbe669.sahebkarami.ir
+- name: 🇨🇦 CA Vless 89
+  type: vless
+  server: 188.114.97.0
+  port: 2087
+  uuid: 0075be7a-1f52-407b-81c1-7a0cb109e814
+  udp: true
+  encryption: none
+  tls: true
+  servername: smart-hetzner-ed5b25.airpressoini31.com
+  skip-cert-verify: false
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  network: xhttp
+- name: 🇨🇦 CA Vless 9
+  type: vless
+  server: 198.41.208.69
+  port: 443
+  uuid: a13df940-020c-465f-bc89-ee5279b5cd6a
+  udp: true
+  encryption: none
+  tls: true
+  servername: lg.kpcloud.eu.org
+  network: ws
+  ws-opts:
+    path: /?ed=2048
+    headers:
+      Host: lg.kpcloud.eu.org
+- name: 🇨🇦 CA Vless 92
+  type: vless
+  server: 162.159.153.216
+  port: 443
+  uuid: 06e4425e-a8cb-4b63-929f-2105604ab0a9
+  udp: true
+  encryption: none
+  tls: true
+  servername: rc.ylks0033.dpdns.org
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: rc.ylks0033.dpdns.org
+- name: 🇨🇦 CA Vless 99
+  type: vless
+  server: 108.162.195.39
+  port: 443
+  uuid: 02be5968-d5c1-41f9-9515-3ea043b7aac3
+  udp: true
+  encryption: none
+  tls: true
+  servername: server19.aibox.tv
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws/
+    headers:
+      Host: server19.aibox.tv
+- name: 🌐 CR Vless 108
+  type: vless
+  server: 190.93.244.196
+  port: 443
+  uuid: a13df940-020c-465f-bc89-ee5279b5cd6a
+  udp: true
+  encryption: none
+  tls: true
+  servername: ly.kpcloud.eu.org
+  network: ws
+  ws-opts:
+    path: /?ed=2048
+- name: 🌐 CW Vless 27
+  type: vless
+  server: 88.216.67.50
+  port: 8880
+  uuid: 6202b230-417c-4d8e-b624-0f71afa9c75d
+  udp: true
+  network: ws
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: vms.lifetime05.workers.dev
+- name: 🌐 CY Vless 139
+  type: vless
+  server: 104.239.72.33
+  port: 2087
+  uuid: 71748931-046a-4b26-a61f-81f87950fda5
+  udp: true
+  encryption: none
+  tls: true
+  servername: vpn.parsvisit.org
+  alpn:
+  - http/1.1
+  - h3
+  - h2
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: vpn.parsvisit.org
+- name: 🌐 KZ Vless 110
+  type: vless
+  server: 31.43.179.155
   port: 8880
   uuid: 53fa8faf-ba4b-4322-9c69-a3e5b1555049
   udp: true
   encryption: none
   network: ws
   ws-opts:
-    path: /Telegram@ShadowProxy66/?ed=2560
+    path: '/Channel id: @ShadowProxy66?ed=2560'
     headers:
       Host: reedfree8mahsang2.redorg.ir
-- name: 🌐 KZ Vless 78
+- name: 🌐 KZ Vless 35
   type: vless
-  server: 185.176.26.242
+  server: 31.43.179.8
   port: 443
-  uuid: 48198295-b7ba-4b5c-8d85-085d55a6c869
+  uuid: b2593749-691c-428c-9481-14979cba3446
   udp: true
   encryption: none
+  packet-encoding: xudp
   tls: true
-  servername: xin033.ylks.link
+  servername: xi.tbv.ccwu.cc
+  client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /blue
-- name: 🌐 RU Vless 13
-  type: vless
-  server: 185.148.106.161
-  port: 2053
-  uuid: ee2bb495-2632-445b-b1f8-3c476a50b78b
-  udp: true
-  encryption: none
-  tls: true
-  servername: dl1-fr-cdn.easy-upload.org
-  network: ws
-  ws-opts:
-    path: /
+    path: /proxyip=us.xiabibi.cf
     headers:
-      Host: dl1-fr-cdn.easy-upload.org
+      Host: xi.tbv.ccwu.cc
+- name: 🌐 NZ Vless 117
+  type: vless
+  server: 114.129.43.168
+  port: 8880
+  uuid: fab7bf9c-ddb9-4563-8a04-fb01ce6c0fbf
+  udp: true
+  encryption: none
+  network: ws
+  ws-opts:
+    path: Telegram@WangCai2/?ed=2560
+    headers:
+      Host: kjgx.laoyoutiao.link
+- name: 🌐 RS Vless 73
+  type: vless
+  server: 45.130.125.158
+  port: 2096
+  uuid: ad356e93-cc14-417d-9f4e-32376d03f5b7
+  udp: true
+  encryption: none
+  tls: true
+  servername: newgen14.hozheen.ir
+  skip-cert-verify: false
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  client-fingerprint: ios
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: newgen14.hozheen.ir
+- name: 🌐 RU Vless 118
+  type: vless
+  server: 45.67.215.140
+  port: 443
+  uuid: a13df940-020c-465f-bc89-ee5279b5cd6a
+  udp: true
+  tls: true
+  servername: zdy726.kpcloud.eu.org
+  network: ws
+  ws-opts:
+    path: /?proxyip
 proxy-groups:
 - name: Proxy
   type: select
   proxies:
   - 🇺🇸 US Vless 1
-  - 🇺🇸 US Vless 10
   - 🇺🇸 US Vless 100
   - 🇺🇸 US Vless 101
-  - 🇺🇸 US Vless 102
-  - 🇺🇸 US Vless 103
-  - 🇺🇸 US Vless 105
-  - 🇺🇸 US Vless 108
-  - 🇺🇸 US Vless 110
+  - 🇺🇸 US Vless 106
+  - 🇺🇸 US Vless 107
+  - 🇺🇸 US Vless 109
+  - 🇺🇸 US Vless 11
+  - 🇺🇸 US Vless 111
   - 🇺🇸 US Vless 112
-  - 🇺🇸 US Vless 113
   - 🇺🇸 US Vless 114
+  - 🇺🇸 US Vless 115
   - 🇺🇸 US Vless 116
-  - 🇺🇸 US Vless 117
-  - 🇺🇸 US Vless 118
+  - 🇺🇸 US Vless 119
   - 🇺🇸 US Vless 12
   - 🇺🇸 US Vless 120
   - 🇺🇸 US Vless 121
   - 🇺🇸 US Vless 122
   - 🇺🇸 US Vless 125
   - 🇺🇸 US Vless 126
-  - 🇺🇸 US Vless 127
   - 🇺🇸 US Vless 128
   - 🇺🇸 US Vless 129
+  - 🇺🇸 US Vless 13
   - 🇺🇸 US Vless 131
   - 🇺🇸 US Vless 132
   - 🇺🇸 US Vless 133
   - 🇺🇸 US Vless 134
   - 🇺🇸 US Vless 135
-  - 🇺🇸 US Vless 136
   - 🇺🇸 US Vless 137
   - 🇺🇸 US Vless 138
-  - 🇺🇸 US Vless 139
   - 🇺🇸 US Vless 14
   - 🇺🇸 US Vless 140
-  - 🇺🇸 US Vless 143
+  - 🇺🇸 US Vless 142
+  - 🇺🇸 US Vless 144
   - 🇺🇸 US Vless 145
   - 🇺🇸 US Vless 148
-  - 🇺🇸 US Vless 150
   - 🇺🇸 US Vless 16
   - 🇺🇸 US Vless 17
   - 🇺🇸 US Vless 18
-  - 🇺🇸 US Vless 19
-  - 🇺🇸 US Vless 2
   - 🇺🇸 US Vless 20
   - 🇺🇸 US Vless 22
   - 🇺🇸 US Vless 23
   - 🇺🇸 US Vless 24
   - 🇺🇸 US Vless 25
   - 🇺🇸 US Vless 29
-  - 🇺🇸 US Vless 31
-  - 🇺🇸 US Vless 32
   - 🇺🇸 US Vless 33
   - 🇺🇸 US Vless 34
   - 🇺🇸 US Vless 36
+  - 🇺🇸 US Vless 37
   - 🇺🇸 US Vless 38
   - 🇺🇸 US Vless 39
   - 🇺🇸 US Vless 4
   - 🇺🇸 US Vless 40
-  - 🇺🇸 US Vless 42
   - 🇺🇸 US Vless 43
-  - 🇺🇸 US Vless 44
   - 🇺🇸 US Vless 45
   - 🇺🇸 US Vless 46
-  - 🇺🇸 US Vless 47
-  - 🇺🇸 US Vless 48
   - 🇺🇸 US Vless 49
   - 🇺🇸 US Vless 5
-  - 🇺🇸 US Vless 50
   - 🇺🇸 US Vless 51
   - 🇺🇸 US Vless 52
   - 🇺🇸 US Vless 53
-  - 🇺🇸 US Vless 54
   - 🇺🇸 US Vless 55
   - 🇺🇸 US Vless 56
   - 🇺🇸 US Vless 57
-  - 🇺🇸 US Vless 58
   - 🇺🇸 US Vless 59
   - 🇺🇸 US Vless 60
+  - 🇺🇸 US Vless 61
   - 🇺🇸 US Vless 62
   - 🇺🇸 US Vless 63
   - 🇺🇸 US Vless 65
-  - 🇺🇸 US Vless 66
-  - 🇺🇸 US Vless 67
-  - 🇺🇸 US Vless 68
   - 🇺🇸 US Vless 69
-  - 🇺🇸 US Vless 7
   - 🇺🇸 US Vless 70
-  - 🇺🇸 US Vless 73
-  - 🇺🇸 US Vless 74
+  - 🇺🇸 US Vless 71
+  - 🇺🇸 US Vless 72
   - 🇺🇸 US Vless 75
-  - 🇺🇸 US Vless 76
-  - 🇺🇸 US Vless 79
+  - 🇺🇸 US Vless 78
   - 🇺🇸 US Vless 8
-  - 🇺🇸 US Vless 80
   - 🇺🇸 US Vless 82
+  - 🇺🇸 US Vless 83
   - 🇺🇸 US Vless 84
+  - 🇺🇸 US Vless 85
   - 🇺🇸 US Vless 86
   - 🇺🇸 US Vless 87
   - 🇺🇸 US Vless 88
-  - 🇺🇸 US Vless 89
-  - 🇺🇸 US Vless 9
+  - 🇺🇸 US Vless 90
   - 🇺🇸 US Vless 91
-  - 🇺🇸 US Vless 92
-  - 🇺🇸 US Vless 93
-  - 🇺🇸 US Vless 94
   - 🇺🇸 US Vless 95
   - 🇺🇸 US Vless 96
   - 🇺🇸 US Vless 97
   - 🇺🇸 US Vless 98
-  - 🇺🇸 US Vless 99
-  - 🌐 BG Vless 81
-  - 🇩🇪 DE Vless 109
-  - 🇩🇪 DE Vless 64
-  - 🌐 FI Vless 35
-  - 🇬🇧 GB Vless 106
-  - 🇬🇧 GB Vless 123
-  - 🇬🇧 GB Vless 149
-  - 🇳🇱 NL Vless 90
-  - 🌐 SE Vless 119
-  - 🌐 SE Vless 130
-  - 🌐 SE Vless 15
-  - 🇭🇰 HK Vless 72
-  - 🌐 BZ Vless 107
-  - 🌐 BZ Vless 141
-  - 🌐 BZ Vless 146
-  - 🌐 BZ Vless 21
-  - 🌐 BZ Vless 30
+  - 🌐 AT Vless 93
+  - 🇩🇪 DE Vless 149
+  - 🇫🇷 FR Vless 103
+  - 🇬🇧 GB Vless 3
+  - 🇬🇧 GB Vless 31
+  - 🇬🇧 GB Vless 50
+  - 🇬🇧 GB Vless 77
+  - 🌐 HU Vless 58
+  - 🇳🇱 NL Vless 130
+  - 🇳🇱 NL Vless 146
+  - 🇳🇱 NL Vless 26
+  - 🇳🇱 NL Vless 74
+  - 🌐 SE Vless 19
+  - 🌐 SE Vless 67
+  - 🇭🇰 HK Vless 32
+  - 🇸🇬 SG Vless 123
+  - 🇸🇬 SG Vless 80
+  - 🌐 BZ Vless 113
+  - 🌐 BZ Vless 44
+  - 🌐 BZ Vless 94
+  - 🇨🇦 CA Vless 10
+  - 🇨🇦 CA Vless 102
   - 🇨🇦 CA Vless 104
-  - 🇨🇦 CA Vless 11
-  - 🇨🇦 CA Vless 111
-  - 🇨🇦 CA Vless 115
+  - 🇨🇦 CA Vless 105
   - 🇨🇦 CA Vless 124
-  - 🇨🇦 CA Vless 142
-  - 🇨🇦 CA Vless 144
+  - 🇨🇦 CA Vless 127
+  - 🇨🇦 CA Vless 136
+  - 🇨🇦 CA Vless 141
+  - 🇨🇦 CA Vless 143
+  - 🇨🇦 CA Vless 147
+  - 🇨🇦 CA Vless 15
+  - 🇨🇦 CA Vless 150
+  - 🇨🇦 CA Vless 2
+  - 🇨🇦 CA Vless 21
   - 🇨🇦 CA Vless 28
-  - 🇨🇦 CA Vless 3
-  - 🇨🇦 CA Vless 37
+  - 🇨🇦 CA Vless 30
   - 🇨🇦 CA Vless 41
+  - 🇨🇦 CA Vless 42
+  - 🇨🇦 CA Vless 47
+  - 🇨🇦 CA Vless 48
+  - 🇨🇦 CA Vless 54
   - 🇨🇦 CA Vless 6
-  - 🇨🇦 CA Vless 61
-  - 🇨🇦 CA Vless 71
-  - 🇨🇦 CA Vless 77
-  - 🇨🇦 CA Vless 83
-  - 🇨🇦 CA Vless 85
-  - 🌐 CR Vless 26
-  - 🌐 KZ Vless 147
-  - 🌐 KZ Vless 27
-  - 🌐 KZ Vless 78
-  - 🌐 RU Vless 13
+  - 🇨🇦 CA Vless 64
+  - 🇨🇦 CA Vless 66
+  - 🇨🇦 CA Vless 68
+  - 🇨🇦 CA Vless 7
+  - 🇨🇦 CA Vless 76
+  - 🇨🇦 CA Vless 79
+  - 🇨🇦 CA Vless 81
+  - 🇨🇦 CA Vless 89
+  - 🇨🇦 CA Vless 9
+  - 🇨🇦 CA Vless 92
+  - 🇨🇦 CA Vless 99
+  - 🌐 CR Vless 108
+  - 🌐 CW Vless 27
+  - 🌐 CY Vless 139
+  - 🌐 KZ Vless 110
+  - 🌐 KZ Vless 35
+  - 🌐 NZ Vless 117
+  - 🌐 RS Vless 73
+  - 🌐 RU Vless 118
   - DIRECT
 rules:
 - MATCH,Proxy
