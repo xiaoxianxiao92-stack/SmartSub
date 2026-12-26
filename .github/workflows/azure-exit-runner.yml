@@ -1,0 +1,74 @@
+name: SmartSub Azure Exit Verification (Self-Hosted)
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_candidates:
+        description: Maximum candidate nodes to verify
+        required: false
+        default: "20"
+        type: choice
+        options: ["20", "40", "100"]
+  schedule:
+    - cron: "27 21 * * *"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: smartsub-azure-exit-self-hosted
+  cancel-in-progress: false
+
+jobs:
+  azure-exit:
+    runs-on: [self-hosted, linux, x64, proxy-id-01]
+    timeout-minutes: 75
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify executor identity
+        run: |
+          test "$(hostname)" = "proxy-id-01"
+          test -x /usr/local/bin/mihomo || test -x /opt/mihomo/mihomo || test -x "$HOME/mihomo"
+          python3 --version
+
+      - name: Locate Mihomo
+        id: mihomo
+        run: |
+          if [ -x /usr/local/bin/mihomo ]; then echo 'path=/usr/local/bin/mihomo' >> "$GITHUB_OUTPUT";
+          elif [ -x /opt/mihomo/mihomo ]; then echo 'path=/opt/mihomo/mihomo' >> "$GITHUB_OUTPUT";
+          elif [ -x "$HOME/mihomo" ]; then echo "path=$HOME/mihomo" >> "$GITHUB_OUTPUT";
+          else echo 'Mihomo unavailable' >&2; exit 1; fi
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Run one Azure exit verification
+        run: |
+          python scripts/azure_exit_executor.py \
+            --input sub/high_quality_nodes.txt \
+            --mihomo "${{ steps.mihomo.outputs.path }}" \
+            --max-candidates "${{ inputs.max_candidates || '20' }}" \
+            --timeout 8 \
+            --concurrency 2 \
+            --total-budget 1500 \
+            --node-budget 90 \
+            --output-report azure_exit_report.json
+
+      - name: Validate baseline separation
+        run: python scripts/validate_azure_report.py azure_exit_report.json
+
+      - name: Upload Azure evidence artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: smartsub-azure-exit-${{ github.run_id }}
+          path: azure_exit_report.json
+          if-no-files-found: error
+          retention-days: 7

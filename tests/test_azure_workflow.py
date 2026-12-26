@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-WORKFLOW = Path(__file__).resolve().parents[1] / ".github/workflows/azure-exit.yml"
+WORKFLOW = Path(__file__).resolve().parents[1] / ".github/workflows/azure-exit-ssh-fallback.yml"
 
 
 class AzureExitWorkflowTests(unittest.TestCase):

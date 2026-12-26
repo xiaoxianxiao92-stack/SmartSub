@@ -9,9 +9,6 @@ on:
         default: "40"
         type: choice
         options: ["20", "40", "100"]
-  schedule:
-    - cron: "27 21 * * *"
-
 permissions:
   contents: write
   actions: read
