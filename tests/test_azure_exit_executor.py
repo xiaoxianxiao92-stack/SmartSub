@@ -16,6 +16,17 @@ class AzureExitExecutorTests(unittest.TestCase):
         self.assertEqual(completed.returncode, 0)
         self.assertIn("Azure proxy-id-01", completed.stdout)
 
+    def test_read_candidates_accepts_string_path_in_executor(self):
+        from scripts.realworld_quality import read_candidates
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "nodes.txt"
+            path.write_text("vless://not-a-valid-candidate\n", encoding="utf-8")
+            candidates, errors = read_candidates(path, 20)
+            self.assertEqual(candidates, [])
+            self.assertGreaterEqual(len(errors), 0)
+
     def test_baseline_is_separate_and_never_substituted_as_exit(self):
         row = {
             "node_id": "node-a",

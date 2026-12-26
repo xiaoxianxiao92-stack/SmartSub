@@ -100,7 +100,7 @@ def main(argv=None) -> int:
     if args.concurrency < 1 or args.max_candidates < 1:
         raise SystemExit("invalid concurrency or max-candidates")
 
-    candidates, parse_errors = read_candidates(args.input, args.max_candidates)
+    candidates, parse_errors = read_candidates(Path(args.input), args.max_candidates)
     if not candidates:
         raise SystemExit(f"No candidates parsed: {len(parse_errors)}")
 
