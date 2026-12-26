@@ -1449,22 +1449,25 @@ def score_result(result):
 
 
 def select_diverse(candidates, limit):
-    """Round-robin countries within the preferred region order."""
-    buckets = {}
-    for item in sorted(candidates, key=lambda n: (region_rank(n.get("country", "UNK")),
-                                                  n.get("country", "UNK"),
-                                                  n.get("protocol", ""), n.get("name", ""))):
-        buckets.setdefault(item.get("country", "UNK"), []).append(item)
-    countries = sorted(buckets, key=lambda country: (region_rank(country), country))
+    """Round-robin countries and protocols within the preferred region order."""
+    country_protocols = {}
+    for item in candidates:
+        country = item.get("country", "UNK")
+        protocol = item.get("protocol", "unknown")
+        country_protocols.setdefault(country, {}).setdefault(protocol, []).append(item)
+    countries = sorted(country_protocols, key=lambda country: (region_rank(country), country))
     selected = []
     while len(selected) < limit:
         advanced = False
         for country in countries:
-            if buckets[country]:
-                selected.append(buckets[country].pop(0))
-                advanced = True
-                if len(selected) >= limit:
-                    break
+            protocols = country_protocols[country]
+            for protocol in sorted(protocols):
+                bucket = protocols[protocol]
+                if bucket:
+                    selected.append(bucket.pop(0))
+                    advanced = True
+                    if len(selected) >= limit:
+                        return selected
         if not advanced:
             break
     return selected
