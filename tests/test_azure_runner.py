@@ -22,6 +22,11 @@ class AzureRunnerArchitectureTests(unittest.TestCase):
         self.assertIn("github.event_name != 'pull_request'", self.runner)
         self.assertIn("github.ref == 'refs/heads/main'", self.runner)
 
+    def test_primary_executor_preflight_reports_hostname_and_mihomo(self):
+        self.assertIn("Verify executor identity", self.runner)
+        self.assertIn("Verify Mihomo and collect executor diagnostics", self.runner)
+        self.assertIn("Mihomo unavailable", self.runner)
+
     def test_primary_is_scheduled_and_artifact_bounded(self):
         self.assertIn('cron: "27 21 * * *"', self.runner)
         self.assertIn("actions/upload-artifact@v4", self.runner)

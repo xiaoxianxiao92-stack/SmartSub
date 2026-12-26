@@ -31,17 +31,22 @@ jobs:
 
       - name: Verify executor identity
         run: |
+          printf 'runner=%s\n' "$(hostname)"
           test "$(hostname)" = "proxy-id-01"
-          test -x /usr/local/bin/mihomo || test -x /opt/mihomo/mihomo || test -x "$HOME/mihomo"
           python3 --version
 
-      - name: Locate Mihomo
+      - name: Verify Mihomo and collect executor diagnostics
         id: mihomo
         run: |
-          if [ -x /usr/local/bin/mihomo ]; then echo 'path=/usr/local/bin/mihomo' >> "$GITHUB_OUTPUT";
-          elif [ -x /opt/mihomo/mihomo ]; then echo 'path=/opt/mihomo/mihomo' >> "$GITHUB_OUTPUT";
-          elif [ -x "$HOME/mihomo" ]; then echo "path=$HOME/mihomo" >> "$GITHUB_OUTPUT";
-          else echo 'Mihomo unavailable' >&2; exit 1; fi
+          if [ -x /usr/local/bin/mihomo ]; then p=/usr/local/bin/mihomo;
+          elif [ -x /opt/mihomo/mihomo ]; then p=/opt/mihomo/mihomo;
+          elif [ -x "$HOME/mihomo" ]; then p="$HOME/mihomo";
+          else
+            printf 'Mihomo unavailable; checked /usr/local/bin/mihomo, /opt/mihomo/mihomo, %s/mihomo\n' "$HOME" >&2
+            exit 1
+          fi
+          printf 'path=%s\n' "$p" >> "$GITHUB_OUTPUT"
+          "$p" -v
 
       - name: Set up Python
         uses: actions/setup-python@v5
