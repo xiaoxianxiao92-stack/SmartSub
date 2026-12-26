@@ -110,6 +110,13 @@ def _apply_transport(proxy, transport, params):
         path = _get_param(params, 'path')
         if path:
             proxy['http-opts'] = {'path': [path]}
+    if transport in ('xhttp', 'splithttp'):
+        path = _get_param(params, 'path') or '/'
+        host = _get_param(params, 'host', 'hostHeader', 'ws-host')
+        xhttp_opts = {'path': path}
+        if host:
+            xhttp_opts['headers'] = {'Host': host}
+        proxy['xhttp-opts'] = xhttp_opts
 
 def _parse_vmess(url):
     payload = url[len('vmess://'):]
