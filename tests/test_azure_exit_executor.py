@@ -31,6 +31,14 @@ class AzureExitExecutorTests(unittest.TestCase):
         protocols = {"vless": 20}
         self.assertEqual(protocols, {"vless": 20})
 
+    def test_source_quality_and_source_cap_are_imported_and_callable(self):
+        candidates = [{"id": "n1", "source_domain": "raw.githubusercontent.com"},
+                      {"id": "n2", "source_domain": "feeds.example"}]
+        selected = azure.select_source_capped(candidates, 2, max_per_source=1)
+        self.assertEqual(len(selected), 2)
+        enriched = azure.enrich_source_quality([{"id": "n1", "node_id": "n1"}])
+        self.assertIn("source_quality", enriched[0])
+
     def test_report_source_quality_and_independent_targets_are_present(self):
         source = azure.summarize_exit({"node_id": "n1", "endpoint_id": "e1", "protocol": "vless", "transport": "ws",
                                        "category": "verification_failed", "usable": False, "passed": False,
