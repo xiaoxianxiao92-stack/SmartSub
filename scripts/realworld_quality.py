@@ -1466,6 +1466,47 @@ def score_result(result):
     return finalize_result(json.loads(json.dumps(result, default=str)))
 
 
+def enrich_source_quality(candidates, source_map_path=None):
+    """Attach redacted source quality metadata from runtime provenance if available."""
+    source_map = source_map_path or Path("runtime/node_source_map.jsonl")
+    by_node = {}
+    if source_map.is_file():
+        for line in source_map.read_text(encoding="utf-8-sig").splitlines():
+            try:
+                record = json.loads(line)
+            except Exception:
+                continue
+            if isinstance(record, dict):
+                node_id = record.get("node_id")
+                if node_id:
+                    by_node.setdefault(node_id, set()).add(record.get("source_domain") or "unknown")
+    for candidate in candidates:
+        domains = sorted(by_node.get(candidate.get("node_id") or candidate.get("id"), {"unknown"}))
+        candidate["source_domains"] = domains
+        candidate["source_domain"] = domains[0]
+        candidate["source_quality"] = (
+            "unknown" if domains == ["unknown"] or len(domains) == 0
+            else "diverse" if len(domains) >= 2
+            else "single"
+        )
+    return candidates
+
+
+def select_source_capped(selected, limit, max_per_source=4):
+    """Cap one source domain's share of a verification batch without deferred bypass."""
+    source_used = Counter()
+    capped = []
+    for candidate in selected:
+        source = candidate.get("source_domain") or "unknown"
+        if source_used[source] >= max_per_source:
+            continue
+        source_used[source] += 1
+        capped.append(candidate)
+        if len(capped) >= limit:
+            break
+    return capped[:limit]
+
+
 def select_diverse(candidates, limit):
     """Round-robin countries and protocols within the preferred region order."""
     country_protocols = {}
@@ -1659,7 +1700,9 @@ def main(argv=None):
     if not input_path.is_file() or not input_path.stat().st_size:
         raise SystemExit(f"Candidate input missing or empty: {input_path}")
     all_candidates, parse_errors = read_candidates(input_path, 100000)
-    candidates = select_diverse(all_candidates, args.max_candidates)
+    candidates = enrich_source_quality(all_candidates)
+    candidates = select_diverse(candidates, args.max_candidates)
+    candidates = select_source_capped(candidates, args.max_candidates, max_per_source=4)
     if not candidates:
         raise SystemExit(f"No candidates parsed: {len(parse_errors)}")
     mihomo = Path(args.mihomo).resolve()

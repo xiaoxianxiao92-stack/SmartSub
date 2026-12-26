@@ -53,6 +53,16 @@ class LegacyCompatibilityTests(unittest.TestCase):
         selected = rq.select_diverse(candidates, 3)
         self.assertEqual([x["country"] for x in selected], ["US", "US", "DE"])
 
+    def test_source_cap_prevents_one_domain_monopoly(self):
+        candidates = [
+            {"id": f"n{i}", "source_domain": "raw.githubusercontent.com" if i < 8 else "feed.example"}
+            for i in range(10)
+        ]
+        selected = rq.select_source_capped(candidates, 5, max_per_source=2)
+        domains = [item["source_domain"] for item in selected]
+        self.assertLessEqual(domains.count("raw.githubusercontent.com"), 2)
+        self.assertIn("feed.example", domains)
+
     def test_protocol_sampling_round_robins_before_filling_one_protocol(self):
         candidates = (
             [{"country": "US", "protocol": "vless", "name": f"v{i}"} for i in range(20)]
