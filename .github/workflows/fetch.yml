@@ -339,6 +339,10 @@ jobs:
           install -m 600 "$STAGING_DIR/raw_candidates.yaml" test_nodes_raw_candidates.yaml
           install -m 600 "$STAGING_DIR/raw_candidates.txt" test_nodes_raw_candidates.txt
 
+      - name: Clear stale real-world report
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
+        run: rm -f realworld_quality_report.json
+
       - name: Real-world app, exit-IP and DNS screening
         if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)) && steps.region_policy.outputs.bootstrap != 'true'
         id: realworld
@@ -515,6 +519,10 @@ jobs:
             git -C "$PUBLISH_DIR" reset --hard origin/main
 
             for file in "${files[@]}"; do
+              if [ "$file" = "realworld_quality_report.json" ] && [ "${{ steps.realworld.outcome }}" != "success" ]; then
+                echo "Skipping real-world report because the real-world step did not succeed."
+                continue
+              fi
               if [ -f "$GITHUB_WORKSPACE/$file" ]; then
                 mkdir -p "$PUBLISH_DIR/$(dirname "$file")"
                 cp "$GITHUB_WORKSPACE/$file" "$PUBLISH_DIR/$file"

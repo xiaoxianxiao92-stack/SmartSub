@@ -922,10 +922,14 @@ def check_proxy_rule_bypass(proxy_url, timeout, upstream_host=None):
         if sentinel.hit:
             return {"status": "direct_bypass_detected", "bypass": True,
                     "sentinel_hit": True, "http_status": probe.get("status", 0)}
-        if probe.get("status") in (403, 407, 502, 503, 0) or probe.get("error_category"):
+        category = probe.get("error_category")
+        conclusive_proxy_errors = {"proxy_auth_error", "proxy_path_error", "network_error",
+                                   "tls_handshake_failed", "connection_refused", "dns_failure",
+                                   "connection_reset", "empty_reply", "timeout"}
+        if category in conclusive_proxy_errors:
             return {"status": "proxy_rule_enforced", "bypass": False, "sentinel_hit": False,
                     "http_status": probe.get("status", 0),
-                    "proxy_result": probe.get("error_category") or f"http_{probe.get('status', 0)}"}
+                    "proxy_result": category}
         return {"status": "unknown", "bypass": None, "sentinel_hit": False,
                 "http_status": probe.get("status", 0), "reason": "no_conclusive_proxy_error"}
     finally:
@@ -1531,7 +1535,17 @@ def run_verification(candidates, worker, concurrency=4, total_budget=0, timeout=
             return row
         except Exception as exc:
             row = _unknown_row(candidate, True, "unexpected_error", "worker_exception")
-            row["failure"].update({"error_type": type(exc).__name__, "error": safe_text(exc, 180)})
+            row["failure"].update({
+                "error_type": type(exc).__name__,
+                "error_category": "probe_worker_exception",
+                "error": safe_text(exc, 180),
+            })
+            row["tunnel"]["process_cleanup"] = {
+                "terminated": False,
+                "killed": False,
+                "returncode": None,
+                "worker_managed_cleanup": False,
+            }
             return finalize_result(row)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=concurrency, thread_name_prefix="realworld") as pool:

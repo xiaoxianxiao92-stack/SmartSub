@@ -49,6 +49,12 @@ class WorkflowRetentionTests(unittest.TestCase):
         self.assertNotIn("Clear stale usable feed", self.text)
         self.assertNotIn("Fail closed for formal feed only", self.text)
 
+    def test_realworld_report_cannot_reuse_stale_or_failed_step_output(self):
+        self.assertIn("Clear stale real-world report", self.text)
+        self.assertIn("rm -f realworld_quality_report.json", self.text)
+        self.assertIn('steps.realworld.outcome }}" != "success"', self.text)
+        self.assertIn("Skipping real-world report because the real-world step did not succeed.", self.text)
+
     def test_candidate_and_realworld_pools_publish_only_after_validation(self):
         self.assertIn('--output-yaml "$STAGING_DIR/raw_candidates.yaml"', self.text)
         self.assertIn('./mihomo -t -f "$STAGING_DIR/raw_candidates.yaml"', self.text)

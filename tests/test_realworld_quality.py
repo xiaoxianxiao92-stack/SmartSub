@@ -531,6 +531,35 @@ class ConcurrencyAndBudgetTests(unittest.TestCase):
         self.assertEqual(max_active, 2)
         self.assertLess(elapsed, 2.0)
 
+    def test_worker_exception_is_not_misreported_as_a_pass(self):
+        candidates = [{"id": "node-exception", "name": "exception", "protocol": "vless", "country": "US"}]
+
+        def worker(candidate, port, dns_port, deadline):
+            raise RuntimeError("injected worker failure")
+
+        rows, _ = rq.run_verification(candidates, worker, concurrency=1, total_budget=10, timeout=1)
+        self.assertEqual(len(rows), 1)
+        self.assertTrue(rows[0]["attempted"])
+        self.assertEqual(rows[0]["category"], "verification_failed")
+        self.assertEqual(rows[0]["failure"]["stage"], "unexpected_error")
+        self.assertEqual(rows[0]["failure"]["reason"], "worker_exception")
+        self.assertEqual(rows[0]["failure"]["error_category"], "probe_worker_exception")
+        self.assertIn("process_cleanup", rows[0]["tunnel"])
+        self.assertFalse(rows[0]["passed"])
+
+    def test_ambiguous_bypass_probe_does_not_claim_proxy_rule_enforced(self):
+        with patch.object(rq, "curl", return_value={
+                "status": 502, "returncode": 0, "error": None,
+                "error_category": None, "via_proxy": True}), \
+             patch.object(rq, "_BypassSentinel") as sentinel_cls:
+            sentinel = sentinel_cls.return_value
+            sentinel.port = 19001
+            sentinel.hit = False
+            sentinel.start.return_value = sentinel
+            result = rq.check_proxy_rule_bypass("http://127.0.0.1:19001", 2)
+        self.assertEqual(result["status"], "unknown")
+        self.assertIsNone(result["bypass"])
+
     def test_total_budget_stops_queued_work_as_insufficient_sample(self):
         candidates = [{"id": f"node-{i}", "name": f"n{i}", "protocol": "vless", "country": "US"}
                       for i in range(4)]
