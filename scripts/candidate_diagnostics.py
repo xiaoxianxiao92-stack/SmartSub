@@ -13,10 +13,12 @@ def classify_http_and_tunnel(failure: dict) -> str:
     subreason = str((failure or {}).get("subreason") or "unknown")
     if "unexpected_eof" in upstream or "unexpected_eof" in subreason:
         return "tls_unexpected_eof"
-    if "tls_handshake" in upstream or error == "tls_handshake_failed":
-        return "tls_handshake_failed"
     if "websocket_handshake_http_409" in upstream:
         return "websocket_handshake_rejected"
+    if "tls_handshake" in upstream and ("http_403" in upstream or "http_500" in upstream or "http_530" in upstream):
+        return "mixed_tls_and_upstream_http"
+    if "tls_handshake" in upstream or error == "tls_handshake_failed":
+        return "tls_handshake_failed"
     if "upstream_connect_http_403" in upstream:
         return "upstream_http_403_unattributed"
     if "upstream_connect_http_500" in upstream:

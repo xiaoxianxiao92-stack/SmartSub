@@ -73,6 +73,11 @@ class AzureExitExecutorTests(unittest.TestCase):
         self.assertEqual(summary["category"]["mihomo_probe_http_error"], 2)
         self.assertEqual(summary["upstream_error"]["upstream_tls_handshake_failure"], 1)
 
+    def test_mixed_tls_and_http_evidence_is_not_overattributed(self):
+        from scripts.candidate_diagnostics import classify_http_and_tunnel
+        self.assertEqual(classify_http_and_tunnel({"upstream_error": "websocket_handshake_http_409", "error_category": "tls_handshake_failed"}), "websocket_handshake_rejected")
+        self.assertEqual(classify_http_and_tunnel({"upstream_error": "upstream_tls_handshake_failure|upstream_connect_http_403", "error_category": "tls_handshake_failed"}), "mixed_tls_and_upstream_http")
+
     def test_http_and_websocket_failures_are_not_attributed_without_stage_evidence(self):
         cases = (
             ({"category": "mihomo_probe_http_error", "upstream_error": "upstream_connect_http_403"}, "upstream_http_403_unattributed"),

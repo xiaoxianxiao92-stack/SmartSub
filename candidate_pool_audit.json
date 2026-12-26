@@ -18,5 +18,41 @@
   "unique_endpoint_count": 150,
   "duplicate_endpoint_groups": 0,
   "duplicate_extra_count": 0,
-  "parse_errors": 0
+  "parse_errors": 0,
+  "source_audit": {
+    "source_entries": 1278,
+    "source_domains": 82,
+    "top_source_domains": [
+      "raw.githubusercontent.com",
+      "github.com",
+      "proxyworkbench.com",
+      "img.shields.io",
+      "hiddify.com"
+    ],
+    "source_kinds": {
+      "subscription": 1198,
+      "page": 80
+    }
+  },
+  "three_run_comparison": {
+    "f91cd6f": {
+      "usable": 0,
+      "fully_verified": 0,
+      "vless": 20,
+      "ws": 19,
+      "grpc": 1
+    },
+    "8184591": {
+      "usable": 0,
+      "fully_verified": 0,
+      "vless": 20
+    },
+    "ff2bd6d": {
+      "usable": 0,
+      "fully_verified": 0,
+      "vless": 20,
+      "ws": 19,
+      "grpc": 1
+    }
+  }
 }
