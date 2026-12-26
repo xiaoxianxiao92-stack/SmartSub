@@ -561,6 +561,24 @@ def curl(proxy, url, timeout, body=False):
                 "error_category": "probe_launch_error", "via_proxy": True}
 
 
+def classify_multi_target_http(statuses):
+    """Attribute HTTP status only after repeated independent targets agree."""
+    flat = [int(status or 0) for status in statuses]
+    if not flat:
+        return {"status": "unknown", "outcome": "target_unobserved", "attribution": "unknown"}
+    from collections import Counter
+    counts = Counter(flat)
+    status, count = counts.most_common(1)[0]
+    if len(flat) >= 2 and count >= 2:
+        if status in (403, 451):
+            return {"status": status, "outcome": "target_or_network_policy_repeated", "attribution": "target_or_network_policy"}
+        if 500 <= status <= 599:
+            return {"status": status, "outcome": "target_server_error_repeated", "attribution": "target_or_upstream_service"}
+    if len(set(flat)) == 1:
+        return {"status": status, "outcome": "target_status_consistent", "attribution": "target_or_proxy_unattributed"}
+    return {"status": status, "outcome": "target_status_mixed", "attribution": "unknown"}
+
+
 def classify_app_probe(name, probe, accepted):
     """Keep meaningful HTTP statuses and separate timeout/refusal/region/outage."""
     status = int(probe.get("status") or 0)

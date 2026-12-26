@@ -247,6 +247,14 @@ class DnsAndPathTests(unittest.TestCase):
 
 
 class AppProbeTests(unittest.TestCase):
+    def test_multi_target_http_status_requires_repeated_or_consistent_evidence(self):
+        repeated_403 = rq.classify_multi_target_http([403, 403, 200])
+        self.assertEqual(repeated_403["attribution"], "target_or_network_policy")
+        mixed = rq.classify_multi_target_http([403, 500, 200])
+        self.assertEqual(mixed["attribution"], "unknown")
+        consistent_500 = rq.classify_multi_target_http([500, 500])
+        self.assertEqual(consistent_500["attribution"], "target_or_upstream_service")
+
     def test_meaningful_401_and_302_are_preserved_as_reachable(self):
         auth = rq.classify_app_probe("chatgpt", {"status": 401, "returncode": 0}, {200, 301, 302, 401})
         self.assertTrue(auth["ok"])
