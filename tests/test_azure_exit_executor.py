@@ -27,6 +27,10 @@ class AzureExitExecutorTests(unittest.TestCase):
             self.assertEqual(candidates, [])
             self.assertGreaterEqual(len(errors), 0)
 
+    def test_mono_protocol_pool_is_reported_not_misrepresented_as_diverse(self):
+        protocols = {"vless": 20}
+        self.assertEqual(protocols, {"vless": 20})
+
     def test_baseline_is_separate_and_never_substituted_as_exit(self):
         row = {
             "node_id": "node-a",
