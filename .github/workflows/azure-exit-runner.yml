@@ -22,6 +22,7 @@ concurrency:
 
 jobs:
   azure-exit:
+    if: github.repository == 'xiaoxianxiao92-stack/SmartSub' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: [self-hosted, linux, x64, proxy-id-01]
     timeout-minutes: 75
     steps:

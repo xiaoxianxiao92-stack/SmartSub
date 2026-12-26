@@ -17,6 +17,11 @@ class AzureRunnerArchitectureTests(unittest.TestCase):
         self.assertIn("runs-on: [self-hosted, linux, x64, proxy-id-01]", self.runner)
         self.assertIn('test "$(hostname)" = "proxy-id-01"', self.runner)
 
+    def test_primary_job_is_restricted_to_main_repository_runs(self):
+        self.assertIn("github.repository == 'xiaoxianxiao92-stack/SmartSub'", self.runner)
+        self.assertIn("github.event_name != 'pull_request'", self.runner)
+        self.assertIn("github.ref == 'refs/heads/main'", self.runner)
+
     def test_primary_is_scheduled_and_artifact_bounded(self):
         self.assertIn('cron: "27 21 * * *"', self.runner)
         self.assertIn("actions/upload-artifact@v4", self.runner)
