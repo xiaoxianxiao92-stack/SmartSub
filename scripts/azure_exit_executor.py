@@ -17,8 +17,13 @@ from pathlib import Path
 
 import yaml
 
-from scripts.identity import node_id, endpoint_id
-from scripts.realworld_quality import (
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from identity import node_id, endpoint_id
+from realworld_quality import (
     APP_PROBES,
     PortAllocator,
     classify_app_probe,

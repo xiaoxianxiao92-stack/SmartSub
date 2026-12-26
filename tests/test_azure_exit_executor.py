@@ -5,6 +5,17 @@ from scripts import azure_exit_executor as azure
 
 
 class AzureExitExecutorTests(unittest.TestCase):
+    def test_direct_script_imports_are_resolvable(self):
+        import subprocess
+        completed = subprocess.run(
+            ["python", "scripts/azure_exit_executor.py", "--help"],
+            capture_output=True,
+            text=True,
+            timeout=20,
+        )
+        self.assertEqual(completed.returncode, 0)
+        self.assertIn("Azure proxy-id-01", completed.stdout)
+
     def test_baseline_is_separate_and_never_substituted_as_exit(self):
         row = {
             "node_id": "node-a",
