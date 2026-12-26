@@ -24,8 +24,13 @@ class AzureRunnerArchitectureTests(unittest.TestCase):
 
     def test_primary_executor_preflight_reports_hostname_and_mihomo(self):
         self.assertIn("Verify executor identity", self.runner)
-        self.assertIn("Verify Mihomo and collect executor diagnostics", self.runner)
-        self.assertIn("Mihomo unavailable", self.runner)
+        self.assertIn("Prepare Mihomo and collect executor diagnostics", self.runner)
+
+    def test_primary_bootstraps_mihomo_without_sudo(self):
+        self.assertIn("Prepare Mihomo and collect executor diagnostics", self.runner)
+        self.assertIn("scripts/download_mihomo.py", self.runner)
+        self.assertIn("$HOME/.smartsub/bin/mihomo", self.runner)
+        self.assertIn("sha256sum", self.runner)
 
     def test_primary_is_scheduled_and_artifact_bounded(self):
         self.assertIn('cron: "27 21 * * *"', self.runner)

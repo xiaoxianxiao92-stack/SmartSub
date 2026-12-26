@@ -35,18 +35,23 @@ jobs:
           test "$(hostname)" = "proxy-id-01"
           python3 --version
 
-      - name: Verify Mihomo and collect executor diagnostics
+      - name: Prepare Mihomo and collect executor diagnostics
         id: mihomo
         run: |
           if [ -x /usr/local/bin/mihomo ]; then p=/usr/local/bin/mihomo;
           elif [ -x /opt/mihomo/mihomo ]; then p=/opt/mihomo/mihomo;
           elif [ -x "$HOME/mihomo" ]; then p="$HOME/mihomo";
           else
-            printf 'Mihomo unavailable; checked /usr/local/bin/mihomo, /opt/mihomo/mihomo, %s/mihomo\n' "$HOME" >&2
-            exit 1
+            mkdir -p "$HOME/.smartsub/bin"
+            python scripts/download_mihomo.py --output "$HOME/.smartsub/bin/mihomo"
+            chmod 700 "$HOME/.smartsub/bin/mihomo"
+            sha=$(sha256sum "$HOME/.smartsub/bin/mihomo" | awk '{print $1}')
+            test -n "$sha"
+            p="$HOME/.smartsub/bin/mihomo"
           fi
-          printf 'path=%s\n' "$p" >> "$GITHUB_OUTPUT"
+          test -x "$p"
           "$p" -v
+          printf 'path=%s\n' "$p" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python
         uses: actions/setup-python@v5
