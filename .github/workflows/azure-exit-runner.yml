@@ -43,7 +43,7 @@ jobs:
           elif [ -x "$HOME/mihomo" ]; then p="$HOME/mihomo";
           else
             mkdir -p "$HOME/.smartsub/bin"
-            python scripts/download_mihomo.py --output "$HOME/.smartsub/bin/mihomo"
+            python3 scripts/download_mihomo.py --output "$HOME/.smartsub/bin/mihomo"
             chmod 700 "$HOME/.smartsub/bin/mihomo"
             sha=$(sha256sum "$HOME/.smartsub/bin/mihomo" | awk '{print $1}')
             test -n "$sha"

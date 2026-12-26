@@ -28,7 +28,7 @@ class AzureRunnerArchitectureTests(unittest.TestCase):
 
     def test_primary_bootstraps_mihomo_without_sudo(self):
         self.assertIn("Prepare Mihomo and collect executor diagnostics", self.runner)
-        self.assertIn("scripts/download_mihomo.py", self.runner)
+        self.assertIn("python3 scripts/download_mihomo.py", self.runner)
         self.assertIn("$HOME/.smartsub/bin/mihomo", self.runner)
         self.assertIn("sha256sum", self.runner)
 
