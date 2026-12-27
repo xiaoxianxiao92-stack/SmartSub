@@ -93,7 +93,9 @@ def summarize_exit(row: dict) -> dict:
             "category": failure.get("category"),
             "subreason": failure.get("subreason"),
             "error_category": failure.get("error_category"),
+            "probe_error_category": failure.get("probe_error_category") or failure.get("error_category"),
             "upstream_error": failure.get("upstream_error"),
+            "upstream_errors": failure.get("upstream_errors") or ([failure.get("upstream_error")] if failure.get("upstream_error") else []),
             "return_code": failure.get("return_code"),
             "mihomo_log_tail": safe_text(failure.get("mihomo_log_tail", ""), 1200),
             "diagnostic_class": classify_http_and_tunnel(failure),
@@ -110,12 +112,14 @@ def summarize_failures(evidence: list[dict]) -> dict:
     category = Counter(str((row.get("failure") or {}).get("category") or "unknown") for row in evidence)
     error_category = Counter(str((row.get("failure") or {}).get("error_category") or "unknown") for row in evidence)
     upstream = Counter(str((row.get("failure") or {}).get("upstream_error") or "unknown") for row in evidence)
+    probe_error = Counter(str((row.get("failure") or {}).get("probe_error_category") or "unknown") for row in evidence)
     return {
         "protocol": dict(sorted(protocol.items(), key=lambda item: (-item[1], item[0]))),
         "stage": dict(sorted(stage.items(), key=lambda item: (-item[1], item[0]))),
         "reason": dict(sorted(reason.items(), key=lambda item: (-item[1], item[0]))),
         "category": dict(sorted(category.items(), key=lambda item: (-item[1], item[0]))),
         "error_category": dict(sorted(error_category.items(), key=lambda item: (-item[1], item[0]))),
+        "probe_error_category": dict(sorted(probe_error.items(), key=lambda item: (-item[1], item[0]))),
         "upstream_error": dict(sorted(upstream.items(), key=lambda item: (-item[1], item[0]))),
     }
 

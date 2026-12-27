@@ -121,6 +121,48 @@ class AzureExitExecutorTests(unittest.TestCase):
             with self.subTest(expected=expected):
                 self.assertEqual(azure.classify_http_and_tunnel(failure), expected)
 
+
+    def test_probe_timeout_is_separate_from_mihomo_upstream_evidence(self):
+        from scripts.cloud_robot import classify_mihomo_failure, classify_mihomo_log
+        probe = classify_mihomo_failure(True, None, True, curl_returncode=28, timed_out=True)
+        upstream = classify_mihomo_log("proxy: remote error: tls: handshake failure")
+        self.assertEqual(probe["category"], "mihomo_probe_timeout")
+        self.assertEqual(probe["probe_error_category"], "timeout")
+        self.assertEqual(upstream["upstream_error"], "upstream_tls_handshake_failure")
+
+    def test_probe_timeout_and_upstream_http_403_remain_distinct(self):
+        from scripts.cloud_robot import classify_mihomo_failure, classify_mihomo_log
+        probe = classify_mihomo_failure(True, None, True, curl_returncode=28, timed_out=True)
+        upstream = classify_mihomo_log("connect error: unexpected status: 403 Forbidden")
+        self.assertEqual(probe["probe_error_category"], "timeout")
+        self.assertEqual(upstream["upstream_error"], "upstream_connect_http_403")
+
+    def test_mihomo_log_classifier_preserves_multiple_upstream_failures(self):
+        from scripts.cloud_robot import classify_mihomo_log
+        result = classify_mihomo_log(
+            "connect error: unexpected status: 403 Forbidden\\n"
+            "failed to dial WebSocket: unexpected status: 409 Conflict\\n"
+            "remote error: tls: handshake failure"
+        )
+        self.assertEqual(result["upstream_errors"], [
+            "websocket_handshake_http_409",
+            "upstream_connect_http_403",
+            "upstream_tls_handshake_failure",
+        ])
+
+    def test_summarized_failure_exposes_probe_and_upstream_fields_separately(self):
+        result = azure.summarize_exit({
+            "node_id": "n1", "endpoint_id": "e1", "protocol": "vless", "transport": "ws",
+            "category": "verification_failed", "usable": False, "passed": False,
+            "exit_identity": {}, "dns": {}, "apps": {},
+            "failure": {"error_category": "timeout", "probe_error_category": "timeout",
+                        "upstream_error": "upstream_connect_http_403",
+                        "upstream_errors": ["upstream_connect_http_403"]},
+            "tunnel": {},
+        })
+        self.assertEqual(result["failure"]["probe_error_category"], "timeout")
+        self.assertEqual(result["failure"]["upstream_error"], "upstream_connect_http_403")
+
     def test_baseline_failure_is_unknown_not_candidate_evidence(self):
         with patch.object(azure, "utc_now", return_value="2026-12-26T00:00:00Z"), \
              patch("urllib.request.urlopen", side_effect=OSError("offline")):

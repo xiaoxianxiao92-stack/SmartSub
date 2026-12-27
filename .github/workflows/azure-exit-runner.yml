@@ -110,8 +110,15 @@ jobs:
                   break
               if not restored:
                   print("WARNING: no recent source-map artifact found; provenance stays unknown and will not cap candidates")
+          except urllib.error.HTTPError as exc:
+              try:
+                  body = exc.read(2048).decode("utf-8", "replace")
+              except Exception:
+                  body = ""
+              print(f"WARNING: source-map restore HTTP {exc.code} for {exc.url}; "
+                    f"response={body[:1000]!r}; provenance stays unknown")
           except Exception as exc:
-              print(f"WARNING: source-map restore failed ({type(exc).__name__}); provenance stays unknown and will not cap candidates")
+              print(f"WARNING: source-map restore failed ({type(exc).__name__}: {exc}); provenance stays unknown")
           PY
 
       - name: Run one Azure exit verification
