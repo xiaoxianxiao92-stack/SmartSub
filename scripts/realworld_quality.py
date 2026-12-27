@@ -1467,10 +1467,11 @@ def score_result(result):
 
 
 def enrich_source_quality(candidates, source_map_path=None):
-    """Attach redacted source quality metadata from runtime provenance if available."""
-    source_map = source_map_path or Path("runtime/node_source_map.jsonl")
+    """Attach provenance metadata without treating missing provenance as one source."""
+    source_map = Path(source_map_path or os.getenv("SMARTSUB_SOURCE_MAP", "runtime/node_source_map.jsonl"))
     by_node = {}
-    if source_map.is_file():
+    map_available = source_map.is_file()
+    if map_available:
         for line in source_map.read_text(encoding="utf-8-sig").splitlines():
             try:
                 record = json.loads(line)
@@ -1478,14 +1479,21 @@ def enrich_source_quality(candidates, source_map_path=None):
                 continue
             if isinstance(record, dict):
                 node_id = record.get("node_id")
-                if node_id:
-                    by_node.setdefault(node_id, set()).add(record.get("source_domain") or "unknown")
+                domain = str(record.get("source_domain") or "").strip().lower().rstrip(".")
+                if node_id and domain:
+                    by_node.setdefault(node_id, set()).add(domain)
     for candidate in candidates:
-        domains = sorted(by_node.get(candidate.get("node_id") or candidate.get("id"), {"unknown"}))
+        node_id = candidate.get("node_id") or candidate.get("id")
+        domains = sorted(by_node.get(node_id, set()))
+        candidate["source_map_status"] = (
+            "matched" if domains else "unmatched" if map_available else "missing"
+        )
+        if not domains:
+            domains = ["unknown"]
         candidate["source_domains"] = domains
         candidate["source_domain"] = domains[0]
         candidate["source_quality"] = (
-            "unknown" if domains == ["unknown"] or len(domains) == 0
+            "unknown" if domains == ["unknown"]
             else "diverse" if len(domains) >= 2
             else "single"
         )
@@ -1493,15 +1501,19 @@ def enrich_source_quality(candidates, source_map_path=None):
 
 
 def select_source_capped(selected, limit, max_per_source=4):
-    """Cap one source domain's share of a verification batch without deferred bypass."""
+    """Cap verified source domains; unknown provenance is never collapsed into one source."""
+    if limit <= 0:
+        return []
     source_used = Counter()
     capped = []
     for candidate in selected:
-        source = candidate.get("source_domain") or "unknown"
-        if source_used[source] >= max_per_source:
-            continue
-        source_used[source] += 1
-        capped.append(candidate)
+        source = str(candidate.get("source_domain") or "unknown").strip().lower()
+        if not source or source == "unknown":
+            # Unknown means unverified provenance, not proof that all nodes share one feed.
+            capped.append(candidate)
+        elif source_used[source] < max_per_source:
+            source_used[source] += 1
+            capped.append(candidate)
         if len(capped) >= limit:
             break
     return capped[:limit]

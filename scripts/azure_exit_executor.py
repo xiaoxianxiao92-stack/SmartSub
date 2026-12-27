@@ -95,6 +95,7 @@ def summarize_exit(row: dict) -> dict:
             "error_category": failure.get("error_category"),
             "upstream_error": failure.get("upstream_error"),
             "return_code": failure.get("return_code"),
+            "mihomo_log_tail": safe_text(failure.get("mihomo_log_tail", ""), 1200),
             "diagnostic_class": classify_http_and_tunnel(failure),
         },
         "process_cleanup": (row.get("tunnel") or {}).get("process_cleanup") or {},
@@ -134,8 +135,12 @@ def main(argv=None) -> int:
     if args.concurrency < 1 or args.max_candidates < 1:
         raise SystemExit("invalid concurrency or max-candidates")
 
-    candidates, parse_errors = read_candidates(Path(args.input), args.max_candidates)
+    # Read the full parsed pool before applying the verification batch limit.
+    # Applying the limit here used to hide candidates before source balancing.
+    candidates, parse_errors = read_candidates(Path(args.input), 100000)
+    candidates_available = len(candidates)
     candidates = enrich_source_quality(candidates)
+    source_map_status = dict(Counter(candidate.get("source_map_status", "unknown") for candidate in candidates))
     candidates = select_source_capped(candidates, args.max_candidates, max_per_source=4)
     if not candidates:
         raise SystemExit(f"No candidates parsed: {len(parse_errors)}")
@@ -168,12 +173,15 @@ def main(argv=None) -> int:
         "elapsed_seconds": elapsed,
         "baseline": direct_baseline(),
         "independent_targets": [
-            {"name": "cloudflare_generate_204", "url": "https://www.cloudflare.com/cdn-cgi/trace", "status": "planned"},
-            {"name": "google_generate_204", "url": "https://www.google.com/generate_204", "status": "planned"},
-            {"name": "example_https", "url": "https://example.com", "status": "planned"},
+            {"name": "cloudflare_generate_204", "url": "https://www.cloudflare.com/cdn-cgi/trace",
+             "status": "not_run", "reason": "not_independently_probed_by_this_executor"},
+            {"name": "google_generate_204", "url": "https://www.google.com/generate_204",
+             "status": "not_run", "reason": "not_independently_probed_by_this_executor"},
+            {"name": "example_https", "url": "https://example.com",
+             "status": "not_run", "reason": "not_independently_probed_by_this_executor"},
         ],
         "summary": {
-            "candidates_available": len(candidates) + len(parse_errors),
+            "candidates_available": candidates_available,
             "candidates_selected": len(candidates),
             "candidates_tested": sum(1 for row in details if row.get("attempted", True)),
             "fully_verified": sum(1 for row in details if row.get("category") == "fully_verified"),
@@ -186,6 +194,8 @@ def main(argv=None) -> int:
         "source_quality_summary": {
             "source_domains": sorted({domain for candidate in candidates for domain in candidate.get("source_domains", [candidate.get("source_domain", "unknown")])}),
             "source_quality": dict(Counter(candidate.get("source_quality", "unknown") for candidate in candidates)),
+            "source_map_status": source_map_status,
+            "unknown_source_candidates": sum(1 for candidate in candidates if candidate.get("source_domain") == "unknown"),
             "mono_protocol_pool": len(protocol_counts) == 1,
         },
         "results": evidence,
