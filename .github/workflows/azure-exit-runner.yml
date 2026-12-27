@@ -116,7 +116,8 @@ jobs:
                   body = ""
               print(f"WARNING: source-map restore HTTP {exc.code} for {exc.url}; response={body[:1000]!r}; provenance stays unknown")
           except Exception as exc:
-              print(f"WARNING: source-map restore failed ({type(exc).__name__}: {exc}); provenance stays unknown")          PY
+              print(f"WARNING: source-map restore failed ({type(exc).__name__}: {exc}); provenance stays unknown")
+          PY
 
       - name: Run SmartSub unit tests
         run: python -m unittest discover -s tests -v
