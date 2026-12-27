@@ -118,6 +118,9 @@ jobs:
           except Exception as exc:
               print(f"WARNING: source-map restore failed ({type(exc).__name__}: {exc}); provenance stays unknown")          PY
 
+      - name: Run SmartSub unit tests
+        run: python -m unittest discover -s tests -v
+
       - name: Run one Azure exit verification
         run: |
           python scripts/azure_exit_executor.py \
