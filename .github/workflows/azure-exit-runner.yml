@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/azure_exit_executor.py"
       - "scripts/realworld_quality.py"
+      - "scripts/cloud_robot.py"
       - ".github/workflows/azure-exit-runner.yml"
   workflow_dispatch:
     inputs:
@@ -84,42 +85,38 @@ jobs:
               with urllib.request.urlopen(req, timeout=30) as response:
                   return response.read()
           try:
-              runs = json.loads(get(api + "/actions/workflows/fetch.yml/runs?branch=main&status=success&per_page=10"))
+              # Listing artifacts at repository scope avoids depending on a workflow-runs
+              # lookup that can fail independently of artifact read permissions.
+              payload = json.loads(get(api + "/actions/artifacts?per_page=100"))
+              artifacts = [item for item in payload.get("artifacts", [])
+                           if item.get("name", "").startswith("node-source-map-")
+                           and not item.get("expired")]
+              artifacts.sort(key=lambda item: item.get("created_at", ""), reverse=True)
               restored = False
-              for run in runs.get("workflow_runs", []):
-                  run_id = run.get("id")
-                  if not run_id:
-                      continue
-                  artifacts = json.loads(get(api + f"/actions/runs/{run_id}/artifacts?per_page=100"))
-                  wanted = f"node-source-map-{run_id}"
-                  artifact = next((item for item in artifacts.get("artifacts", [])
-                                   if item.get("name") == wanted and not item.get("expired")), None)
-                  if not artifact:
-                      continue
+              for artifact in artifacts:
                   archive = get(api + f"/actions/artifacts/{artifact['id']}/zip")
                   with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
                       member = next((name for name in bundle.namelist()
                                      if name.endswith("node_source_map.jsonl")), None)
                       if not member:
+                          print(f"source-map artifact {artifact.get('name')} has no node_source_map.jsonl")
                           continue
                       target = pathlib.Path("runtime/node_source_map.jsonl")
                       target.parent.mkdir(parents=True, exist_ok=True)
                       target.write_bytes(bundle.read(member))
-                  print(f"restored_source_map_from_fetch_run={run_id}")
+                  print(f"restored_source_map_artifact={artifact.get('name')} created_at={artifact.get('created_at')}")
                   restored = True
                   break
               if not restored:
-                  print("WARNING: no recent source-map artifact found; provenance stays unknown and will not cap candidates")
+                  print(f"WARNING: no unexpired node-source-map artifact found among {len(payload.get('artifacts', []))} listed artifacts; provenance stays unknown")
           except urllib.error.HTTPError as exc:
               try:
                   body = exc.read(2048).decode("utf-8", "replace")
               except Exception:
                   body = ""
-              print(f"WARNING: source-map restore HTTP {exc.code} for {exc.url}; "
-                    f"response={body[:1000]!r}; provenance stays unknown")
+              print(f"WARNING: source-map restore HTTP {exc.code} for {exc.url}; response={body[:1000]!r}; provenance stays unknown")
           except Exception as exc:
-              print(f"WARNING: source-map restore failed ({type(exc).__name__}: {exc}); provenance stays unknown")
-          PY
+              print(f"WARNING: source-map restore failed ({type(exc).__name__}: {exc}); provenance stays unknown")          PY
 
       - name: Run one Azure exit verification
         run: |
