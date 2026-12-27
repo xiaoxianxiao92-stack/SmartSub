@@ -172,9 +172,9 @@ def classify_curl_error(stderr):
 def classify_mihomo_log(raw):
  text=raw.decode("utf-8","replace") if isinstance(raw,bytes) else str(raw)
  evidence=[]
- for match in re.finditer(r"failed to dial WebSocket: unexpected status: (\\d{3})",text,re.I):
+ for match in re.finditer(r"failed to dial WebSocket: unexpected status: (\d{3})",text,re.I):
   evidence.append(f"websocket_handshake_http_{match.group(1)}")
- for match in re.finditer(r"connect error: unexpected status: (\\d{3})",text,re.I):
+ for match in re.finditer(r"connect error: unexpected status: (\d{3})",text,re.I):
   evidence.append(f"upstream_connect_http_{match.group(1)}")
  if re.search(r"remote error: tls: handshake failure",text,re.I):
   evidence.append("upstream_tls_handshake_failure")
