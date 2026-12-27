@@ -46,6 +46,17 @@ class AzureExitExecutorTests(unittest.TestCase):
         self.assertEqual(source["protocol"], "vless")
         self.assertEqual(source["transport"], "ws")
 
+    def test_failure_log_tail_is_preserved_but_secrets_are_redacted(self):
+        source = azure.summarize_exit({
+            "node_id": "n1", "endpoint_id": "e1", "protocol": "vless", "transport": "ws",
+            "category": "verification_failed", "usable": False, "passed": False,
+            "exit_identity": {}, "dns": {}, "apps": {},
+            "failure": {"mihomo_log_tail": "password: private-value\\nupstream TLS handshake failed"},
+            "tunnel": {},
+        })
+        self.assertIn("upstream TLS handshake failed", source["failure"]["mihomo_log_tail"])
+        self.assertNotIn("private-value", source["failure"]["mihomo_log_tail"])
+
     def test_baseline_is_separate_and_never_substituted_as_exit(self):
         row = {
             "node_id": "node-a",
