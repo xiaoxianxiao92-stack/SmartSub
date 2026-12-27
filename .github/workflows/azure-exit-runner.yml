@@ -1,6 +1,12 @@
 name: SmartSub Azure Exit Verification (Self-Hosted)
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/azure_exit_executor.py"
+      - "scripts/realworld_quality.py"
+      - ".github/workflows/azure-exit-runner.yml"
   workflow_dispatch:
     inputs:
       max_candidates:
