@@ -81,7 +81,7 @@ class LegacyCompatibilityTests(unittest.TestCase):
         candidates = [{"id": "n1", "node_id": "n1"}]
         with tempfile.TemporaryDirectory() as td:
             source_map = Path(td) / "node_source_map.jsonl"
-            source_map.write_text(json.dumps({"node_id": "n1", "source_domain": "Feeds.Example"}) + "\\n",
+            source_map.write_text(json.dumps({"node_id": "n1", "source_domain": "Feeds.Example"}) + "\n",
                                   encoding="utf-8")
             enriched = rq.enrich_source_quality(candidates, source_map)
         self.assertEqual(enriched[0]["source_map_status"], "matched")
