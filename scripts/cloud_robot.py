@@ -130,7 +130,7 @@ def classify_mihomo_failure(process_started, return_code, port_ready, curl_retur
  if not port_ready:
   return {"category":"mihomo_proxy_port_not_ready","subreason":"listener_missing"}
  if timed_out or curl_returncode == 28:
-  return {"category":"mihomo_probe_timeout","subreason":"probe_deadline"}
+  return {"category":"mihomo_probe_timeout","subreason":"probe_deadline","probe_error_category":"timeout"}
  if curl_returncode not in (None,0):
   return {"category":"mihomo_probe_http_error","subreason":"node_connection_failed" if re.search(r"connect|proxy|tunnel|reset|refused",stderr,re.I) else "curl_error"}
  return {"category":"mihomo_probe_http_error","subreason":f"unexpected_http_status_{http_status}"}
@@ -171,15 +171,20 @@ def classify_curl_error(stderr):
 
 def classify_mihomo_log(raw):
  text=raw.decode("utf-8","replace") if isinstance(raw,bytes) else str(raw)
- match=re.search(r"failed to dial WebSocket: unexpected status: (\d{3})",text,re.I)
- if match:return {"upstream_error":f"websocket_handshake_http_{match.group(1)}"}
- match=re.search(r"connect error: unexpected status: (\d{3})",text,re.I)
- if match:return {"upstream_error":f"upstream_connect_http_{match.group(1)}"}
+ evidence=[]
+ for match in re.finditer(r"failed to dial WebSocket: unexpected status: (\\d{3})",text,re.I):
+  evidence.append(f"websocket_handshake_http_{match.group(1)}")
+ for match in re.finditer(r"connect error: unexpected status: (\\d{3})",text,re.I):
+  evidence.append(f"upstream_connect_http_{match.group(1)}")
  if re.search(r"remote error: tls: handshake failure",text,re.I):
-  return {"upstream_error":"upstream_tls_handshake_failure"}
- if re.search(r"remote error: tls:",text,re.I):
-  return {"upstream_error":"upstream_tls_error"}
- return {}
+  evidence.append("upstream_tls_handshake_failure")
+ elif re.search(r"remote error: tls:",text,re.I):
+  evidence.append("upstream_tls_error")
+ if not evidence:
+  return {}
+ unique=list(dict.fromkeys(evidence))
+ return {"upstream_error":unique[0] if len(unique)==1 else "|".join(unique),
+         "upstream_errors":unique}
 
 def probe_one(candidate,mihomo,work_dir,port,timeout,bootstrap=False,diagnostics_dir=None):
  config_path=work_dir/"probe.yaml"; log_path=work_dir/"mihomo.log"
