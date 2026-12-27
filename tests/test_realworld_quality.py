@@ -63,6 +63,30 @@ class LegacyCompatibilityTests(unittest.TestCase):
         self.assertLessEqual(domains.count("raw.githubusercontent.com"), 2)
         self.assertIn("feed.example", domains)
 
+    def test_unknown_source_does_not_collapse_candidate_pool(self):
+        candidates = [{"id": f"n{i}", "source_domain": "unknown"} for i in range(10)]
+        selected = rq.select_source_capped(candidates, 10, max_per_source=2)
+        self.assertEqual(len(selected), 10)
+
+    def test_missing_source_map_is_explicit_and_keeps_unknown_provenance(self):
+        candidates = [{"id": "n1", "node_id": "n1"}]
+        with tempfile.TemporaryDirectory() as td:
+            missing = Path(td) / "missing.jsonl"
+            enriched = rq.enrich_source_quality(candidates, missing)
+        self.assertEqual(enriched[0]["source_map_status"], "missing")
+        self.assertEqual(enriched[0]["source_domain"], "unknown")
+        self.assertEqual(enriched[0]["source_quality"], "unknown")
+
+    def test_source_map_matches_node_fingerprint(self):
+        candidates = [{"id": "n1", "node_id": "n1"}]
+        with tempfile.TemporaryDirectory() as td:
+            source_map = Path(td) / "node_source_map.jsonl"
+            source_map.write_text(json.dumps({"node_id": "n1", "source_domain": "Feeds.Example"}) + "\\n",
+                                  encoding="utf-8")
+            enriched = rq.enrich_source_quality(candidates, source_map)
+        self.assertEqual(enriched[0]["source_map_status"], "matched")
+        self.assertEqual(enriched[0]["source_domain"], "feeds.example")
+
     def test_protocol_sampling_round_robins_before_filling_one_protocol(self):
         candidates = (
             [{"country": "US", "protocol": "vless", "name": f"v{i}"} for i in range(20)]
