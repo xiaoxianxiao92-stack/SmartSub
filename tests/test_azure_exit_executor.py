@@ -51,7 +51,7 @@ class AzureExitExecutorTests(unittest.TestCase):
             "node_id": "n1", "endpoint_id": "e1", "protocol": "vless", "transport": "ws",
             "category": "verification_failed", "usable": False, "passed": False,
             "exit_identity": {}, "dns": {}, "apps": {},
-            "failure": {"mihomo_log_tail": "password: private-value\\nupstream TLS handshake failed"},
+            "failure": {"mihomo_log_tail": "password: private-value\nupstream TLS handshake failed"},
             "tunnel": {},
         })
         self.assertIn("upstream TLS handshake failed", source["failure"]["mihomo_log_tail"])
