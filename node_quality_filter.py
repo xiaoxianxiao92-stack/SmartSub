@@ -2400,6 +2400,9 @@ class NodeQualityFilter:
         logger.info(f'\n🛡️ 开始IP风险检测 ({provider}, Top {len(target_nodes)})...')
 
         checked_nodes = []
+        ipapi_consecutive_failures = 0
+        ipapi_disabled = False
+        ipapi_failure_limit = 3
 
         for node in tqdm(target_nodes, desc='风险检测'):
 
@@ -2437,15 +2440,28 @@ class NodeQualityFilter:
 
                     # 2. IP-API 免Key模式
 
-                    elif provider == 'ipapi':
+                    elif provider == 'ipapi' and not ipapi_disabled:
 
-                        self._check_ipapi(node, ip)
+                        lookup_ok = self._check_ipapi(node, ip)
+                        if lookup_ok:
+                            ipapi_consecutive_failures = 0
+                        else:
+                            ipapi_consecutive_failures += 1
+                            if ipapi_consecutive_failures >= ipapi_failure_limit:
+                                ipapi_disabled = True
+                                logger.warning(
+                                    f'IP-API 连续 {ipapi_failure_limit} 次查询失败，'
+                                    '本轮跳过剩余 IP 情报查询；未知信息不参与风险评分。'
+                                )
+                        # Preserve the free endpoint's 45 requests/minute limit.
+                        time.sleep(1.5)
 
                 # ASN/ORG/ISP 过滤（仅 ipapi）
 
                 if node.get('blocked_by_asn'):
 
-                    time.sleep(1.5 if provider == 'ipapi' else 0.5)
+                    if provider != 'ipapi':
+                        time.sleep(0.5)
 
                     continue
 
@@ -2487,7 +2503,8 @@ class NodeQualityFilter:
 
                             # 避免触发速率限制
 
-                            time.sleep(1.5 if provider == 'ipapi' else 0.5)
+                            if provider != 'ipapi':
+                                time.sleep(0.5)
 
                             continue 
 
@@ -2499,9 +2516,8 @@ class NodeQualityFilter:
 
                 checked_nodes.append(node)
 
-                # 避免触发速率限制
-
-                time.sleep(1.5 if provider == 'ipapi' else 0.5) # IP-API 限制45次/分
+                if provider != 'ipapi':
+                    time.sleep(0.5)
 
             except Exception as e:
 
@@ -2623,7 +2639,7 @@ class NodeQualityFilter:
 
                 if data.get('status') == 'fail':
 
-                    return
+                    return False
 
                 # 获取详细信息
 
@@ -2729,9 +2745,15 @@ class NodeQualityFilter:
 
                     self.asn_filter_penalized += 1
 
+            else:
+                return False
+
+            return True
+
         except Exception as e:
 
             logger.warning(f"IP-API 检测异常: {e}")
+            return False
 
 def main():
 
