@@ -20,6 +20,8 @@ on:
       - "tests/test_super_collector.py"
       - "tests/test_workflow_retention.py"
       - "scripts/trace_failed_candidates.py"
+      - "node_quality_filter.py"
+      - "tests/test_node_quality_filter.py"
       - "diagnostics/history/run-47087654853.json"
   pull_request:
     branches: [main]
@@ -34,6 +36,8 @@ on:
       - "scripts/identity.py"
       - "scripts/realworld_quality.py"
       - "tests/test_realworld_quality.py"
+      - "node_quality_filter.py"
+      - "tests/test_node_quality_filter.py"
   workflow_dispatch:
     inputs:
       run_mode:
@@ -293,6 +297,9 @@ jobs:
 
       - name: Run public-chain unit tests
         run: python -m unittest discover -s tests -p "test_cloud_robot.py" -v
+
+      - name: Run node quality filter regression tests
+        run: python -m unittest discover -s tests -p "test_node_quality_filter.py" -v
 
       - name: Determine measured-egress region policy
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
