@@ -985,15 +985,14 @@
       "name": "🇺🇸 US Vless 1",
       "status": "unknown",
       "pass_streak": 0,
-      "last_test_date": "2026-12-03",
-      "last_test_at": "2026-12-03T10:36:36.127940+00:00",
+      "last_test_date": "2026-12-31",
+      "last_test_at": "2026-12-31T08:36:47.206703+00:00",
       "app_results": {},
       "exit_ip": null,
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown",
-      "identity_migration_status": "awaiting_measured_exit"
+      "exit_stability": "unknown"
     },
     "ea2c4a01705becac14684ac1dad8791da0f7529064625e2064d1c3c82bbbba56": {
       "node_id": "ea2c4a01705becac14684ac1dad8791da0f7529064625e2064d1c3c82bbbba56",
@@ -1003,33 +1002,31 @@
       "name": "🇺🇸 US Vless 104",
       "status": "unknown",
       "pass_streak": 0,
-      "last_test_date": "2026-12-03",
-      "last_test_at": "2026-12-03T10:36:45.439182+00:00",
+      "last_test_date": "2026-12-31",
+      "last_test_at": "2026-12-31T08:37:04.361671+00:00",
       "app_results": {},
       "exit_ip": null,
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown",
-      "identity_migration_status": "awaiting_measured_exit"
+      "exit_stability": "unknown"
     },
     "f27f504ba809972e58d32c1d99ca0eae49c955621d4d71d4e3d3ac5a6f13b344": {
       "node_id": "f27f504ba809972e58d32c1d99ca0eae49c955621d4d71d4e3d3ac5a6f13b344",
       "endpoint_id": "783785486a97704e599adb2c9a1f7bd8652c9a811b00921cf9056757c2dda9d2",
       "country": "US",
       "protocol": "vless",
-      "name": "🇺🇸 US Vless 106",
+      "name": "🇺🇸 US Vless 107",
       "status": "unknown",
       "pass_streak": 0,
-      "last_test_date": "2026-12-24",
-      "last_test_at": "2026-12-24T01:16:15.347207+00:00",
+      "last_test_date": "2026-12-31",
+      "last_test_at": "2026-12-31T08:37:20.251306+00:00",
       "app_results": {},
       "exit_ip": null,
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown",
-      "identity_migration_status": "awaiting_measured_exit"
+      "exit_stability": "unknown"
     },
     "a3d495c1aba06dde538adb40672d3834cd56b97f4160861bcc692a465a356f81": {
       "node_id": "a3d495c1aba06dde538adb40672d3834cd56b97f4160861bcc692a465a356f81",
@@ -1172,7 +1169,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "456ed2aae56c1d3b27365c123157eca415b90c6efd2c35f2d8b2f92f28a4770f": {
       "node_id": "456ed2aae56c1d3b27365c123157eca415b90c6efd2c35f2d8b2f92f28a4770f",
@@ -2501,7 +2499,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "54e7b5434e0f7be91303a7fef4c24faf874f99c5b82927d48629dd05b967b562": {
       "node_id": "54e7b5434e0f7be91303a7fef4c24faf874f99c5b82927d48629dd05b967b562",
@@ -3112,7 +3111,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "58211b478945938fb11c4ef39b712a0c4ebb0457c0e48f9ef06e1d1251bab3db": {
       "node_id": "58211b478945938fb11c4ef39b712a0c4ebb0457c0e48f9ef06e1d1251bab3db",
@@ -4046,7 +4046,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "a92034659c4cc18b8560b8a0b26e0e6e83596552cd17a4a0100a9682953dc5c0": {
       "node_id": "a92034659c4cc18b8560b8a0b26e0e6e83596552cd17a4a0100a9682953dc5c0",
@@ -4459,7 +4460,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "704443203443e6ad94188beaed302604398e240036adfd1d118db3fbac3633e2": {
       "node_id": "704443203443e6ad94188beaed302604398e240036adfd1d118db3fbac3633e2",
@@ -12399,7 +12401,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "03030e7004534bd9121314688fce058f3fcf3cd6bebf012ef60fd810e3bbf937": {
       "node_id": "03030e7004534bd9121314688fce058f3fcf3cd6bebf012ef60fd810e3bbf937",
@@ -16614,18 +16617,17 @@
       "endpoint_id": "8c44e0f67f7b79757e786eac3fbc332bd6719fb643fce417d3be6087f79b5d4f",
       "country": "US",
       "protocol": "vless",
-      "name": "🇺🇸 US Vless 100",
+      "name": "🇺🇸 US Vless 128",
       "status": "unknown",
       "pass_streak": 0,
-      "last_test_date": "2026-12-28",
-      "last_test_at": "2026-12-28T04:59:13.908634+00:00",
+      "last_test_date": "2026-12-31",
+      "last_test_at": "2026-12-31T08:37:54.078137+00:00",
       "app_results": {},
       "exit_ip": null,
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown",
-      "identity_migration_status": "awaiting_measured_exit"
+      "exit_stability": "unknown"
     },
     "59edb2d1d13981500131cd020bc5c10175813257424e6ac8f437c073b8a2be7c": {
       "node_id": "59edb2d1d13981500131cd020bc5c10175813257424e6ac8f437c073b8a2be7c",
@@ -18504,7 +18506,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "6e1974eb4e31ff2b586b0c247ff60d2fd5c5f81f748bc253e101f2b90b42e459": {
       "node_id": "6e1974eb4e31ff2b586b0c247ff60d2fd5c5f81f748bc253e101f2b90b42e459",
@@ -18521,7 +18524,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "1bec1e064a253df0a8700f54d7ebf9a350420a28009cbb2cf6ded2f9c9d50b07": {
       "node_id": "1bec1e064a253df0a8700f54d7ebf9a350420a28009cbb2cf6ded2f9c9d50b07",
@@ -18538,7 +18542,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "2c44d182c4cd0082a42d9c758fd95457508e7e6bfc8ef4eaa1cb2a468548895f": {
       "node_id": "2c44d182c4cd0082a42d9c758fd95457508e7e6bfc8ef4eaa1cb2a468548895f",
@@ -18555,7 +18560,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "2f7f92b08e4991e925541d92ecfee254aa15726c85a64ff30ef36e72571e3417": {
       "node_id": "2f7f92b08e4991e925541d92ecfee254aa15726c85a64ff30ef36e72571e3417",
@@ -18572,7 +18578,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "94ade6b49b5d85d0bacb5148c6050f1de9d3372b88fb00561dadc565a456261a": {
       "node_id": "94ade6b49b5d85d0bacb5148c6050f1de9d3372b88fb00561dadc565a456261a",
@@ -18589,7 +18596,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "f4266343ca314e49fc70a5a66be1125a50886ece764d7aee1447c7f069e2e0eb": {
       "node_id": "f4266343ca314e49fc70a5a66be1125a50886ece764d7aee1447c7f069e2e0eb",
@@ -18606,7 +18614,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "1b89a9f82b3300dd552db51412d4826ced805d06560e024b1d53305119287a67": {
       "node_id": "1b89a9f82b3300dd552db51412d4826ced805d06560e024b1d53305119287a67",
@@ -18640,7 +18649,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "3b8d6cfd0883f93bfc4178922035f35a86c32a3ef4d21474f87defe239e0b18b": {
       "node_id": "3b8d6cfd0883f93bfc4178922035f35a86c32a3ef4d21474f87defe239e0b18b",
@@ -18657,7 +18667,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "51ed6ca2f7e60f1f58fb018f1025f7f3868c64a969fa8c9a3aac0b34d01872cd": {
       "node_id": "51ed6ca2f7e60f1f58fb018f1025f7f3868c64a969fa8c9a3aac0b34d01872cd",
@@ -18674,7 +18685,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "355e790bfd6132187df33d9cfe5e7d2addf4cdfab5f1643d62852cd77d8306ba": {
       "node_id": "355e790bfd6132187df33d9cfe5e7d2addf4cdfab5f1643d62852cd77d8306ba",
@@ -18691,7 +18703,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "b85a2d1e213521de16b0056d2df69e0b21913e41d36d638d9e6afe0470ea75e5": {
       "node_id": "b85a2d1e213521de16b0056d2df69e0b21913e41d36d638d9e6afe0470ea75e5",
@@ -18708,7 +18721,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "3dde37d7bf2dddc2ffe632868b382b4a3676ed2c40d211905de6c68170aaafd0": {
       "node_id": "3dde37d7bf2dddc2ffe632868b382b4a3676ed2c40d211905de6c68170aaafd0",
@@ -18725,7 +18739,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "e94ad20dea393356abcb4363b21e8f92040b2c90d254711270c39f52624109fc": {
       "node_id": "e94ad20dea393356abcb4363b21e8f92040b2c90d254711270c39f52624109fc",
@@ -18742,7 +18757,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "d586fd5b91aeadccf1ea717b2b8dd21b46152150b004a94da6e824ab3353e434": {
       "node_id": "d586fd5b91aeadccf1ea717b2b8dd21b46152150b004a94da6e824ab3353e434",
@@ -18759,7 +18775,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "0dcae341071993e7ce1ddf74728e3fbebfed27f1cb3de584a58ff4e11089b8b7": {
       "node_id": "0dcae341071993e7ce1ddf74728e3fbebfed27f1cb3de584a58ff4e11089b8b7",
@@ -18776,7 +18793,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "bf3c8ad1635c3e83e3b775d054adc1117e4417261da62ad7cb08655e3016a52b": {
       "node_id": "bf3c8ad1635c3e83e3b775d054adc1117e4417261da62ad7cb08655e3016a52b",
@@ -18793,7 +18811,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "51109acd297e90a264b8b1b5682371bd3e8d4fcbc88daf969df4e451ce9bd6ed": {
       "node_id": "51109acd297e90a264b8b1b5682371bd3e8d4fcbc88daf969df4e451ce9bd6ed",
@@ -18810,7 +18829,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "50567017eefa74d7bd0dd30d7fd582bcee5475c9e2495e771448eee77cea42b8": {
       "node_id": "50567017eefa74d7bd0dd30d7fd582bcee5475c9e2495e771448eee77cea42b8",
@@ -18827,7 +18847,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "a218cd8b3e0c3ca99e54f2b499f2bb23144e04091e7821770a393453aa032a59": {
       "node_id": "a218cd8b3e0c3ca99e54f2b499f2bb23144e04091e7821770a393453aa032a59",
@@ -18844,7 +18865,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "87318c7ffbb6e068c8871d4c817bb59f9de4ec1388857309e12b93ad5b401306": {
       "node_id": "87318c7ffbb6e068c8871d4c817bb59f9de4ec1388857309e12b93ad5b401306",
@@ -18861,7 +18883,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "620d9b030c0381a6434d4bacab61d4af0928aa0fd84fda9f83c8b862a890c189": {
       "node_id": "620d9b030c0381a6434d4bacab61d4af0928aa0fd84fda9f83c8b862a890c189",
@@ -18878,7 +18901,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "9c7c304d14e94c0b2905c6ef04cc3dd2c5b69fa6ebc3a600307dfb31caea3126": {
       "node_id": "9c7c304d14e94c0b2905c6ef04cc3dd2c5b69fa6ebc3a600307dfb31caea3126",
@@ -18895,7 +18919,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "d739415632fb4c41d2c877b1063c4351261f3684bd686d0aef49bec91eb6871b": {
       "node_id": "d739415632fb4c41d2c877b1063c4351261f3684bd686d0aef49bec91eb6871b",
@@ -18912,7 +18937,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "3482735c1231d08851ed46267af76d1571a051f33527f56a6a7b36e98fe997ef": {
       "node_id": "3482735c1231d08851ed46267af76d1571a051f33527f56a6a7b36e98fe997ef",
@@ -18946,7 +18972,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "653ec17fe9b46f9e653deb049991ae44adc8d25dc32e9931ef45970fdf76cfa8": {
       "node_id": "653ec17fe9b46f9e653deb049991ae44adc8d25dc32e9931ef45970fdf76cfa8",
@@ -18997,7 +19024,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "65606a0fea06c78d6135b9ac26c0eab5f8e148a92ac9f193e9b1d50166d38445": {
       "node_id": "65606a0fea06c78d6135b9ac26c0eab5f8e148a92ac9f193e9b1d50166d38445",
@@ -19014,7 +19042,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "00c1a72dfaa2015cff96d70104966a82d08140d72533ae2b177d8fb651f36964": {
       "node_id": "00c1a72dfaa2015cff96d70104966a82d08140d72533ae2b177d8fb651f36964",
@@ -19031,7 +19060,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "6999d108326f479f38191dc6819b5014057a0c33d9fda17e9732b16d6e0de8c9": {
       "node_id": "6999d108326f479f38191dc6819b5014057a0c33d9fda17e9732b16d6e0de8c9",
@@ -19048,7 +19078,8 @@
       "exit_country": null,
       "exit_country_name": null,
       "exit_asn": null,
-      "exit_stability": "unknown"
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
     },
     "53c0a657eba829ace7eefacf82488b5235e7053587f2a499791b90a4007f307b": {
       "node_id": "53c0a657eba829ace7eefacf82488b5235e7053587f2a499791b90a4007f307b",
@@ -19060,6 +19091,24 @@
       "pass_streak": 0,
       "last_test_date": "2026-12-31",
       "last_test_at": "2026-12-31T01:34:18.892467+00:00",
+      "app_results": {},
+      "exit_ip": null,
+      "exit_country": null,
+      "exit_country_name": null,
+      "exit_asn": null,
+      "exit_stability": "unknown",
+      "identity_migration_status": "awaiting_measured_exit"
+    },
+    "74451a655f1b2e05d40c7585a4d4e1ebb9d6324f49d64651ac80aa5b3618c993": {
+      "node_id": "74451a655f1b2e05d40c7585a4d4e1ebb9d6324f49d64651ac80aa5b3618c993",
+      "endpoint_id": "8653a9c48734e2cdf68c0a1c113e24025c5e1b09a250b999ac7bc7e6b14c0356",
+      "country": "US",
+      "protocol": "vless",
+      "name": "🇺🇸 US Vless 109",
+      "status": "unknown",
+      "pass_streak": 0,
+      "last_test_date": "2026-12-31",
+      "last_test_at": "2026-12-31T08:37:38.267675+00:00",
       "app_results": {},
       "exit_ip": null,
       "exit_country": null,
