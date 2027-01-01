@@ -1500,6 +1500,44 @@ def enrich_source_quality(candidates, source_map_path=None):
     return candidates
 
 
+def prescreen_tcp_candidates(candidates, timeout=1.5, concurrency=64):
+    """Drop TCP endpoints that cannot complete a cheap socket handshake.
+
+    Hysteria2 is UDP-based, so it is retained for the protocol-aware formal
+    probe instead of being falsely rejected by a TCP-only check.
+    """
+    timeout = max(0.1, float(timeout))
+    concurrency = max(1, int(concurrency))
+
+    def check(candidate):
+        proxy = candidate.get("proxy") or {}
+        protocol = str(candidate.get("protocol") or proxy.get("type") or "").lower()
+        if protocol == "hysteria2":
+            return "skipped_udp"
+        host = proxy.get("server") or candidate.get("host")
+        port = proxy.get("port") or candidate.get("port")
+        if not host or not port:
+            return "dead"
+        try:
+            with socket.create_connection((str(host), int(port)), timeout=timeout):
+                return "alive"
+        except (OSError, ValueError, TypeError):
+            return "dead"
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=concurrency,
+                                               thread_name_prefix="tcp-prescreen") as pool:
+        statuses = list(pool.map(check, candidates))
+    kept = [candidate for candidate, status in zip(candidates, statuses)
+            if status != "dead"]
+    return kept, {
+        "input": len(candidates),
+        "alive": statuses.count("alive"),
+        "skipped_udp": statuses.count("skipped_udp"),
+        "dead_dropped": statuses.count("dead"),
+        "timeout_seconds": timeout,
+    }
+
+
 def select_source_capped(selected, limit, max_per_source=4):
     """Cap verified source domains; unknown provenance is never collapsed into one source."""
     if limit <= 0:
@@ -1713,10 +1751,15 @@ def main(argv=None):
         raise SystemExit(f"Candidate input missing or empty: {input_path}")
     all_candidates, parse_errors = read_candidates(input_path, 100000)
     candidates = enrich_source_quality(all_candidates)
-    candidates = select_diverse(candidates, args.max_candidates)
+    # Probe a bounded, diverse head cheaply before spending time on mihomo.
+    prescreen_pool = select_diverse(candidates, min(len(candidates), args.max_candidates * 4))
+    prescreened, prescreen_stats = prescreen_tcp_candidates(prescreen_pool)
+    candidates = select_diverse(prescreened, args.max_candidates)
     candidates = select_source_capped(candidates, args.max_candidates, max_per_source=4)
+    print(f"TCP_PRESCREEN input={prescreen_stats['input']} alive={prescreen_stats['alive']} "
+          f"udp_skipped={prescreen_stats['skipped_udp']} dead_dropped={prescreen_stats['dead_dropped']}")
     if not candidates:
-        raise SystemExit(f"No candidates parsed: {len(parse_errors)}")
+        raise SystemExit(f"No candidates survived TCP pre-screen: {len(parse_errors)} parse errors")
     mihomo = Path(args.mihomo).resolve()
     if not mihomo.is_file():
         raise SystemExit(f"Mihomo not found: {mihomo}")
@@ -1755,6 +1798,9 @@ def main(argv=None):
                         encoding="utf-8")
     summary = _summary(details, all_candidates, len(candidates), elapsed, args)
     summary["parse_errors"] = len(parse_errors)
+    summary["tcp_prescreen"] = prescreen_stats
+    summary["tcp_prescreen_passed"] = prescreen_stats["alive"] + prescreen_stats["skipped_udp"]
+    summary["tcp_prescreen_basis"] = "TCP handshake only; UDP nodes retained for protocol-aware verification"
     report = {
         "schema_version": 2,
         "run_id": current_run_id(),
