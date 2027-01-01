@@ -111,6 +111,35 @@ class LegacyCompatibilityTests(unittest.TestCase):
         self.assertTrue(result["flags"]["proxy"])
 
 
+class TcpPrescreenTests(unittest.TestCase):
+    def test_drops_dead_tcp_and_keeps_live_tcp(self):
+        live = {"id": "live", "protocol": "vless",
+                "proxy": {"server": "live.example", "port": 443}}
+        dead = {"id": "dead", "protocol": "trojan",
+                "proxy": {"server": "dead.example", "port": 443}}
+
+        def connect(address, timeout):
+            if address[0] == "dead.example":
+                raise OSError("connection refused")
+            return type("Socket", (), {"__enter__": lambda self: self,
+                                       "__exit__": lambda self, *args: None})()
+
+        with patch.object(rq.socket, "create_connection", side_effect=connect):
+            kept, stats = rq.prescreen_tcp_candidates([live, dead])
+        self.assertEqual([item["id"] for item in kept], ["live"])
+        self.assertEqual(stats["dead_dropped"], 1)
+        self.assertEqual(stats["alive"], 1)
+
+    def test_udp_hysteria2_is_retained_without_tcp_false_negative(self):
+        udp = {"id": "udp", "protocol": "hysteria2",
+               "proxy": {"server": "udp.example", "port": 443}}
+        with patch.object(rq.socket, "create_connection") as connect:
+            kept, stats = rq.prescreen_tcp_candidates([udp])
+        self.assertEqual(kept, [udp])
+        self.assertEqual(stats["skipped_udp"], 1)
+        connect.assert_not_called()
+
+
 class ExitIdentityTests(unittest.TestCase):
     def test_ipwho_payload_normalizes_country_asn_and_type(self):
         info = rq.parse_exit_provider_payload("ipwho", {
