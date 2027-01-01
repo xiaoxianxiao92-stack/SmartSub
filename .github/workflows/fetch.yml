@@ -115,7 +115,7 @@ jobs:
       group: smartsub-cloud-robot-publish
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     env:
       SMARTSUB_ALLOWED_REGIONS: ${{ vars.SMARTSUB_ALLOWED_REGIONS || 'US' }}
     steps:
@@ -252,7 +252,7 @@ jobs:
 
       - name: Initial candidate screening
         if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
-        timeout-minutes: 20
+        timeout-minutes: 60
         env:
           DIAGNOSTIC_SAMPLE_SIZE: ${{ inputs.diagnostic_sample_size || (github.event_name == 'push' && contains(github.event.head_commit.message, '[mihomo-diagnostic]') && 3) || 0 }}
           RUN_MODE: ${{ inputs.run_mode || 'fast' }}
@@ -394,7 +394,7 @@ jobs:
       - name: Strict app-level admission
         if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         id: admission
-        timeout-minutes: 20
+        timeout-minutes: 60
         env:
           DIAGNOSTIC_SAMPLE_SIZE: ${{ inputs.diagnostic_sample_size || (github.event_name == 'push' && contains(github.event.head_commit.message, '[mihomo-diagnostic]') && 3) || 0 }}
         run: |
