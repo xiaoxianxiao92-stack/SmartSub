@@ -666,10 +666,14 @@ class ReportAndRedactionTests(unittest.TestCase):
             out_txt = td / "out" / "providers.txt"
             report_path = td / "out" / "report.json"
             with patch.object(rq, "read_candidates", return_value=(candidates, [])), \
+                    patch.object(rq, "prescreen_tcp_candidates", return_value=(candidates, {
+                        "input": 2, "alive": 2, "skipped_udp": 0, "dead_dropped": 0,
+                    })) as prescreen, \
                     patch.object(rq, "run_verification", return_value=(rows, 1.5)):
                 rc = rq.main(["--input", str(mihomo), "--mihomo", str(mihomo),
                               "--output-yaml", str(out_yaml), "--output-uris", str(out_txt),
                               "--report", str(report_path), "--max-candidates", "2"])
+                prescreen.assert_called_once()
             self.assertEqual(rc, 0)
             report = json.loads(report_path.read_text(encoding="utf-8"))
             output_uris = out_txt.read_text(encoding="utf-8")
