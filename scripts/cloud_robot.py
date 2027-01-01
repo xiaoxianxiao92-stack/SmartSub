@@ -52,6 +52,31 @@ def read_candidates(path,limit):
  candidates.sort(key=lambda n:(region_rank(n["country"]),n["country"],n["protocol"],n["name"]))
  return candidates[:limit],errors
 
+def merge_carryover_candidates(current, carryover, state):
+ """Re-test every persisted bootstrap seed alongside the fresh candidate pool."""
+ records=state.setdefault("nodes",{})
+ lookup={candidate["node_id"]:candidate for candidate in [*carryover,*current]}
+ seeds=[];missing=[]
+ for node_id,record in records.items():
+  if not isinstance(record,dict) or not (record.get("carryover_seed") or record.get("status")=="bootstrap_observed"):
+   continue
+  candidate=lookup.get(node_id)
+  if candidate is None and record.get("uri"):
+   try:
+    proxy=build_proxy(record["uri"]); parsed_id=stable_node_id(proxy)
+    if parsed_id==node_id:
+     candidate={"id":node_id,"node_id":node_id,"endpoint_id":canonical_endpoint_id(proxy),"uri":record["uri"],"proxy":proxy,"country":extract_country(record["uri"],proxy),"protocol":proxy.get("type","unknown"),"name":record.get("name") or node_id[:12]}
+   except Exception:
+    candidate=None
+  if candidate is None:missing.append(node_id)
+  else:seeds.append(candidate)
+ merged=[];seen=set()
+ for candidate in [*seeds,*current]:
+  node_id=candidate["node_id"]
+  if node_id in seen:continue
+  seen.add(node_id);merged.append(candidate)
+ return merged,len(seeds),missing
+
 def _find_ip(value):
  if isinstance(value,str):
   try:return ipaddress.ip_address(value).compressed
@@ -252,10 +277,16 @@ def probe_one(candidate,mihomo,work_dir,port,timeout,bootstrap=False,diagnostics
     return {"apps":{},"exit_stability":compare_exit_observations(first,second),"mihomo_diagnostic":diagnostic}
    try:first=lookup_exit_identity(proxy_url,timeout)
    except Exception as exc:first={"lookup_error":str(exc)[:180]}
-   results={name:curl_probe(proxy_url,url,accepted,timeout) for name,url,accepted in APP_PROBES}
    try:second=lookup_exit_identity(proxy_url,timeout)
    except Exception as exc:second={"lookup_error":str(exc)[:180]}
    stability=compare_exit_observations(first,second)
+   if not stability["stable"]:
+    return {"apps":{},"exit_stability":stability,"mihomo_diagnostic":diagnostic}
+   # Only test apps after two matching egress identity observations.
+   results={name:curl_probe(proxy_url,url,accepted,timeout) for name,url,accepted in APP_PROBES}
+   try:third=lookup_exit_identity(proxy_url,timeout)
+   except Exception as exc:third={"lookup_error":str(exc)[:180]}
+   stability=compare_exit_observations(first,third)
    if stability["stable"]:
     binding={"exit_ip":stability["exit_ip"],"exit_country":stability["exit_country"]}
     for item in results.values():
@@ -310,7 +341,7 @@ def update_state(state,candidate,results,today):
    record_apps=apps
  node_key=candidate.get("node_id",candidate["id"])
  nodes[node_key]={"node_id":node_key,"endpoint_id":candidate.get("endpoint_id"),"country":candidate["country"],"protocol":candidate["protocol"],"name":candidate["name"],"status":status,"pass_streak":streak,"last_test_date":today.isoformat(),"last_test_at":utc_now().isoformat(),"app_results":record_apps,
-  "exit_ip":identity.get("exit_ip"),"exit_country":identity.get("exit_country"),"exit_country_name":identity.get("exit_country_name"),"exit_asn":identity.get("exit_asn"),"exit_stability":stability.get("status") if stability else "legacy_unverified"}
+  "exit_ip":identity.get("exit_ip"),"exit_country":identity.get("exit_country"),"exit_country_name":identity.get("exit_country_name"),"exit_asn":identity.get("exit_asn"),"exit_stability":stability.get("status") if stability else "legacy_unverified","uri":candidate.get("uri"),"carryover_seed":bool(old.get("carryover_seed") or old.get("status")=="bootstrap_observed")}
  return status,streak
 
 def make_profile(proxies):
@@ -345,18 +376,23 @@ def main():
  parser.add_argument("--report",default="cloud_robot_report.json");parser.add_argument("--mihomo",default="./mihomo")
  parser.add_argument("--max-candidates",type=int,default=20);parser.add_argument("--required-days",type=int,default=3)
  parser.add_argument("--timeout",type=int,default=10);parser.add_argument("--port",type=int,default=17890);parser.add_argument("--diagnostic-log-dir",default="")
- parser.add_argument("--allowed-regions",default=os.getenv("SMARTSUB_ALLOWED_REGIONS",""),help="comma-separated measured egress regions: US,Europe,Asia,Other")
+ parser.add_argument("--allowed-regions",default=os.getenv("SMARTSUB_ALLOWED_REGIONS","US"),help="comma-separated measured egress regions: US,Europe,Asia,Other")
+ parser.add_argument("--carryover-input",default="test_nodes_raw_candidates.txt",help="previous raw candidate URIs used to restore historical seed nodes")
  args=parser.parse_args()
  input_path=Path(args.input)
  if not input_path.is_file() or not input_path.stat().st_size:raise SystemExit("Candidate input missing or empty; refusing to publish.")
  mihomo=Path(args.mihomo).resolve()
  if not mihomo.is_file():raise SystemExit(f"Mihomo binary not found: {mihomo}")
- candidates,parse_errors=read_candidates(input_path,args.max_candidates)
- if not candidates:raise SystemExit("No supported candidates parsed; refusing to publish.")
+ current_candidates,parse_errors=read_candidates(input_path,args.max_candidates)
+ if not current_candidates:raise SystemExit("No supported candidates parsed; refusing to publish.")
  state_path=Path(args.state);state_path.parent.mkdir(parents=True,exist_ok=True)
  state=json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"schema_version":3,"nodes":{}}
  if not isinstance(state,dict) or not isinstance(state.get("nodes",{}),dict):raise SystemExit("State file schema invalid; refusing to overwrite it.")
  state.setdefault("nodes",{})
+ carryover_path=Path(args.carryover_input)
+ carryover_candidates,_=read_candidates(carryover_path,10000) if carryover_path.is_file() and carryover_path.stat().st_size else ([],[])
+ candidates,carryover_seed_count,carryover_seed_missing=merge_carryover_candidates(current_candidates,carryover_candidates,state)
+ if not candidates:raise SystemExit("No current or carryover candidates parsed; refusing to publish.")
  # Never carry legacy application evidence or streaks into the new exit-identity model.
  for key,record in state["nodes"].items():
   if isinstance(record,dict) and not record.get("exit_ip"):
@@ -380,7 +416,7 @@ def main():
    if bootstrap:
     identity=stability.get("second") or {}
     old=state["nodes"].get(candidate["id"],{})
-    state["nodes"][candidate["id"]]={"node_id":candidate["id"],"endpoint_id":candidate.get("endpoint_id"),"country":candidate["country"],"protocol":candidate["protocol"],"name":candidate["name"],"status":"bootstrap_observed" if stability.get("stable") else stability.get("status","unknown"),"pass_streak":0,"last_test_date":today.isoformat(),"last_test_at":utc_now().isoformat(),"app_results":{},"exit_ip":identity.get("exit_ip"),"exit_country":identity.get("exit_country"),"exit_country_name":identity.get("exit_country_name"),"exit_asn":identity.get("exit_asn"),"exit_stability":stability.get("status","unknown")}
+    state["nodes"][candidate["id"]]={"node_id":candidate["id"],"endpoint_id":candidate.get("endpoint_id"),"country":candidate["country"],"protocol":candidate["protocol"],"name":candidate["name"],"status":"bootstrap_observed" if stability.get("stable") else stability.get("status","unknown"),"pass_streak":0,"last_test_date":today.isoformat(),"last_test_at":utc_now().isoformat(),"app_results":{},"exit_ip":identity.get("exit_ip"),"exit_country":identity.get("exit_country"),"exit_country_name":identity.get("exit_country_name"),"exit_asn":identity.get("exit_asn"),"exit_stability":stability.get("status","unknown"),"uri":candidate.get("uri"),"carryover_seed":True}
     status=state["nodes"][candidate["id"]]["status"];streak=0
    else:
     status,streak=update_state(state,candidate,results,today)
@@ -414,7 +450,7 @@ def main():
  countries=Counter(r["exit_country"] for r in stable_rows if r.get("exit_country"))
  diagnostic_counts=Counter(row.get("mihomo_diagnostic",{}).get("category") for row in detail if row.get("mihomo_diagnostic",{}).get("category"))
  upstream_error_counts=Counter(row.get("mihomo_diagnostic",{}).get("upstream_error") for row in detail if row.get("mihomo_diagnostic",{}).get("upstream_error"))
- report={"schema_version":2,"run_id":current_run_id(),"generated_at":utc_now().isoformat(),"policy":{"required_consecutive_days":args.required_days,"apps":[name for name,_,_ in APP_PROBES],"max_candidates_per_run":args.max_candidates,"exit_observations_per_node":2,"region_source":"measured_exit_country","allowed_regions":sorted(allowed),"region_policy":"awaiting_confirmation" if bootstrap else ("explicit" if explicit_regions else "previous_formal_majority"),"bootstrap_report_only":bootstrap},"runtime":{"elapsed_seconds":round(time.monotonic()-started_monotonic,2),"elapsed_human":str(dt.timedelta(seconds=int(time.monotonic()-started_monotonic)))}, "summary":{"mihomo_failure_reasons":dict(sorted(diagnostic_counts.items())),"mihomo_upstream_errors":dict(sorted(upstream_error_counts.items())),"candidates_tested":len(candidates),"candidates_selected":len(candidates),"formal":len(formal),"provisional":len(provisional),"rejected":len(rejected),"parse_errors":len(parse_errors),"stable_nodes":len(stable_rows),"rotating_rejected":rotating_count,"exit_identity_unknown":unknown_count,"exit_change_reset_count":exit_change_reset_count,"region_distribution":region_distribution(region_rows),"country_distribution":dict(sorted(countries.items())),"status":"awaiting_region_confirmation" if bootstrap else "completed"},"formal_nodes":[{"name":c["name"],"exit_ip":state["nodes"].get(c["id"],{}).get("exit_ip"),"exit_country":state["nodes"].get(c["id"],{}).get("exit_country"),"exit_country_name":state["nodes"].get(c["id"],{}).get("exit_country_name"),"exit_asn":state["nodes"].get(c["id"],{}).get("exit_asn"),"exit_stability":state["nodes"].get(c["id"],{}).get("exit_stability")} for c,_ in formal],"results":detail,"parse_errors":parse_errors[:100]}
+ report={"schema_version":2,"run_id":current_run_id(),"generated_at":utc_now().isoformat(),"policy":{"required_consecutive_days":args.required_days,"apps":[name for name,_,_ in APP_PROBES],"max_candidates_per_run":args.max_candidates,"exit_observations_per_node":2,"region_source":"measured_exit_country","allowed_regions":sorted(allowed),"region_policy":"awaiting_confirmation" if bootstrap else ("explicit" if explicit_regions else "previous_formal_majority"),"bootstrap_report_only":bootstrap},"runtime":{"elapsed_seconds":round(time.monotonic()-started_monotonic,2),"elapsed_human":str(dt.timedelta(seconds=int(time.monotonic()-started_monotonic)))}, "summary":{"mihomo_failure_reasons":dict(sorted(diagnostic_counts.items())),"mihomo_upstream_errors":dict(sorted(upstream_error_counts.items())),"candidates_tested":len(candidates),"candidates_selected":len(candidates),"carryover_seed_count":carryover_seed_count,"carryover_seed_missing_uri_count":len(carryover_seed_missing),"formal":len(formal),"provisional":len(provisional),"rejected":len(rejected),"parse_errors":len(parse_errors),"stable_nodes":len(stable_rows),"rotating_rejected":rotating_count,"exit_identity_unknown":unknown_count,"exit_change_reset_count":exit_change_reset_count,"region_distribution":region_distribution(region_rows),"country_distribution":dict(sorted(countries.items())),"status":"awaiting_region_confirmation" if bootstrap else "completed"},"formal_nodes":[{"name":c["name"],"exit_ip":state["nodes"].get(c["id"],{}).get("exit_ip"),"exit_country":state["nodes"].get(c["id"],{}).get("exit_country"),"exit_country_name":state["nodes"].get(c["id"],{}).get("exit_country_name"),"exit_asn":state["nodes"].get(c["id"],{}).get("exit_asn"),"exit_stability":state["nodes"].get(c["id"],{}).get("exit_stability")} for c,_ in formal],"results":detail,"parse_errors":parse_errors[:100]}
  Path(args.report).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(json.dumps(report["summary"],ensure_ascii=False));return 0
 if __name__=="__main__":raise SystemExit(main())

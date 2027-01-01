@@ -117,7 +117,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      SMARTSUB_ALLOWED_REGIONS: ${{ vars.SMARTSUB_ALLOWED_REGIONS }}
+      SMARTSUB_ALLOWED_REGIONS: ${{ vars.SMARTSUB_ALLOWED_REGIONS || 'US' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -125,7 +125,7 @@ jobs:
           ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}
 
       - name: Restore recent discovery and collection cache
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
+        if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         id: collection_cache
         uses: actions/cache/restore@v4
         with:
@@ -141,7 +141,7 @@ jobs:
             smartsub-collection-v1-
 
       - name: Decide whether cached collection can be reused
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
+        if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         id: cache_decision
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -212,7 +212,7 @@ jobs:
         run: python scripts/super_collector.py
 
       - name: Validate repository configuration
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
+        if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         run: python scripts/self_check.py
 
       - name: Collect subscription sources
@@ -251,18 +251,21 @@ jobs:
           key: smartsub-collection-v1-${{ github.run_id }}
 
       - name: Initial candidate screening
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
+        if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         timeout-minutes: 20
         env:
           DIAGNOSTIC_SAMPLE_SIZE: ${{ inputs.diagnostic_sample_size || (github.event_name == 'push' && contains(github.event.head_commit.message, '[mihomo-diagnostic]') && 3) || 0 }}
           RUN_MODE: ${{ inputs.run_mode || 'fast' }}
           COLLECTION_CACHE_REUSED: ${{ steps.cache_decision.outputs.reuse }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: |
           if [ ! -s collected_nodes.txt ] && [ ! -s sub/sub_all_url_check.txt ]; then
             echo "::error::Collector produced no candidate input"
             exit 1
           fi
-          if [ "${DIAGNOSTIC_SAMPLE_SIZE:-0}" -gt 0 ] && [ "${RUN_MODE:-fast}" = "fast" ] && [ "${COLLECTION_CACHE_REUSED:-false}" = "true" ] && [ -s sub/high_quality_nodes.txt ]; then
+          if [ "${GITHUB_EVENT_NAME:-}" = "push" ] && [ -s sub/high_quality_nodes.txt ]; then
+            echo "Push-triggered admission reuses the committed candidate snapshot."
+          elif [ "${DIAGNOSTIC_SAMPLE_SIZE:-0}" -gt 0 ] && [ "${RUN_MODE:-fast}" = "fast" ] && [ "${COLLECTION_CACHE_REUSED:-false}" = "true" ] && [ -s sub/high_quality_nodes.txt ]; then
             echo "Reusing committed high-quality candidate snapshot for fast diagnostics with a fresh cached collection."
           else
             rm -f sub/high_quality_nodes.txt
@@ -271,7 +274,7 @@ jobs:
           test -s sub/high_quality_nodes.txt
 
       - name: Download Mihomo
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.run_candidate_pipeline == true || inputs.run_public_chain_baseline == true))
+        if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.run_candidate_pipeline == true || inputs.run_public_chain_baseline == true))
         run: |
           python scripts/download_mihomo.py --output ./mihomo
           chmod +x ./mihomo
@@ -302,7 +305,7 @@ jobs:
         run: python -m unittest discover -s tests -p "test_node_quality_filter.py" -v
 
       - name: Determine measured-egress region policy
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
+        if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         id: region_policy
         env:
           REQUESTED_FAST: ${{ github.event_name != 'schedule' && (github.event_name != 'workflow_dispatch' || inputs.run_mode != 'full') }}
@@ -331,7 +334,7 @@ jobs:
           PY
 
       - name: Publish provisional candidate pool
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
+        if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         id: candidate_pool
         run: |
           STAGING_DIR="${RUNNER_TEMP}/smartsub-publish"
@@ -347,7 +350,7 @@ jobs:
           install -m 600 "$STAGING_DIR/raw_candidates.txt" test_nodes_raw_candidates.txt
 
       - name: Real-world app, exit-IP and DNS screening
-        if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)) && steps.region_policy.outputs.bootstrap != 'true'
+        if: (github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)) && steps.region_policy.outputs.bootstrap != 'true'
         id: realworld
         timeout-minutes: 35
         run: |
@@ -370,14 +373,14 @@ jobs:
           install -m 600 "$STAGING_DIR/realworld_report.json" realworld_quality_report.json
 
       - name: Run cloud robot unit tests
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
+        if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         run: |
           python -m unittest discover -s tests -p "test_cloud_robot.py" -v
           python -m unittest discover -s tests -p "test_realworld_quality.py" -v
           python -m unittest discover -s tests -p "test_identity.py" -v
 
       - name: Strict app-level admission
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
+        if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         id: admission
         timeout-minutes: 20
         env:
@@ -394,6 +397,8 @@ jobs:
           fi
           python scripts/cloud_robot.py \
             --input sub/high_quality_nodes.txt \
+            --carryover-input test_nodes_raw_candidates.txt \
+            --allowed-regions "$SMARTSUB_ALLOWED_REGIONS" \
             --state "$STAGING_DIR/cloud_robot_state.json" \
             --report "$STAGING_DIR/cloud_robot_report.json" \
             --mihomo ./mihomo \

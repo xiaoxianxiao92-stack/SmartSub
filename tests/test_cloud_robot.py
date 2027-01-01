@@ -189,3 +189,24 @@ class PublicChainProbeTests(unittest.TestCase):
   self.assertEqual(classify_failure("",503),"http")
 
 if __name__=="__main__":unittest.main()
+
+
+class CarryoverTests(unittest.TestCase):
+ def test_historical_seed_is_merged_and_deduplicated_by_node_id(self):
+  from scripts.cloud_robot import merge_carryover_candidates
+  seed={"id":"seed","node_id":"seed","uri":"vless://seed","name":"seed"}
+  fresh={"id":"fresh","node_id":"fresh","uri":"vless://fresh","name":"fresh"}
+  duplicate={"id":"seed","node_id":"seed","uri":"vless://seed-old","name":"seed-old"}
+  state={"nodes":{"seed":{"status":"bootstrap_observed"}}}
+  merged,count,missing=merge_carryover_candidates([fresh],[duplicate],state)
+  self.assertEqual([item["node_id"] for item in merged],["seed","fresh"])
+  self.assertEqual(count,1)
+  self.assertEqual(missing,[])
+
+ def test_missing_historical_seed_is_reported(self):
+  from scripts.cloud_robot import merge_carryover_candidates
+  state={"nodes":{"seed":{"status":"bootstrap_observed"}}}
+  merged,count,missing=merge_carryover_candidates([],[],state)
+  self.assertEqual(merged,[])
+  self.assertEqual(count,0)
+  self.assertEqual(missing,["seed"])
