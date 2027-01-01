@@ -333,6 +333,18 @@ jobs:
           print(f"bootstrap_report_only={bootstrap}; diagnostic_sample={sample}; confirmed_regions={sorted(allowed)}; formal_baseline={len(formal)}")
           PY
 
+      - name: Preserve previous raw candidates for carryover
+        if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
+        run: |
+          CARRYOVER_DIR="${RUNNER_TEMP}/smartsub-carryover"
+          mkdir -p "$CARRYOVER_DIR"
+          if [ -s test_nodes_raw_candidates.txt ]; then
+            install -m 600 test_nodes_raw_candidates.txt "$CARRYOVER_DIR/previous_raw_candidates.txt"
+          else
+            : > "$CARRYOVER_DIR/previous_raw_candidates.txt"
+          fi
+          echo "Preserved previous raw candidate snapshot before publishing the new pool."
+
       - name: Publish provisional candidate pool
         if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         id: candidate_pool
@@ -360,10 +372,10 @@ jobs:
             --input sub/high_quality_nodes.txt \
             --mihomo ./mihomo \
             --max-candidates 40 \
-            --timeout 6 \
+            --timeout 60 \
             --concurrency 4 \
-            --total-budget 1500 \
-            --node-budget 90 \
+            --total-budget 180 \
+            --node-budget 60 \
             --output-yaml "$STAGING_DIR/realworld.yaml" \
             --output-uris "$STAGING_DIR/realworld.txt" \
             --report "$STAGING_DIR/realworld_report.json"
@@ -397,7 +409,7 @@ jobs:
           fi
           python scripts/cloud_robot.py \
             --input sub/high_quality_nodes.txt \
-            --carryover-input test_nodes_raw_candidates.txt \
+            --carryover-input "$RUNNER_TEMP/smartsub-carryover/previous_raw_candidates.txt" \
             --allowed-regions "$SMARTSUB_ALLOWED_REGIONS" \
             --state "$STAGING_DIR/cloud_robot_state.json" \
             --report "$STAGING_DIR/cloud_robot_report.json" \
@@ -408,7 +420,7 @@ jobs:
             --formal-uris "$STAGING_DIR/formal.txt" \
             --provisional-yaml "$STAGING_DIR/app_provisional.yaml" \
             --provisional-uris "$STAGING_DIR/app_provisional.txt" \
-            --timeout 10 "${DIAG_ARGS[@]}"
+            --timeout 60 "${DIAG_ARGS[@]}"
           ./mihomo -t -f "$STAGING_DIR/formal.yaml"
           ./mihomo -t -f "$STAGING_DIR/app_provisional.yaml"
           install -m 600 "$STAGING_DIR/formal.yaml" test_nodes.yaml
