@@ -208,7 +208,7 @@ class CarryoverTests(unittest.TestCase):
   streak={"id":"streak","node_id":"streak","uri":"vless://streak","name":"streak"}
   fresh={"id":"fresh","node_id":"fresh","uri":"vless://fresh","name":"fresh"}
   state={"nodes":{"streak":{"status":"provisional","pass_streak":1,"uri":"vless://streak"}}}
-  merged,count,missing=merge_carryover_candidates([fresh],[],state)
+  merged,count,missing=merge_carryover_candidates([fresh],[streak],state)
   self.assertEqual([item["node_id"] for item in merged],["streak","fresh"])
   self.assertEqual(count,1)
   self.assertEqual(missing,[])
