@@ -372,10 +372,10 @@ jobs:
             --input sub/high_quality_nodes.txt \
             --mihomo ./mihomo \
             --max-candidates 40 \
-            --timeout 60 \
+            --timeout 6 \
             --concurrency 4 \
-            --total-budget 180 \
-            --node-budget 60 \
+            --total-budget 1500 \
+            --node-budget 90 \
             --output-yaml "$STAGING_DIR/realworld.yaml" \
             --output-uris "$STAGING_DIR/realworld.txt" \
             --report "$STAGING_DIR/realworld_report.json"
@@ -420,7 +420,7 @@ jobs:
             --formal-uris "$STAGING_DIR/formal.txt" \
             --provisional-yaml "$STAGING_DIR/app_provisional.yaml" \
             --provisional-uris "$STAGING_DIR/app_provisional.txt" \
-            --timeout 60 "${DIAG_ARGS[@]}"
+            --timeout 10 "${DIAG_ARGS[@]}"
           ./mihomo -t -f "$STAGING_DIR/formal.yaml"
           ./mihomo -t -f "$STAGING_DIR/app_provisional.yaml"
           install -m 600 "$STAGING_DIR/formal.yaml" test_nodes.yaml
