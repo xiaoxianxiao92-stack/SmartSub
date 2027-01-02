@@ -1827,8 +1827,11 @@ def main(argv=None):
     report_path = Path(args.report)
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")
-    print(f"REALWORLD_POOL_OK tested={summary['candidates_tested']} usable={summary['usable']} "
-          f"fully_verified={summary['fully_verified']} parse_errors={len(parse_errors)}")
+    if no_candidates_survived:
+        print(f"REALWORLD_POOL_FAILED tested=0 usable=0 parse_errors={len(parse_errors)}")
+    else:
+        print(f"REALWORLD_POOL_OK tested={summary['candidates_tested']} usable={summary['usable']} "
+              f"fully_verified={summary['fully_verified']} parse_errors={len(parse_errors)}")
     summary_path = os.getenv("GITHUB_STEP_SUMMARY")
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as handle:
