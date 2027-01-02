@@ -213,6 +213,21 @@ class CarryoverTests(unittest.TestCase):
   self.assertEqual(count,1)
   self.assertEqual(missing,[])
 
+ def test_historical_seed_uri_is_recovered_from_git_history(self):
+  import subprocess
+  from unittest.mock import patch
+  from scripts.cloud_robot import read_historical_seed_candidates
+  seed={"id":"seed","node_id":"seed","uri":"vless://seed","name":"seed"}
+  state={"nodes":{"seed":{"status":"bootstrap_observed"}}}
+  completed=[
+   subprocess.CompletedProcess(["git","log"],0,"a"*40+"\\n",""),
+   subprocess.CompletedProcess(["git","show"],0,"vless://seed\\n",""),
+  ]
+  with patch("scripts.cloud_robot.subprocess.run",side_effect=completed), \\
+       patch("scripts.cloud_robot.read_candidates",return_value=([seed],[])):
+   recovered=read_historical_seed_candidates(state)
+  self.assertEqual([item["node_id"] for item in recovered],["seed"])
+
  def test_missing_historical_seed_is_reported(self):
   from scripts.cloud_robot import merge_carryover_candidates
   state={"nodes":{"seed":{"status":"bootstrap_observed"}}}
