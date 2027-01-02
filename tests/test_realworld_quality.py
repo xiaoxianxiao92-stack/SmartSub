@@ -687,7 +687,7 @@ class ReportAndRedactionTests(unittest.TestCase):
         self.assertNotIn("vless://no@", output_uris)
         self.assertEqual(report["summary"]["category_counts"]["verification_failed"], 1)
 
-    def test_main_exits_when_tcp_prescreen_drops_all_candidates(self):
+    def test_main_writes_empty_report_and_returns_nonzero_when_tcp_prescreen_drops_all(self):
         candidates = [
             {"id": "node-a", "node_id": "node-a", "endpoint_id": "ep-a",
              "uri": "vless://ok@example.test:443#US",
@@ -700,14 +700,31 @@ class ReportAndRedactionTests(unittest.TestCase):
             td = Path(td)
             mihomo = td / "mihomo"
             mihomo.write_bytes(b"fake")
-            with patch.object(rq, "read_candidates", return_value=(candidates, [])), \\
+            report_path = td / "out" / "report.json"
+            out_yaml = td / "out" / "providers.yaml"
+            out_txt = td / "out" / "providers.txt"
+            with patch.object(rq, "read_candidates", return_value=(candidates, [])), \
                     patch.object(rq, "prescreen_tcp_candidates", return_value=([], {
                         "input": 1, "alive": 0, "skipped_udp": 0, "dead_dropped": 1,
                     })) as prescreen:
-                with self.assertRaisesRegex(SystemExit, "No candidates survived TCP pre-screen"):
-                    rq.main(["--input", str(mihomo), "--mihomo", str(mihomo),
-                             "--max-candidates", "1"])
+                rc = rq.main(["--input", str(mihomo), "--mihomo", str(mihomo),
+                              "--output-yaml", str(out_yaml), "--output-uris", str(out_txt),
+                              "--report", str(report_path), "--max-candidates", "1"])
                 prescreen.assert_called_once()
+
+            self.assertEqual(rc, 2)
+            self.assertTrue(report_path.is_file())
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["status"], "failed")
+            self.assertEqual(report["exit_code"], 2)
+            self.assertEqual(report["results"], [])
+            self.assertEqual(report["summary"]["candidates_available"], 1)
+            self.assertEqual(report["summary"]["candidates_selected"], 0)
+            self.assertEqual(report["summary"]["candidates_tested"], 0)
+            self.assertEqual(report["summary"]["tcp_prescreen"],
+                             {"input": 1, "alive": 0, "skipped_udp": 0, "dead_dropped": 1})
+            self.assertTrue(out_yaml.is_file())
+            self.assertEqual(out_txt.read_text(encoding="utf-8"), "")
 
     def test_report_policy_never_contains_proxy_uris(self):
         payload = rq.finalize_result(full_result())
