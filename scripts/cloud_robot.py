@@ -449,10 +449,14 @@ def main():
  historical_candidates=read_historical_seed_candidates(state)
  carryover_candidates.extend(historical_candidates)
  candidates,carryover_seed_count,carryover_seed_missing=merge_carryover_candidates(current_candidates,carryover_candidates,state)
- carryover_active_streak_count=sum(
-  1 for record in state["nodes"].values()
-  if isinstance(record,dict) and int(record.get("pass_streak",0) or 0)>0
- )
+ carryover_active_streak_count=0
+ for record in state["nodes"].values():
+  if isinstance(record,dict):
+   try:
+    if int(record.get("pass_streak",0) or 0)>0:
+     carryover_active_streak_count+=1
+   except (TypeError,ValueError):
+    pass
  print(f"carryover_history_recovered={len(historical_candidates)}; active_streak_nodes={carryover_active_streak_count}; missing_seed_uris={len(carryover_seed_missing)}")
  if not candidates:raise SystemExit("No current or carryover candidates parsed; refusing to publish.")
  # Never carry legacy application evidence or streaks into the new exit-identity model.
