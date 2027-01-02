@@ -55,10 +55,16 @@ def read_candidates(path,limit):
 def read_historical_seed_candidates(state, max_commits=500):
  """Recover missing bootstrap URIs from committed raw-candidate history."""
  records=state.get("nodes",{}) if isinstance(state,dict) else {}
- wanted={node_id for node_id,record in records.items()
-         if isinstance(record,dict)
-         and (record.get("carryover_seed") or record.get("status")=="bootstrap_observed")
-         and not record.get("uri")}
+ wanted=set()
+ for node_id,record in records.items():
+  if not isinstance(record,dict) or record.get("uri"):
+   continue
+  try:
+   has_streak=int(record.get("pass_streak",0) or 0)>0
+  except (TypeError,ValueError):
+   has_streak=False
+  if record.get("carryover_seed") or record.get("status")=="bootstrap_observed" or has_streak:
+   wanted.add(node_id)
  if not wanted:
   return []
  try:
