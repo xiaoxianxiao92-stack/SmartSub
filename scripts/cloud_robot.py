@@ -52,6 +52,49 @@ def read_candidates(path,limit):
  candidates.sort(key=lambda n:(region_rank(n["country"]),n["country"],n["protocol"],n["name"]))
  return candidates[:limit],errors
 
+def read_historical_seed_candidates(state, max_commits=500):
+ """Recover missing bootstrap URIs from committed raw-candidate history."""
+ records=state.get("nodes",{}) if isinstance(state,dict) else {}
+ wanted={node_id for node_id,record in records.items()
+         if isinstance(record,dict)
+         and (record.get("carryover_seed") or record.get("status")=="bootstrap_observed")
+         and not record.get("uri")}
+ if not wanted:
+  return []
+ try:
+  history=subprocess.run(
+   ["git","log","--all","--format=%H","-n",str(max_commits),"--","test_nodes_raw_candidates.txt"],
+   capture_output=True,text=True,timeout=30
+  )
+ except (OSError,subprocess.TimeoutExpired):
+  return []
+ if history.returncode!=0:
+  return []
+ commits=[line.strip() for line in history.stdout.splitlines() if re.fullmatch(r"[0-9a-f]{40}",line.strip())]
+ recovered={}
+ with tempfile.TemporaryDirectory(prefix="smartsub-carryover-history-") as temp:
+  snapshot=Path(temp)/"raw_candidates.txt"
+  for commit in commits:
+   try:
+    result=subprocess.run(
+     ["git","show",f"{commit}:test_nodes_raw_candidates.txt"],
+     capture_output=True,text=True,timeout=15
+    )
+   except (OSError,subprocess.TimeoutExpired):
+    continue
+   if result.returncode!=0 or not result.stdout.strip():
+    continue
+   snapshot.write_text(result.stdout,encoding="utf-8")
+   candidates,_=read_candidates(snapshot,10000)
+   for candidate in candidates:
+    node_id=candidate["node_id"]
+    if node_id in wanted and node_id not in recovered:
+     recovered[node_id]=candidate
+   if len(recovered)==len(wanted):
+    break
+ return list(recovered.values())
+
+
 def merge_carryover_candidates(current, carryover, state):
  """Re-test bootstrap seeds and protect nodes with an in-progress pass streak."""
  records=state.setdefault("nodes",{})
@@ -397,6 +440,8 @@ def main():
  state.setdefault("nodes",{})
  carryover_path=Path(args.carryover_input)
  carryover_candidates,_=read_candidates(carryover_path,10000) if carryover_path.is_file() and carryover_path.stat().st_size else ([],[])
+ historical_candidates=read_historical_seed_candidates(state)
+ carryover_candidates.extend(historical_candidates)
  candidates,carryover_seed_count,carryover_seed_missing=merge_carryover_candidates(current_candidates,carryover_candidates,state)
  if not candidates:raise SystemExit("No current or carryover candidates parsed; refusing to publish.")
  # Never carry legacy application evidence or streaks into the new exit-identity model.
@@ -456,7 +501,7 @@ def main():
  countries=Counter(r["exit_country"] for r in stable_rows if r.get("exit_country"))
  diagnostic_counts=Counter(row.get("mihomo_diagnostic",{}).get("category") for row in detail if row.get("mihomo_diagnostic",{}).get("category"))
  upstream_error_counts=Counter(row.get("mihomo_diagnostic",{}).get("upstream_error") for row in detail if row.get("mihomo_diagnostic",{}).get("upstream_error"))
- report={"schema_version":2,"run_id":current_run_id(),"generated_at":utc_now().isoformat(),"policy":{"required_consecutive_days":args.required_days,"apps":[name for name,_,_ in APP_PROBES],"max_candidates_per_run":args.max_candidates,"exit_observations_per_node":2,"region_source":"measured_exit_country","allowed_regions":sorted(allowed),"region_policy":"awaiting_confirmation" if bootstrap else ("explicit" if explicit_regions else "previous_formal_majority"),"bootstrap_report_only":bootstrap},"runtime":{"elapsed_seconds":round(time.monotonic()-started_monotonic,2),"elapsed_human":str(dt.timedelta(seconds=int(time.monotonic()-started_monotonic)))}, "summary":{"mihomo_failure_reasons":dict(sorted(diagnostic_counts.items())),"mihomo_upstream_errors":dict(sorted(upstream_error_counts.items())),"candidates_tested":len(candidates),"candidates_selected":len(candidates),"carryover_seed_count":carryover_seed_count,"carryover_seed_missing_uri_count":len(carryover_seed_missing),"formal":len(formal),"provisional":len(provisional),"rejected":len(rejected),"parse_errors":len(parse_errors),"stable_nodes":len(stable_rows),"rotating_rejected":rotating_count,"exit_identity_unknown":unknown_count,"exit_change_reset_count":exit_change_reset_count,"region_distribution":region_distribution(region_rows),"country_distribution":dict(sorted(countries.items())),"status":"awaiting_region_confirmation" if bootstrap else "completed"},"formal_nodes":[{"name":c["name"],"exit_ip":state["nodes"].get(c["id"],{}).get("exit_ip"),"exit_country":state["nodes"].get(c["id"],{}).get("exit_country"),"exit_country_name":state["nodes"].get(c["id"],{}).get("exit_country_name"),"exit_asn":state["nodes"].get(c["id"],{}).get("exit_asn"),"exit_stability":state["nodes"].get(c["id"],{}).get("exit_stability")} for c,_ in formal],"results":detail,"parse_errors":parse_errors[:100]}
+ report={"schema_version":2,"run_id":current_run_id(),"generated_at":utc_now().isoformat(),"policy":{"required_consecutive_days":args.required_days,"apps":[name for name,_,_ in APP_PROBES],"max_candidates_per_run":args.max_candidates,"exit_observations_per_node":2,"region_source":"measured_exit_country","allowed_regions":sorted(allowed),"region_policy":"awaiting_confirmation" if bootstrap else ("explicit" if explicit_regions else "previous_formal_majority"),"bootstrap_report_only":bootstrap},"runtime":{"elapsed_seconds":round(time.monotonic()-started_monotonic,2),"elapsed_human":str(dt.timedelta(seconds=int(time.monotonic()-started_monotonic)))}, "summary":{"mihomo_failure_reasons":dict(sorted(diagnostic_counts.items())),"mihomo_upstream_errors":dict(sorted(upstream_error_counts.items())),"candidates_tested":len(candidates),"candidates_selected":len(candidates),"carryover_seed_count":carryover_seed_count,"carryover_seed_missing_uri_count":len(carryover_seed_missing),"carryover_history_recovered_count":len(historical_candidates),"formal":len(formal),"provisional":len(provisional),"rejected":len(rejected),"parse_errors":len(parse_errors),"stable_nodes":len(stable_rows),"rotating_rejected":rotating_count,"exit_identity_unknown":unknown_count,"exit_change_reset_count":exit_change_reset_count,"region_distribution":region_distribution(region_rows),"country_distribution":dict(sorted(countries.items())),"status":"awaiting_region_confirmation" if bootstrap else "completed"},"formal_nodes":[{"name":c["name"],"exit_ip":state["nodes"].get(c["id"],{}).get("exit_ip"),"exit_country":state["nodes"].get(c["id"],{}).get("exit_country"),"exit_country_name":state["nodes"].get(c["id"],{}).get("exit_country_name"),"exit_asn":state["nodes"].get(c["id"],{}).get("exit_asn"),"exit_stability":state["nodes"].get(c["id"],{}).get("exit_stability")} for c,_ in formal],"results":detail,"parse_errors":parse_errors[:100]}
  Path(args.report).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  print(json.dumps(report["summary"],ensure_ascii=False));return 0
 if __name__=="__main__":raise SystemExit(main())
