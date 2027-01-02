@@ -687,6 +687,28 @@ class ReportAndRedactionTests(unittest.TestCase):
         self.assertNotIn("vless://no@", output_uris)
         self.assertEqual(report["summary"]["category_counts"]["verification_failed"], 1)
 
+    def test_main_exits_when_tcp_prescreen_drops_all_candidates(self):
+        candidates = [
+            {"id": "node-a", "node_id": "node-a", "endpoint_id": "ep-a",
+             "uri": "vless://ok@example.test:443#US",
+             "proxy": {"name": "US ok", "type": "vless", "server": "example.test",
+                       "port": 443, "uuid": "ok"},
+             "name": "US ok", "protocol": "vless", "country": "US"},
+        ]
+
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            mihomo = td / "mihomo"
+            mihomo.write_bytes(b"fake")
+            with patch.object(rq, "read_candidates", return_value=(candidates, [])), \\
+                    patch.object(rq, "prescreen_tcp_candidates", return_value=([], {
+                        "input": 1, "alive": 0, "skipped_udp": 0, "dead_dropped": 1,
+                    })) as prescreen:
+                with self.assertRaisesRegex(SystemExit, "No candidates survived TCP pre-screen"):
+                    rq.main(["--input", str(mihomo), "--mihomo", str(mihomo),
+                             "--max-candidates", "1"])
+                prescreen.assert_called_once()
+
     def test_report_policy_never_contains_proxy_uris(self):
         payload = rq.finalize_result(full_result())
         serialized = json.dumps(payload, default=str)
