@@ -123,6 +123,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}
+          # Full history is required to recover bootstrap candidate URIs.
           fetch-depth: 0
 
       - name: Restore recent discovery and collection cache
