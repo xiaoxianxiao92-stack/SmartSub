@@ -53,12 +53,18 @@ def read_candidates(path,limit):
  return candidates[:limit],errors
 
 def merge_carryover_candidates(current, carryover, state):
- """Re-test every persisted bootstrap seed alongside the fresh candidate pool."""
+ """Re-test bootstrap seeds and protect nodes with an in-progress pass streak."""
  records=state.setdefault("nodes",{})
  lookup={candidate["node_id"]:candidate for candidate in [*carryover,*current]}
  seeds=[];missing=[]
  for node_id,record in records.items():
-  if not isinstance(record,dict) or not (record.get("carryover_seed") or record.get("status")=="bootstrap_observed"):
+  if not isinstance(record,dict):
+   continue
+  try:
+   has_streak=int(record.get("pass_streak",0) or 0)>0
+  except (TypeError,ValueError):
+   has_streak=False
+  if not (record.get("carryover_seed") or record.get("status")=="bootstrap_observed" or has_streak):
    continue
   candidate=lookup.get(node_id)
   if candidate is None and record.get("uri"):
