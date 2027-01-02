@@ -203,6 +203,16 @@ class CarryoverTests(unittest.TestCase):
   self.assertEqual(count,1)
   self.assertEqual(missing,[])
 
+ def test_active_streak_node_is_merged_without_seed_flag(self):
+  from scripts.cloud_robot import merge_carryover_candidates
+  streak={"id":"streak","node_id":"streak","uri":"vless://streak","name":"streak"}
+  fresh={"id":"fresh","node_id":"fresh","uri":"vless://fresh","name":"fresh"}
+  state={"nodes":{"streak":{"status":"provisional","pass_streak":1,"uri":"vless://streak"}}}
+  merged,count,missing=merge_carryover_candidates([fresh],[],state)
+  self.assertEqual([item["node_id"] for item in merged],["streak","fresh"])
+  self.assertEqual(count,1)
+  self.assertEqual(missing,[])
+
  def test_missing_historical_seed_is_reported(self):
   from scripts.cloud_robot import merge_carryover_candidates
   state={"nodes":{"seed":{"status":"bootstrap_observed"}}}
