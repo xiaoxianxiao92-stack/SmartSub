@@ -386,6 +386,15 @@ jobs:
           install -m 600 "$STAGING_DIR/realworld.txt" test_nodes_provisional.txt
           install -m 600 "$STAGING_DIR/realworld_report.json" realworld_quality_report.json
 
+      - name: Upload real-world quality report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: realworld-quality-report-${{ github.run_id }}
+          path: ${{ runner.temp }}/smartsub-publish/realworld_report.json
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Run cloud robot unit tests
         if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_candidate_pipeline == true)
         run: |

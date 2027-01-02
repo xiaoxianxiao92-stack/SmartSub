@@ -1758,21 +1758,22 @@ def main(argv=None):
     candidates = select_source_capped(candidates, args.max_candidates, max_per_source=4)
     print(f"TCP_PRESCREEN input={prescreen_stats['input']} alive={prescreen_stats['alive']} "
           f"udp_skipped={prescreen_stats['skipped_udp']} dead_dropped={prescreen_stats['dead_dropped']}")
-    if not candidates:
-        raise SystemExit(f"No candidates survived TCP pre-screen: {len(parse_errors)} parse errors")
+    no_candidates_survived = not candidates
     mihomo = Path(args.mihomo).resolve()
-    if not mihomo.is_file():
+    if not no_candidates_survived and not mihomo.is_file():
         raise SystemExit(f"Mihomo not found: {mihomo}")
-
-    allocator = PortAllocator(args.port)
 
     def worker(candidate, port, dns_port, deadline):
         return probe_candidate(candidate, mihomo, port, dns_port, args.timeout, deadline)
 
-    details, elapsed = run_verification(candidates, worker, concurrency=args.concurrency,
-                                        total_budget=args.total_budget, timeout=args.timeout,
-                                        mihomo=mihomo, port_allocator=allocator,
-                                        node_budget=args.node_budget)
+    if no_candidates_survived:
+        details, elapsed = [], 0.0
+    else:
+        allocator = PortAllocator(args.port)
+        details, elapsed = run_verification(candidates, worker, concurrency=args.concurrency,
+                                            total_budget=args.total_budget, timeout=args.timeout,
+                                            mihomo=mihomo, port_allocator=allocator,
+                                            node_budget=args.node_budget)
     for index, row in enumerate(details, 1):
         print(f"[REALWORLD {index}/{len(details)}] {row.get('declared_country', '?')} "
               f"{row.get('protocol', '?')} category={row.get('category')} "
@@ -1803,6 +1804,8 @@ def main(argv=None):
     summary["tcp_prescreen_basis"] = "TCP handshake only; UDP nodes retained for protocol-aware verification"
     report = {
         "schema_version": 2,
+        "status": "failed" if no_candidates_survived else "completed",
+        "exit_code": 2 if no_candidates_survived else 0,
         "run_id": current_run_id(),
         "generated_at": _now_iso(),
         "standard": "real-exit verification v2",
@@ -1824,8 +1827,11 @@ def main(argv=None):
     report_path = Path(args.report)
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")
-    print(f"REALWORLD_POOL_OK tested={summary['candidates_tested']} usable={summary['usable']} "
-          f"fully_verified={summary['fully_verified']} parse_errors={len(parse_errors)}")
+    if no_candidates_survived:
+        print(f"REALWORLD_POOL_FAILED tested=0 usable=0 parse_errors={len(parse_errors)}")
+    else:
+        print(f"REALWORLD_POOL_OK tested={summary['candidates_tested']} usable={summary['usable']} "
+              f"fully_verified={summary['fully_verified']} parse_errors={len(parse_errors)}")
     summary_path = os.getenv("GITHUB_STEP_SUMMARY")
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as handle:
@@ -1839,6 +1845,9 @@ def main(argv=None):
             handle.write("- Targets: ChatGPT, Gemini, Roblox, Claude.ai, Anthropic.com\n")
             handle.write("- DNS leak check compares mihomo DNS resolver echo with the direct resolver; unknown stays unknown\n")
             handle.write("- WebRTC requires a real browser/client and is explicitly not inferred from curl\n")
+    if no_candidates_survived:
+        print(f"REALWORLD_POOL_FAILED no_candidates_survived_tcp_prescreen parse_errors={len(parse_errors)}")
+        return 2
     return 0
 
 
